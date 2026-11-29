@@ -85,7 +85,7 @@ def main():
     for zona, (rutas, h, c, d) in ZONAS.items():
         filas = {
             'hotel': [row[zona_de[h]] for row in hotel],
-            'domicilio': domicilio[d],
+            'domicilio': (domicilio[d] + ['—', '—'])[:3],  # domicilio: solo horario ordinario
             'consultorio': [consultorio[c], '—', 'Cerrado'],
         }
         validos = {m for fila in filas.values() for m in fila if m != '—'}

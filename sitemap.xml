@@ -199,30 +199,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://drcjortegaarenas.com/en/areas/"/>
   </url>
   <url>
-    <loc>https://drcjortegaarenas.com/hidratacion-intravenosa/</loc>
-    <lastmod>2026-10-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://drcjortegaarenas.com/hidratacion-intravenosa/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://drcjortegaarenas.com/en/iv-hydration-mexico-city/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://drcjortegaarenas.com/fr/hydratation-intraveineuse/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://drcjortegaarenas.com/en/iv-hydration-mexico-city/"/>
-  </url>
-  <url>
-    <loc>https://drcjortegaarenas.com/en/iv-hydration-mexico-city/</loc>
-    <lastmod>2026-10-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://drcjortegaarenas.com/hidratacion-intravenosa/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://drcjortegaarenas.com/en/iv-hydration-mexico-city/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://drcjortegaarenas.com/fr/hydratation-intraveineuse/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://drcjortegaarenas.com/en/iv-hydration-mexico-city/"/>
-  </url>
-  <url>
-    <loc>https://drcjortegaarenas.com/fr/hydratation-intraveineuse/</loc>
-    <lastmod>2026-10-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://drcjortegaarenas.com/hidratacion-intravenosa/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://drcjortegaarenas.com/en/iv-hydration-mexico-city/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://drcjortegaarenas.com/fr/hydratation-intraveineuse/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://drcjortegaarenas.com/en/iv-hydration-mexico-city/"/>
-  </url>
-  <url>
     <loc>https://drcjortegaarenas.com/certificados-y-viajeros/</loc>
     <lastmod>2026-10-20</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://drcjortegaarenas.com/certificados-y-viajeros/"/>
@@ -320,10 +296,10 @@
   </url>
   <url>
     <loc>https://drcjortegaarenas.com/formularios/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://drcjortegaarenas.com/aviso-de-privacidad/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
 </urlset>

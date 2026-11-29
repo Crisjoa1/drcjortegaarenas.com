@@ -49,7 +49,7 @@ META = {
         'og_locale': 'es_MX', 'og_alt': 'en_US',
         'crumb_home': 'Inicio',
         'phys_desc': 'Médico general bilingüe (español/inglés) en la Ciudad de México: consultorio, '
-                     'teleconsulta, visitas a domicilio y a hotel, y terapia de hidratación intravenosa.',
+                     'teleconsulta, visitas a domicilio y a hotel con cita.',
     },
     'en': {
         'path': '/en/',
@@ -61,7 +61,7 @@ META = {
         'og_locale': 'en_US', 'og_alt': 'es_MX',
         'crumb_home': 'Home',
         'phys_desc': 'Bilingual (English/Spanish) general physician in Mexico City: clinic visits, '
-                     'telemedicine, house calls, hotel visits and IV hydration therapy.',
+                     'telemedicine, house calls and hotel visits by appointment.',
     },
     'fr': {
         'path': '/fr/',
@@ -83,7 +83,7 @@ META_HOTELES = {
         'html_lang': 'es-MX',
         'title': 'Médico a hotel en CDMX: información para hoteles y concierges',
         'description': 'Visita médica bilingüe para huéspedes en CDMX: cómo solicitarla por WhatsApp, '
-                       'llegada estimada por zona, tarifas y documentos para el seguro.',
+                       'horario, tarifas por zona y documentos para el seguro.',
         'og_title': 'Para hoteles y concierges — Dr. Cristóbal J. Ortega-Arenas',
         'og_locale': 'es_MX', 'og_alt': 'en_US',
         'crumb': 'Para hoteles y concierges', 'home': 'Inicio',
@@ -93,7 +93,7 @@ META_HOTELES = {
         'html_lang': 'en',
         'title': 'Hotel Doctor in Mexico City: Info for Hotels & Concierges',
         'description': 'Bilingual doctor visits for hotel guests in Mexico City: how to request one by WhatsApp, '
-                       'arrival time by area, fees and travel insurance documents.',
+                       'hours, fees by area and travel insurance documents.',
         'og_title': 'For hotels & concierges — Dr. Cristóbal J. Ortega-Arenas',
         'og_locale': 'en_US', 'og_alt': 'es_MX',
         'crumb': 'For hotels & concierges', 'home': 'Home',
@@ -102,8 +102,8 @@ META_HOTELES = {
         'path': '/fr/hotels/',
         'html_lang': 'fr',
         'title': 'Médecin à l’hôtel à Mexico : infos pour hôtels et concierges',
-        'description': 'Visite médicale pour vos clients à Mexico : demande par WhatsApp, arrivée '
-                       'estimée selon le quartier, tarifs et documents pour l’assurance.',
+        'description': 'Visite médicale pour vos clients à Mexico : demande par WhatsApp, horaires, '
+                       'tarifs selon le quartier et documents pour l’assurance.',
         'og_title': 'Pour hôtels et concierges — Dr Cristóbal J. Ortega-Arenas',
         'og_locale': 'fr_FR', 'og_alt': 'es_MX',
         'crumb': 'Pour hôtels et concierges', 'home': 'Accueil',
@@ -289,14 +289,12 @@ OFFERS = [  # (es, en, precio "desde" en MXN) — deben coincidir con las tarifa
     ('Consulta en consultorio', 'Clinic visit', 1000),
     ('Teleconsulta', 'Telemedicine consultation', 700),
     ('Paquete Viajero', 'Traveler Package', 2200),
-    ('Hidratación intravenosa (sin visita ni enfermería)', 'IV hydration (visit and nursing not included)', 1800),
     ('Certificado médico digital', 'Digital medical certificate', 500),
 ]
 
 
 OFFERS_FR = ['Visite médicale à l’hôtel', 'Visite à domicile', 'Consultation au cabinet', 'Téléconsultation',
-             'Forfait Voyageur', 'Hydratation intraveineuse (visite et soins infirmiers non inclus)',
-             'Certificat médical numérique']
+             'Forfait Voyageur', 'Certificat médical numérique']
 
 
 def offers(lang):
@@ -386,9 +384,9 @@ def hotel_prices_html():
 def tarifas():
     """Precios publicados en plantilla.html para las páginas por zona, por clave:
       zona:Polanco          → 'A' o 'B' (zona de hotel según las etiquetas de zona)
-      hotel:Polanco:0..2    → visita a hotel en esa zona (0 ordinario, 1 especial, 2 festivo)
+      hotel:Polanco:0..2    → visita a hotel en esa zona (0 ordinario; 1 especial y 2 festivo, solo hoteles con acuerdo previo)
       consultorio:Polanco   → consulta en la sede de ese nombre
-      domicilio:Polanco:0..2 → consulta a domicilio en la fila que menciona ese nombre
+      domicilio:Polanco:0   → consulta a domicilio en la fila que menciona ese nombre (solo horario ordinario)
       anticipo:Polanco       → 50 % de la consulta en esa sede (anticipo por transferencia si se agenda por WhatsApp; en Cal.com se paga el 100 %)
       anticipo-domicilio:Polanco → 50 % de la tarifa ordinaria a domicilio (anticipo por transferencia)
       asistente-frances      → asistente de traducción al francés (tabla de procedimientos)
@@ -474,6 +472,10 @@ def fechas_lista(card, anio_base):
         yield li, dias, desde.group(1) if desde else '00:00'
 
 
+IV_PRECIO = 1800
+ENFERMERIA = [1500, 2500, 3500]
+
+
 def planear_datos():
     """Precios y calendario de plantilla.html para el cotizador de la portada (assets/planear.js).
     Nada se escribe a mano: si cambia una tabla, cambia el cotizador."""
@@ -488,7 +490,7 @@ def planear_datos():
     for k in t:
         if k.startswith('domicilio:') and k.endswith(':0'):
             area = k.split(':')[1]
-            domicilio[area] = {'precios': [num(t[f'domicilio:{area}:{i}']) for i in range(3)]}
+            domicilio[area] = {'precios': [num(t[f'domicilio:{area}:0'])]}  # solo horario ordinario
             if f'seguimiento:{area}' in t:
                 domicilio[area]['seguimiento'] = num(t[f'seguimiento:{area}'])
     consultorio = {}
@@ -500,8 +502,10 @@ def planear_datos():
                 consultorio[sede]['subsecuente'] = num(t[f'subsecuente:{sede}'])
     tele = next(c for c in soup.select('.service-card') if c.select_one('h3') and c.select_one('h3').get('data-es') == 'Teleconsulta')
     teleconsulta = [num(td.get_text()) for td in tele.select('tbody .price-col')]
-    iv = num(soup.select_one('.iv-formula-eq')['data-es'])
-    enfermeria = [num(x.get_text()) for x in soup.select('.iv-assist-item .fee-val')]
+    # La hidratación intravenosa ya no se anuncia como servicio (28-nov-2026): solo vive en el cotizador,
+    # para cuando el médico la indica en la consulta. Precio de la vía y de enfermería (ordinario, especial, festivo).
+    iv = IV_PRECIO
+    enfermeria = ENFERMERIA
     asistente = [num(t[k]) for k in ('asistente-frances', 'asistente-frances-especial', 'asistente-frances-festivo')]
 
     anio_base = int(re.search(r'(\d{4})', soup.select_one('.schedule-card h3')['data-es']).group(1))
@@ -707,8 +711,8 @@ def build_sitemap():
 def build_llms():
     lines = ['# Dr. Cristóbal J. Ortega-Arenas — Médico general bilingüe en Ciudad de México', '',
              '> Médico Cirujano (UNAM, cédula profesional 14848636), título homologado en España (2025-17271). '
-             'Medicina general ambulatoria en español e inglés: visitas a hotel (24 h) y a domicilio, consultorio '
-             '(Del Valle, Roma, Polanco), teleconsulta, hidratación intravenosa con valoración previa, '
+             'Medicina general ambulatoria en español e inglés: visitas a hotel y a domicilio con cita (lunes a viernes de 9:00 a 20:00 '
+             'y sábado de 9:00 a 15:00), consultorio (Del Valle, Roma, Polanco), teleconsulta, '
              'certificados médicos y Resumen Clínico del Viajero. Honorarios publicados en MXN. Atiende a personas de 12 años o más (menores de 18, con madre, padre o tutor); no atiende a '
              'menores de 12 años ni a personas embarazadas. No es un servicio de urgencias. Contacto: WhatsApp +52 595 109 3969. Aviso de publicidad COFEPRIS 2515192002A00033.', '',
              '## Consultorios / Clinics (Briyam Coworking Médico, con cita / by appointment)', '',
@@ -735,6 +739,15 @@ RETIRADAS = {
     'fr/medecin-santa-fe': ('fr', '/fr/zones/', 'Nous ne consultons plus à Santa Fe',
                             'Depuis novembre 2026, nous ne consultons plus à Santa Fe (cabinet, hôtel ou domicile). '
                             'Voir les quartiers desservis.', 'Voir les quartiers'),
+    'hidratacion-intravenosa': ('es', '/', 'La hidratación intravenosa no es un servicio a solicitud',
+                                'Solo se aplica si el médico la indica durante una consulta. Vea los servicios y las tarifas.',
+                                'Ir al inicio'),
+    'en/iv-hydration-mexico-city': ('en', '/en/', 'IV hydration is not offered on request',
+                                    'It is only given if the physician prescribes it during a consultation. See our services and fees.',
+                                    'Go to home page'),
+    'fr/hydratation-intraveineuse': ('fr', '/fr/', 'L’hydratation intraveineuse n’est pas proposée sur demande',
+                                     'Elle n’est administrée que si le médecin la prescrit lors d’une consultation. Voir nos services et tarifs.',
+                                     'Aller à l’accueil'),
 }
 
 
