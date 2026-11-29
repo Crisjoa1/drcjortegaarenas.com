@@ -83,7 +83,7 @@ META_HOTELES = {
         'html_lang': 'es-MX',
         'title': 'Médico a hotel en CDMX: información para hoteles y concierges',
         'description': 'Visita médica bilingüe para huéspedes en CDMX: cómo solicitarla por WhatsApp, '
-                       'horario, tarifas por zona y documentos para el seguro.',
+                       'horario, tarifas por zona y documentos que recibe el huésped.',
         'og_title': 'Para hoteles y concierges — Dr. Cristóbal J. Ortega-Arenas',
         'og_locale': 'es_MX', 'og_alt': 'en_US',
         'crumb': 'Para hoteles y concierges', 'home': 'Inicio',
@@ -93,7 +93,7 @@ META_HOTELES = {
         'html_lang': 'en',
         'title': 'Hotel Doctor in Mexico City: Info for Hotels & Concierges',
         'description': 'Bilingual doctor visits for hotel guests in Mexico City: how to request one by WhatsApp, '
-                       'hours, fees by area and travel insurance documents.',
+                       'hours, fees by area and documents the guest receives.',
         'og_title': 'For hotels & concierges — Dr. Cristóbal J. Ortega-Arenas',
         'og_locale': 'en_US', 'og_alt': 'es_MX',
         'crumb': 'For hotels & concierges', 'home': 'Home',
@@ -103,7 +103,7 @@ META_HOTELES = {
         'html_lang': 'fr',
         'title': 'Médecin à l’hôtel à Mexico : infos pour hôtels et concierges',
         'description': 'Visite médicale pour vos clients à Mexico : demande par WhatsApp, horaires, '
-                       'tarifs selon le quartier et documents pour l’assurance.',
+                       'tarifs selon le quartier et documents remis au client.',
         'og_title': 'Pour hôtels et concierges — Dr Cristóbal J. Ortega-Arenas',
         'og_locale': 'fr_FR', 'og_alt': 'es_MX',
         'crumb': 'Pour hôtels et concierges', 'home': 'Accueil',

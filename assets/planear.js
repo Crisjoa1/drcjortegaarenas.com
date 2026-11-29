@@ -681,9 +681,9 @@
   (function () {
     var seccion = document.getElementById('faq'), items = seccion ? seccion.querySelectorAll('.faq-item') : [];
     if (!items.length) return;
-    var B = { es: ['Buscar en las preguntas', 'Por ejemplo: hotel, horario, seguro, niños', 'No encontramos esa pregunta.', 'Escríbanos por WhatsApp'],
-              en: ['Search the questions', 'For example: hotel, hours, insurance, children', 'We could not find that question.', 'Message us on WhatsApp'],
-              fr: ['Rechercher dans les questions', 'Par exemple : hôtel, horaires, assurance, enfants', 'Nous n’avons pas trouvé cette question.', 'Écrivez-nous par WhatsApp'] }[lang] || [];
+    var B = { es: ['Buscar en las preguntas', 'Por ejemplo: hotel, horario, pago, niños', 'No encontramos esa pregunta.', 'Escríbanos por WhatsApp'],
+              en: ['Search the questions', 'For example: hotel, hours, payment, children', 'We could not find that question.', 'Message us on WhatsApp'],
+              fr: ['Rechercher dans les questions', 'Par exemple : hôtel, horaires, paiement, enfants', 'Nous n’avons pas trouvé cette question.', 'Écrivez-nous par WhatsApp'] }[lang] || [];
     var sin = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
     // Sinónimos: lo que el paciente escribe → palabras que sí están en las respuestas.
     var SIN = { es: { nino: ['menor', '12 anos', 'tutor'], ninos: ['menor', '12 anos', 'tutor'], nina: ['menor'], hijo: ['menor'], hija: ['menor'], bebe: ['menor'], embarazo: ['embaraz'], pago: ['anticipo', 'pag', '$'], pagar: ['anticipo', 'pag'], precio: ['$'], precios: ['$'], costo: ['$'], cuesta: ['$'], tarjeta: ['anticipo', 'tarjeta'], cita: ['agend', 'cita'], reservar: ['agend', 'reserv'], llegar: ['llegada', 'tarda'], direccion: ['consultorio'] },
