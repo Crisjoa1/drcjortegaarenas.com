@@ -67,8 +67,8 @@ META = {
         'path': '/fr/',
         'html_lang': 'fr',
         'title': 'Médecin à Mexico : hôtel, domicile, cabinet | Dr Ortega-Arenas',
-        'description': 'Médecin généraliste à Mexico, consultation en espagnol ou en anglais : hôtel, domicile, cabinet '
-                       'et téléconsultation. Assistante francophone en option, sous réserve de disponibilité.',
+        'description': 'Médecin généraliste à Mexico, en espagnol ou en anglais : hôtel, domicile, cabinet '
+                       'et téléconsultation. Assistante francophone en option.',
         'og_title': 'Dr Cristóbal J. Ortega-Arenas — Médecin généraliste à Mexico',
         'og_locale': 'fr_FR', 'og_alt': 'es_MX',
         'crumb_home': 'Accueil',
