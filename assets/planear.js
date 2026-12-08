@@ -62,7 +62,7 @@
           domicilio: 'El médico va a su casa, con cita, de lunes a viernes de 9:00 a 20:00 o sábado de 9:00 a 15:00. Se solicita por WhatsApp y la hora se confirma según la agenda del médico.',
           consultorio: 'Consulta en Del Valle, Roma o Polanco, con cita en línea o por WhatsApp.',
           teleconsulta: 'Por videollamada, sin traslados; se agenda por WhatsApp. Solo para pacientes subsecuentes o, si es la primera vez, como entrevista previa; después, si así se decide, se agenda una consulta presencial. Por teleconsulta no se recetan antibióticos ni medicamentos controlados: la farmacia necesita la receta original con firma autógrafa, así que esos casos requieren consulta presencial. Si la teleconsulta termina en una consulta presencial, se cobran las dos; si cree que puede necesitar uno de estos medicamentos, le conviene agendar directamente la consulta presencial.',
-          lejos: 'Si no puede trasladarse a la Ciudad de México, la teleconsulta solo es posible si ya es paciente o como entrevista previa. Para una valoración completa o una receta, acuda con un médico local.'
+          lejos: 'Si no puede trasladarse a la Ciudad de México, la teleconsulta solo es posible si se encuentra en México y ya es paciente, o como entrevista previa. Para una valoración completa o una receta, acuda con un médico local.'
         },
         frances: 'Si quiere la consulta enteramente en francés, avise por WhatsApp para confirmar a la asistente de traducción.'
       },
@@ -73,7 +73,7 @@
         hotel: [['wa', 'Escribir por WhatsApp para coordinar la visita'], ['recep', 'Avisar a la recepción que espera al médico y dar su número de habitación'], ['pago', 'Tener lista la forma de pago en pesos: tarjeta, transferencia o efectivo']],
         domicilio: [['wa', 'Solicitar la visita por WhatsApp'], ['ant', 'Hacer la transferencia del anticipo (50 % de la tarifa de su zona)'], ['dir', 'Tener lista su dirección completa y una referencia']],
         teleconsulta: [['wa', 'Agendar la teleconsulta por WhatsApp'], ['pago', 'Hacer el pago antes de la videollamada (por WhatsApp se le indica cómo)'], ['app', 'Tener lista la app de la videollamada (Google Meet, WhatsApp o FaceTime) y buena conexión']],
-        fr: ['fr', 'Avisar por WhatsApp con anticipación para confirmar a la asistente de traducción'], frNo: 'La asistente de traducción no está disponible en teleconsulta ni a domicilio.'
+        fr: ['fr', 'Avisar por WhatsApp con anticipación para confirmar a la asistente de traducción']
       }
     },
     en: {
@@ -126,7 +126,7 @@
           domicilio: 'The physician comes to your home, by appointment, Monday to Friday 9 am–8 pm or Saturday 9 am–3 pm. Requested on WhatsApp; the time is confirmed based on the physician’s schedule.',
           consultorio: 'A clinic visit in Del Valle, Roma or Polanco, booked online or on WhatsApp.',
           teleconsulta: 'By video call, no travel needed; booked on WhatsApp. Only for follow-up patients or, for a first contact, as a preliminary interview; afterwards, if so decided, an in-person visit is booked. Antibiotics and controlled medicines are not prescribed by telemedicine: the pharmacy needs the original prescription with a handwritten signature, so those cases require an in-person visit. If the telemedicine visit ends up requiring an in-person visit, both are charged; if you think you may need one of these medicines, it is better to book the in-person visit directly.',
-          lejos: 'If you cannot travel to Mexico City, telemedicine is only possible if you are already a patient or as a preliminary interview. For a full assessment or a prescription, see a local doctor.'
+          lejos: 'If you cannot travel to Mexico City, telemedicine is only possible if you are in Mexico and already a patient, or as a preliminary interview. For a full assessment or a prescription, see a local doctor.'
         },
         frances: 'If you want the visit entirely in French, let us know on WhatsApp so we can confirm the translation assistant.'
       },
@@ -137,7 +137,7 @@
         hotel: [['wa', 'Send a WhatsApp message to arrange the visit'], ['recep', 'Tell the front desk you are expecting the physician and give your room number'], ['pago', 'Have your payment ready in Mexican pesos: card, transfer or cash']],
         domicilio: [['wa', 'Request the visit on WhatsApp'], ['ant', 'Make the deposit transfer (50% of the fee for your area)'], ['dir', 'Have your full address and a landmark ready']],
         teleconsulta: [['wa', 'Book the video call on WhatsApp'], ['pago', 'Pay before the video call (we tell you how on WhatsApp)'], ['app', 'Have the video call app ready (Google Meet, WhatsApp or FaceTime) and a good connection']],
-        fr: ['fr', 'Let us know on WhatsApp in advance so we can confirm the translation assistant'], frNo: 'The translation assistant is not available for telemedicine or house calls.'
+        fr: ['fr', 'Let us know on WhatsApp in advance so we can confirm the translation assistant']
       }
     },
     fr: {
@@ -190,7 +190,7 @@
           domicilio: 'Le médecin vient chez vous, sur rendez-vous, du lundi au vendredi de 9 h à 20 h ou le samedi de 9 h à 15 h. Se demande par WhatsApp ; l’heure est confirmée selon l’agenda du médecin.',
           consultorio: 'Consultation à Del Valle, Roma ou Polanco, sur rendez-vous en ligne ou par WhatsApp.',
           teleconsulta: 'Par appel vidéo, sans déplacement ; se réserve par WhatsApp. Uniquement pour les patients déjà suivis ou, la première fois, comme entretien préalable ; ensuite, si cela est décidé, une consultation en présentiel est programmée. Les antibiotiques et les médicaments contrôlés ne sont pas prescrits en téléconsultation : la pharmacie a besoin de l’ordonnance originale avec signature manuscrite, ces cas nécessitent donc une consultation en présentiel. Si la téléconsultation aboutit à une consultation en présentiel, les deux sont facturées ; si vous pensez avoir besoin de l’un de ces médicaments, mieux vaut réserver directement une consultation en présentiel.',
-          lejos: 'Si vous ne pouvez pas vous rendre à Mexico, la téléconsultation n’est possible que si vous êtes déjà patient(e) ou comme entretien préalable. Pour une évaluation complète ou une ordonnance, consultez un médecin local.'
+          lejos: 'Si vous ne pouvez pas vous rendre à Mexico, la téléconsultation n’est possible que si vous êtes au Mexique et déjà patient(e), ou comme entretien préalable. Pour une évaluation complète ou une ordonnance, consultez un médecin local.'
         },
         frances: 'Pour une consultation entièrement en français, prévenez-nous par WhatsApp pour confirmer l’assistante de traduction.'
       },
@@ -201,7 +201,7 @@
         hotel: [['wa', 'Écrire par WhatsApp pour organiser la visite'], ['recep', 'Prévenir la réception que vous attendez le médecin et donner votre numéro de chambre'], ['pago', 'Prévoir le paiement en pesos : carte, virement ou espèces']],
         domicilio: [['wa', 'Demander la visite par WhatsApp'], ['ant', 'Faire le virement de l’acompte (50 % du tarif de votre quartier)'], ['dir', 'Préparer votre adresse complète et un point de repère']],
         teleconsulta: [['wa', 'Réserver la téléconsultation par WhatsApp'], ['pago', 'Payer avant l’appel vidéo (nous vous indiquons comment par WhatsApp)'], ['app', 'Préparer l’application d’appel vidéo (Google Meet, WhatsApp ou FaceTime) et une bonne connexion']],
-        fr: ['fr', 'Prévenir à l’avance par WhatsApp pour confirmer l’assistante de traduction'], frNo: 'L’assistante de traduction n’est pas disponible en téléconsultation ni à domicile.'
+        fr: ['fr', 'Prévenir à l’avance par WhatsApp pour confirmer l’assistante de traduction']
       }
     }
   };
@@ -660,7 +660,6 @@
       ul.appendChild(h('li', {}, [c]));
     });
     cajaLista.appendChild(h('div', { class: 'pl-list-head' }, [h('h3', { class: 'pl-q', text: LL.titulo }), anillo]));
-    if (lFrances && !conFr) cajaLista.appendChild(h('p', { class: 'pl-note', text: LL.frNo }));
     cajaLista.appendChild(ul);
     cajaLista.appendChild(h('p', { class: 'pl-done-msg', text: LL.listo }));
     cajaLista.appendChild(h('p', { class: 'pl-note', text: LL.local }));
