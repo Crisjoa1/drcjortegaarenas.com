@@ -1,7 +1,7 @@
 {
   "plantilla": "plantilla-espana.html",
   "tipo": "servicio",
-  "revisado": "2026-11-28",
+  "revisado": "2026-12-08",
   "audiencia": {"es": "Viajeros procedentes de España en la Ciudad de México"},
   "es": {
     "path": "/viaja-desde-espana/",

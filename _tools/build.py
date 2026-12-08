@@ -288,8 +288,8 @@ OFFERS = [  # (es, en, precio "desde" en MXN) — deben coincidir con las tarifa
     ('Consulta a domicilio', 'House call', 1000),
     ('Consulta en consultorio', 'Clinic visit', 1000),
     ('Teleconsulta', 'Telemedicine consultation', 700),
-    ('Paquete Viajero', 'Traveler Package', 2200),
-    ('Certificado médico digital', 'Digital medical certificate', 500),
+    ('Paquete Viajero', 'Traveler Package', 2600),
+    ('Certificado médico digital', 'Digital medical certificate', 700),
 ]
 
 
