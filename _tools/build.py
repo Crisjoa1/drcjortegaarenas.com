@@ -386,7 +386,7 @@ def tarifas():
       zona:Polanco          → 'A' o 'B' (zona de hotel según las etiquetas de zona)
       hotel:Polanco:0..2    → visita a hotel en esa zona (0 ordinario; 1 especial y 2 festivo, solo hoteles con acuerdo previo)
       consultorio:Polanco   → consulta en la sede de ese nombre
-      domicilio:Polanco:0   → consulta a domicilio en la fila que menciona ese nombre (solo horario ordinario)
+      domicilio:Polanco:0..2 → consulta a domicilio en la fila que menciona ese nombre (1 especial y 2 festivo, solo pacientes conocidos)
       anticipo:Polanco       → 50 % de la consulta en esa sede (anticipo por transferencia si se agenda por WhatsApp; en Cal.com se paga el 100 %)
       anticipo-domicilio:Polanco → 50 % de la tarifa ordinaria a domicilio (anticipo por transferencia)
       asistente-frances      → asistente de traducción al francés (tabla de procedimientos)
@@ -490,7 +490,7 @@ def planear_datos():
     for k in t:
         if k.startswith('domicilio:') and k.endswith(':0'):
             area = k.split(':')[1]
-            domicilio[area] = {'precios': [num(t[f'domicilio:{area}:0'])]}  # solo horario ordinario
+            domicilio[area] = {'precios': [num(t[f'domicilio:{area}:{i}']) for i in range(3)]}  # especial y festivo: solo pacientes conocidos
             if f'seguimiento:{area}' in t:
                 domicilio[area]['seguimiento'] = num(t[f'seguimiento:{area}'])
     consultorio = {}

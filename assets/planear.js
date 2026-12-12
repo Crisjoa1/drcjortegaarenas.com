@@ -28,19 +28,20 @@
       sinServicio: 'Sin servicio en esa fecha y hora. Elija otra fecha.', soloTele: 'Ese día no hay consulta presencial (consultorio, hotel ni domicilio). La teleconsulta sí está disponible y se agenda por WhatsApp.', fueraAnio: 'Para fechas posteriores, consulte por WhatsApp.',
       solo20: 'Entre semana: a las 18:30, primera vez (1 h 30 min) o subsecuente (50 min); a las 20:00, solo subsecuente (50 min). Sábado: primera vez a las 11:00 y subsecuentes a las 13:00 o 14:00.', sabHoy: 'Los sábados, la cita en consultorio se pide solo por WhatsApp, con al menos un día de anticipación, porque hay que apartar el consultorio y no siempre hay espacio. Al escribir, indique si es primera vez o subsecuente. Por WhatsApp se confirma con un anticipo del 50 % por transferencia y el resto se paga en el consultorio.',
       zonaOtra: 'Esa zona se cotiza por WhatsApp.',
-      domFuera: 'La consulta a domicilio es solo en horario ordinario: lunes a viernes de 9:00 a 20:00 y sábado de 9:00 a 15:00 (no hay domicilio en domingos ni festivos). Elija otra fecha u hora.',
+      domFuera: 'La consulta a domicilio es en horario ordinario: lunes a viernes de 9:00 a 20:00 y sábado de 9:00 a 15:00. Fuera de ese horario (noches, sábado después de las 15:00, domingos y festivos) es solo para pacientes que ya se atendieron con el médico: si es su caso, marque la casilla de abajo.',
+      conocido: 'Ya soy paciente del médico', conocidoNota: 'Necesario para domicilio en noches, sábado después de las 15:00, domingos y festivos: solo pacientes que ya se atendieron con el médico, con acuerdo previo por WhatsApp.', domConocido: 'Fuera de horario, la consulta a domicilio es solo para pacientes conocidos y se confirma por WhatsApp según la agenda del médico.',
       hotelFuera: 'Noches, sábado después de las 15:00, domingos y festivos: solo para hoteles con acuerdo previo con el médico. Si su hotel no lo tiene, elija una hora de lunes a viernes de 9:00 a 20:00 o sábado de 9:00 a 15:00.',
       cita: 'Visita con cita, no inmediata: la hora se confirma por WhatsApp según la agenda del médico (puede ser más tarde el mismo día u otro día). Ante una urgencia, llame al 911.',
       horario: ['Horario ordinario', 'Horario especial', 'Festivo oficial'],
       motivo: { oficial: 'festivo oficial', tradicional: 'festivo tradicional', domingo: 'domingo', sabado: 'sábado después de las 15:00', noche: 'noche (20:01 a 08:59)' },
       linea: { consulta: 'Consulta', subsecuente: 'Consulta subsecuente', festivo: 'Consulta en día festivo', visita: 'Visita', seguimiento: 'Seguimiento a domicilio', iv: 'Hidratación intravenosa (si está indicada)', enf: 'Honorario de enfermería', asis: 'Asistente de traducción al francés', tele: 'Teleconsulta' },
       total: 'Total estimado', sinIV: 'Si la hidratación no está indicada',
-      cuando: { consultorio: ['Al reservar en línea (100 % de la consulta)', 'En el consultorio, el día de la cita'], domicilio: ['Anticipo por transferencia (50 % de la tarifa de su zona)', 'Al médico, en la visita'], hotel: [null, 'Al médico, en la visita (sin anticipo)'], teleconsulta: ['Antes de la videollamada', null] },
+      cuando: { consultorio: ['Al reservar en línea (100 % de la consulta)', 'En el consultorio, el día de la cita'], domicilio: ['Anticipo por transferencia (50 % de la tarifa ordinaria de su zona)', 'Al médico, en la visita'], hotel: [null, 'Al médico, en la visita (sin anticipo)'], teleconsulta: ['Antes de la videollamada', null] },
       pago: {
         consultorio: 'Al reservar en línea se paga el 100 % de la consulta ({a}). Si usted cancela, ese pago no es reembolsable, pero puede reprogramar sin costo si avisa con 24 horas o más. Si le conviene más, agende por WhatsApp: se confirma con una transferencia del 50 % ({b}), el resto se paga en el consultorio y, si cancela con 24 horas o más, se le devuelve (si fue transferencia SPEI desde una cuenta bancaria). La asistente de traducción, si la eligió, se paga en el consultorio. Después de reservar, envíe un WhatsApp.',
-        consultorioFestivo: 'El consultorio no abre en días festivos oficiales ni tradicionales. Ese día puede pedir teleconsulta por WhatsApp (no hay consulta a domicilio en festivos).',
+        consultorioFestivo: 'El consultorio no abre en días festivos oficiales ni tradicionales. Ese día puede pedir teleconsulta por WhatsApp (la consulta a domicilio en festivo es solo para pacientes conocidos).',
         hotel: 'Sin anticipo: se paga directamente al médico, en pesos (tarjeta, transferencia o efectivo).',
-        domicilio: 'Se solicita por WhatsApp y se confirma con una transferencia del 50 % de la tarifa de su zona ({a}); el resto, incluidas la hidratación intravenosa y la enfermería si se aplican, se paga al médico en la visita.',
+        domicilio: 'Se solicita por WhatsApp y se confirma con una transferencia del 50 % de la tarifa ordinaria de su zona ({a}); el resto (y, fuera de horario, la diferencia), incluidas la hidratación intravenosa y la enfermería si se aplican, se paga al médico en la visita.',
         cancelaWA: 'Si cancela con 24 horas o más de anticipación, se le devuelve la transferencia, siempre que haya sido SPEI desde una cuenta bancaria (la app de su banco sí cuenta), no por Mercado Pago, PayPal u otras plataformas de pago.',
         teleconsulta: 'Se agenda por WhatsApp; el pago completo se hace antes de la videollamada y ahí se le indica cómo pagar.', teleFestivo: 'Se agenda por WhatsApp; el pago completo se hace antes de la videollamada.'
       },
@@ -59,7 +60,7 @@
         resT: 'Servicio sugerido', calcular: 'Calcular el costo', atras: 'Atrás',
         res: {
           hotel: 'El médico va a su habitación, con cita. Escriba por WhatsApp: la hora se confirma según la agenda del médico (puede ser más tarde el mismo día u otro día); no es atención inmediata.',
-          domicilio: 'El médico va a su casa, con cita, de lunes a viernes de 9:00 a 20:00 o sábado de 9:00 a 15:00. Se solicita por WhatsApp y la hora se confirma según la agenda del médico.',
+          domicilio: 'El médico va a su casa, con cita, de lunes a viernes de 9:00 a 20:00 o sábado de 9:00 a 15:00 (fuera de ese horario, solo pacientes conocidos). Se solicita por WhatsApp y la hora se confirma según la agenda del médico.',
           consultorio: 'Consulta en Del Valle, Roma o Polanco, con cita en línea o por WhatsApp.',
           teleconsulta: 'Por videollamada, sin traslados; se agenda por WhatsApp. Solo para pacientes subsecuentes o, si es la primera vez, como entrevista previa; después, si así se decide, se agenda una consulta presencial. Por teleconsulta no se recetan antibióticos ni medicamentos controlados: la farmacia necesita la receta original con firma autógrafa, así que esos casos requieren consulta presencial. Si la teleconsulta termina en una consulta presencial, se cobran las dos; si cree que puede necesitar uno de estos medicamentos, le conviene agendar directamente la consulta presencial.',
           lejos: 'Si no puede trasladarse a la Ciudad de México, la teleconsulta solo es posible si se encuentra en México y ya es paciente, o como entrevista previa. Para una valoración completa o una receta, acuda con un médico local.'
@@ -92,19 +93,20 @@
       sinServicio: 'No service on that date and time. Please choose another date.', soloTele: 'There are no in-person visits that day (clinic, hotel or house call). Telemedicine is available and is booked on WhatsApp.', fueraAnio: 'For later dates, please ask on WhatsApp.',
       solo20: 'Weekdays: at 6:30 pm, a first visit (1 h 30 min) or a follow-up (50 min); at 8 pm, follow-up only (50 min). Saturday: first visit at 11 am and follow-ups at 1 or 2 pm.', sabHoy: 'On Saturdays, clinic appointments are requested on WhatsApp only, at least one day ahead, because the room has to be reserved and is not always available. When you write, please say whether it is a first visit or a follow-up. On WhatsApp it is confirmed with a 50% bank transfer and the rest is paid at the clinic.',
       zonaOtra: 'That area is quoted on WhatsApp.',
-      domFuera: 'House calls are only during standard hours: Monday to Friday 9 am–8 pm and Saturday 9 am–3 pm (no house calls on Sundays or holidays). Please choose another date or time.',
+      domFuera: 'House calls are during standard hours: Monday to Friday 9 am–8 pm and Saturday 9 am–3 pm. Outside those hours (nights, Saturdays after 3 pm, Sundays and holidays) they are only for patients the physician has already seen: if that is your case, tick the box below.',
+      conocido: 'I am already the physician’s patient', conocidoNota: 'Required for house calls at night, on Saturdays after 3 pm, Sundays and holidays: only for patients the physician has already seen, with prior agreement on WhatsApp.', domConocido: 'Outside standard hours, house calls are only for existing patients and are confirmed on WhatsApp based on the physician’s schedule.',
       hotelFuera: 'Nights, Saturdays after 3 pm, Sundays and holidays: only for hotels with a prior agreement with the physician. If your hotel does not have one, choose a time Monday to Friday 9 am–8 pm or Saturday 9 am–3 pm.',
       cita: 'Scheduled visit, not immediate care: the time is confirmed on WhatsApp based on the physician’s schedule (it may be later the same day or another day). In an emergency, call 911.',
       horario: ['Standard hours', 'Special hours', 'Official public holiday'],
       motivo: { oficial: 'official public holiday', tradicional: 'traditional holiday', domingo: 'Sunday', sabado: 'Saturday after 3:00 pm', noche: 'night (8:01 pm–8:59 am)' },
       linea: { consulta: 'Visit', subsecuente: 'Follow-up visit', festivo: 'Holiday visit', visita: 'Visit', seguimiento: 'Follow-up house call', iv: 'IV hydration (if indicated)', enf: 'Nursing fee', asis: 'French translation assistant', tele: 'Telemedicine' },
       total: 'Estimated total', sinIV: 'If IV hydration is not indicated',
-      cuando: { consultorio: ['When booking online (100% of the consultation)', 'At the clinic, on the day of the visit'], domicilio: ['Deposit by bank transfer (50% of the fee for your area)', 'To the physician, at the visit'], hotel: [null, 'To the physician, at the visit (no deposit)'], teleconsulta: ['Before the video call', null] },
+      cuando: { consultorio: ['When booking online (100% of the consultation)', 'At the clinic, on the day of the visit'], domicilio: ['Deposit by bank transfer (50% of the standard fee for your area)', 'To the physician, at the visit'], hotel: [null, 'To the physician, at the visit (no deposit)'], teleconsulta: ['Before the video call', null] },
       pago: {
         consultorio: 'When booking online you pay 100% of the consultation ({a}). If you cancel, this payment is non-refundable, but you can reschedule free of charge with at least 24 hours’ notice. If it suits you better, book on WhatsApp: it is confirmed with a 50% bank transfer ({b}), the rest is paid at the clinic and, if you cancel at least 24 hours ahead, it is refunded (if it was a SPEI transfer from a bank account). The translation assistant, if you chose her, is paid at the clinic. After booking, please send a WhatsApp message.',
-        consultorioFestivo: 'The clinic is closed on official and traditional holidays. That day you can request telemedicine via WhatsApp (there are no house calls on holidays).',
+        consultorioFestivo: 'The clinic is closed on official and traditional holidays. That day you can request telemedicine via WhatsApp (holiday house calls are only for existing patients).',
         hotel: 'No deposit: you pay the physician directly, in Mexican pesos (card, transfer or cash).',
-        domicilio: 'Requested on WhatsApp and confirmed with a bank transfer of 50% of the fee for your area ({a}); the rest, including IV hydration and nursing if given, is paid to the physician at the visit.',
+        domicilio: 'Requested on WhatsApp and confirmed with a bank transfer of 50% of the standard fee for your area ({a}); the rest (and, outside standard hours, the difference), including IV hydration and nursing if given, is paid to the physician at the visit.',
         cancelaWA: 'If you cancel at least 24 hours in advance, your transfer is refunded, as long as it was a SPEI transfer from a bank account (your bank’s app is fine), not via Mercado Pago, PayPal or other payment platforms.',
         teleconsulta: 'Booked on WhatsApp; full payment is made before the video call, and we tell you how to pay there.', teleFestivo: 'Booked on WhatsApp; full payment is made before the video call.'
       },
@@ -123,7 +125,7 @@
         resT: 'Suggested service', calcular: 'Estimate the cost', atras: 'Back',
         res: {
           hotel: 'The physician comes to your room, by appointment. Send a WhatsApp message: the time is confirmed based on the physician’s schedule (it may be later the same day or another day); this is not immediate care.',
-          domicilio: 'The physician comes to your home, by appointment, Monday to Friday 9 am–8 pm or Saturday 9 am–3 pm. Requested on WhatsApp; the time is confirmed based on the physician’s schedule.',
+          domicilio: 'The physician comes to your home, by appointment, Monday to Friday 9 am–8 pm or Saturday 9 am–3 pm (outside those hours, existing patients only). Requested on WhatsApp; the time is confirmed based on the physician’s schedule.',
           consultorio: 'A clinic visit in Del Valle, Roma or Polanco, booked online or on WhatsApp.',
           teleconsulta: 'By video call, no travel needed; booked on WhatsApp. Only for follow-up patients or, for a first contact, as a preliminary interview; afterwards, if so decided, an in-person visit is booked. Antibiotics and controlled medicines are not prescribed by telemedicine: the pharmacy needs the original prescription with a handwritten signature, so those cases require an in-person visit. If the telemedicine visit ends up requiring an in-person visit, both are charged; if you think you may need one of these medicines, it is better to book the in-person visit directly.',
           lejos: 'If you cannot travel to Mexico City, telemedicine is only possible if you are in Mexico and already a patient, or as a preliminary interview. For a full assessment or a prescription, see a local doctor.'
@@ -156,19 +158,20 @@
       sinServicio: 'Aucun service à cette date et à cette heure. Choisissez une autre date.', soloTele: 'Pas de consultation en présentiel ce jour-là (cabinet, hôtel ou domicile). La téléconsultation reste possible et se réserve par WhatsApp.', fueraAnio: 'Pour des dates ultérieures, renseignez-vous par WhatsApp.',
       solo20: 'En semaine : à 18 h 30, première consultation (1 h 30) ou suivi (50 min) ; à 20 h, suivi uniquement (50 min). Samedi : première consultation à 11 h et suivis à 13 h ou 14 h.', sabHoy: 'Le samedi, les rendez-vous au cabinet se demandent uniquement par WhatsApp, au moins la veille, car il faut réserver le cabinet et il n’y a pas toujours de place. En écrivant, précisez s’il s’agit d’une première consultation ou d’un suivi. Par WhatsApp, le rendez-vous est confirmé par un virement de 50 % et le reste se règle au cabinet.',
       zonaOtra: 'Ce quartier fait l’objet d’un devis par WhatsApp.',
-      domFuera: 'La visite à domicile a lieu uniquement aux horaires ordinaires : du lundi au vendredi de 9 h à 20 h et le samedi de 9 h à 15 h (pas de visite à domicile le dimanche ni les jours fériés). Choisissez une autre date ou heure.',
+      domFuera: 'La visite à domicile a lieu aux horaires ordinaires : du lundi au vendredi de 9 h à 20 h et le samedi de 9 h à 15 h. En dehors de ces horaires (nuits, samedi après 15 h, dimanches et jours fériés), elle est réservée aux patients déjà vus par le médecin : si c’est votre cas, cochez la case ci-dessous.',
+      conocido: 'Je suis déjà patient(e) du médecin', conocidoNota: 'Nécessaire pour une visite à domicile la nuit, le samedi après 15 h, le dimanche et les jours fériés : uniquement pour les patients déjà vus par le médecin, avec accord préalable par WhatsApp.', domConocido: 'Hors horaires, la visite à domicile est réservée aux patients déjà suivis et se confirme par WhatsApp selon l’agenda du médecin.',
       hotelFuera: 'Nuits, samedi après 15 h, dimanches et jours fériés : uniquement pour les hôtels ayant un accord préalable avec le médecin. Si votre hôtel n’en a pas, choisissez une heure du lundi au vendredi de 9 h à 20 h ou le samedi de 9 h à 15 h.',
       cita: 'Visite sur rendez-vous, pas de prise en charge immédiate : l’heure est confirmée par WhatsApp selon l’agenda du médecin (le rendez-vous peut avoir lieu plus tard le même jour ou un autre jour). En cas d’urgence, appelez le 911.',
       horario: ['Horaires ordinaires', 'Horaires spéciaux', 'Jour férié officiel'],
       motivo: { oficial: 'jour férié officiel', tradicional: 'jour férié traditionnel', domingo: 'dimanche', sabado: 'samedi après 15 h', noche: 'nuit (20 h 01 – 8 h 59)' },
       linea: { consulta: 'Consultation', subsecuente: 'Consultation de suivi', festivo: 'Consultation un jour férié', visita: 'Visite', seguimiento: 'Visite de suivi à domicile', iv: 'Hydratation intraveineuse (si indiquée)', enf: 'Honoraires infirmiers', asis: 'Assistante de traduction en français', tele: 'Téléconsultation' },
       total: 'Total estimé', sinIV: 'Si l’hydratation n’est pas indiquée',
-      cuando: { consultorio: ['En réservant en ligne (100 % de la consultation)', 'Au cabinet, le jour du rendez-vous'], domicilio: ['Acompte par virement (50 % du tarif de votre quartier)', 'Au médecin, lors de la visite'], hotel: [null, 'Au médecin, lors de la visite (sans acompte)'], teleconsulta: ['Avant l’appel vidéo', null] },
+      cuando: { consultorio: ['En réservant en ligne (100 % de la consultation)', 'Au cabinet, le jour du rendez-vous'], domicilio: ['Acompte par virement (50 % du tarif ordinaire de votre quartier)', 'Au médecin, lors de la visite'], hotel: [null, 'Au médecin, lors de la visite (sans acompte)'], teleconsulta: ['Avant l’appel vidéo', null] },
       pago: {
         consultorio: 'En réservant en ligne, vous payez 100 % de la consultation ({a}). Si vous annulez, ce paiement n’est pas remboursable, mais vous pouvez reporter le rendez-vous sans frais en prévenant au moins 24 heures à l’avance. Si cela vous convient mieux, réservez par WhatsApp : le rendez-vous est confirmé par un virement de 50 % ({b}), le reste se règle au cabinet et, si vous annulez au moins 24 heures à l’avance, il vous est remboursé (s’il s’agit d’un virement SPEI depuis un compte bancaire). L’assistante de traduction, si vous l’avez choisie, se règle au cabinet. Après la réservation, envoyez un message WhatsApp.',
-        consultorioFestivo: 'Le cabinet est fermé les jours fériés officiels et traditionnels. Ce jour-là, vous pouvez demander une téléconsultation par WhatsApp (pas de visite à domicile les jours fériés).',
+        consultorioFestivo: 'Le cabinet est fermé les jours fériés officiels et traditionnels. Ce jour-là, vous pouvez demander une téléconsultation par WhatsApp (la visite à domicile un jour férié est réservée aux patients déjà suivis).',
         hotel: 'Sans acompte : vous payez directement le médecin, en pesos (carte, virement ou espèces).',
-        domicilio: 'Se demande par WhatsApp et se confirme par un virement de 50 % du tarif de votre quartier ({a}) ; le reste, y compris l’hydratation intraveineuse et les soins infirmiers le cas échéant, se règle au médecin lors de la visite.',
+        domicilio: 'Se demande par WhatsApp et se confirme par un virement de 50 % du tarif ordinaire de votre quartier ({a}) ; le reste (et, hors horaires, la différence), y compris l’hydratation intraveineuse et les soins infirmiers le cas échéant, se règle au médecin lors de la visite.',
         cancelaWA: 'Si vous annulez au moins 24 heures à l’avance, votre virement vous est remboursé, à condition qu’il s’agisse d’un virement SPEI depuis un compte bancaire (l’application de votre banque est acceptée), et non via Mercado Pago, PayPal ou une autre plateforme de paiement.',
         teleconsulta: 'Se réserve par WhatsApp ; le paiement complet se fait avant l’appel vidéo et nous vous indiquons comment payer.', teleFestivo: 'Se réserve par WhatsApp ; le paiement complet se fait avant l’appel vidéo.'
       },
@@ -187,7 +190,7 @@
         resT: 'Service suggéré', calcular: 'Estimer le coût', atras: 'Retour',
         res: {
           hotel: 'Le médecin vient dans votre chambre, sur rendez-vous. Écrivez par WhatsApp : l’heure est confirmée selon l’agenda du médecin (le rendez-vous peut avoir lieu plus tard le même jour ou un autre jour) ; ce n’est pas une prise en charge immédiate.',
-          domicilio: 'Le médecin vient chez vous, sur rendez-vous, du lundi au vendredi de 9 h à 20 h ou le samedi de 9 h à 15 h. Se demande par WhatsApp ; l’heure est confirmée selon l’agenda du médecin.',
+          domicilio: 'Le médecin vient chez vous, sur rendez-vous, du lundi au vendredi de 9 h à 20 h ou le samedi de 9 h à 15 h (en dehors de ces horaires, uniquement pour les patients déjà suivis). Se demande par WhatsApp ; l’heure est confirmée selon l’agenda du médecin.',
           consultorio: 'Consultation à Del Valle, Roma ou Polanco, sur rendez-vous en ligne ou par WhatsApp.',
           teleconsulta: 'Par appel vidéo, sans déplacement ; se réserve par WhatsApp. Uniquement pour les patients déjà suivis ou, la première fois, comme entretien préalable ; ensuite, si cela est décidé, une consultation en présentiel est programmée. Les antibiotiques et les médicaments contrôlés ne sont pas prescrits en téléconsultation : la pharmacie a besoin de l’ordonnance originale avec signature manuscrite, ces cas nécessitent donc une consultation en présentiel. Si la téléconsultation aboutit à une consultation en présentiel, les deux sont facturées ; si vous pensez avoir besoin de l’un de ces médicaments, mieux vaut réserver directement une consultation en présentiel.',
           lejos: 'Si vous ne pouvez pas vous rendre à Mexico, la téléconsultation n’est possible que si vous êtes au Mexique et déjà patient(e), ou comme entretien préalable. Pour une évaluation complète ou une ordonnance, consultez un médecin local.'
@@ -325,7 +328,8 @@
       r.notas.push(L.cita, L.pago.hotel);
     } else if (s.svc === 'domicilio') {
       var area = D.domicilio[s.zona];
-      if (hz.n !== 0) { r.error = L.domFuera; return r; }  // domicilio: solo horario ordinario
+      if (hz.n !== 0 && !s.conocido) { r.error = L.domFuera; return r; }  // fuera de horario: solo pacientes conocidos
+      if (hz.n !== 0) r.notas.push(L.domConocido);
       if (s.seguimiento && area.seguimiento && hz.n === 0) add(L.linea.seguimiento + ' · ' + s.zona, area.seguimiento);
       else add(L.linea.visita + ' · ' + s.zona, area.precios[hz.n]);
       r.ahora = area.precios[0] / 2;
@@ -398,7 +402,7 @@
   window.addEventListener('resize', moverIndicador);
 
   /* ── cotizador ────────────────────────────── */
-  var S = { svc: null, sede: 'Del Valle', tipo: 'primera', zona: null, fecha: '', hora: '', iv: false, junto: false, asistente: false, seguimiento: false };
+  var S = { svc: null, sede: 'Del Valle', tipo: 'primera', zona: null, fecha: '', hora: '', iv: false, junto: false, asistente: false, seguimiento: false, conocido: false };
   var URLP = new URLSearchParams(location.search), PRE = raiz.dataset || {};
   var PREF = URLP.get('zona') || PRE.zona || null;
   function zonaPara(svc) {
@@ -444,7 +448,7 @@
     formulario.appendChild(paso(1, L.paso[0], [chips(L.paso[0], ['consultorio', 'hotel', 'domicilio', 'teleconsulta'].map(function (k) { return { v: k, t: L.svc[k], d: L.svcDesc[k] }; }), S.svc, function (v) {
       var nuevo = S.svc !== v;
       S.svc = v;
-      if (nuevo) { S.hora = ''; S.zona = zonaPara(v); S.iv = S.junto = S.asistente = S.seguimiento = false; }
+      if (nuevo) { S.hora = ''; S.zona = zonaPara(v); S.iv = S.junto = S.asistente = S.seguimiento = S.conocido = false; }
       dibujarForm(); calcular(); entrar(formulario.lastElementChild);
     }, true)]));
     if (!S.svc) return;
@@ -486,6 +490,7 @@
     if (avisoFechas) contCuando.push(h('p', { class: 'pl-note pl-bloqueadas', text: avisoFechas }));
     formulario.appendChild(paso(n++, L.paso[2], contCuando));
     var extras = [];
+    if (S.svc === 'domicilio') extras.push(casilla(L.conocido, S.conocido, function (v) { S.conocido = v; dibujarForm(); calcular(); }, L.conocidoNota));
     if (S.svc === 'hotel' || S.svc === 'domicilio') {
       extras.push(casilla(L.iv, S.iv, function (v) { S.iv = v; if (!v) S.junto = false; dibujarForm(); calcular(); }));
       if (S.iv) extras.push(casilla(L.junto, S.junto, function (v) { S.junto = v; calcular(); }, L.juntoNota));
@@ -500,11 +505,12 @@
     resultado.innerHTML = '';
     if (r.error) {
       resultado.appendChild(h('p', { class: 'pl-empty', text: r.error }));
+      if (r.error === L.domFuera) resultado.appendChild(casilla(L.conocido, S.conocido, function (v) { S.conocido = v; dibujarForm(); calcular(); }, L.conocidoNota));  // calcular igual si ya es paciente
       if (r.error === L.zonaOtra || r.error === L.fueraAnio) resultado.appendChild(botonWA(mensaje(null)));
       totalEl.dataset.valor = 0;
       return;
     }
-    var etiqueta = L.horario[r.horario.n] + (r.horario.por ? ' · ' + L.motivo[r.horario.por] : '');
+    var etiqueta = L.horario[r.horario.n] + (r.horario.por && r.horario.por !== 'oficial' ? ' · ' + L.motivo[r.horario.por] : '');  // sin repetir «festivo oficial»
     resultado.appendChild(h('span', { class: 'pl-badge pl-badge-' + r.horario.n, text: etiqueta }));
     var tabla = h('dl', { class: 'pl-lines' });
     r.lineas.forEach(function (l) { tabla.appendChild(h('div', {}, [h('dt', { text: l[0] }), h('dd', { text: mxn(l[1]) })])); });
@@ -532,6 +538,7 @@
     else if (S.zona && S.zona !== 'otra') partes.push(S.zona);
     if (S.fecha && S.hora) partes.push(fechaBonita(S.fecha) + ' ' + S.hora + (r && r.horario ? ' (' + L.horario[r.horario.n] + ')' : ''));
     if (S.svc === 'domicilio' && S.seguimiento) partes.push(L.seguimiento);
+    if (S.svc === 'domicilio' && S.conocido) partes.push(L.conocido);
     if (S.iv) partes.push(L.linea.iv);
     if (S.asistente) partes.push(L.linea.asis);
     if (r && r.total) partes.push(L.waTotal + ': ' + mxn(r.total));
@@ -668,7 +675,7 @@
     };
     var aviso = h('span', { class: 'pl-note', role: 'status' });
     cajaLista.appendChild(h('div', { class: 'pl-actions' }, [
-      h('a', { class: 'hero-cta', href: '#', text: LL.enviar, onclick: function (e) { e.preventDefault(); window.open('https://wa.me/?text=' + encodeURIComponent(texto()), '_blank', 'noopener'); } }),
+      h('a', { class: 'hero-cta', href: 'https://wa.me/', target: '_blank', rel: 'noopener', text: LL.enviar, onclick: function () { this.href = 'https://wa.me/?text=' + encodeURIComponent(texto()); } }),  // enlace real: no lo bloquean los teléfonos
       h('button', { type: 'button', class: 'hero-cta ghost', text: LL.copiar, onclick: function () {
         var t = texto();
         (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { aviso.textContent = LL.copiado; }, function () {
