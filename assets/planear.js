@@ -36,13 +36,13 @@
       motivo: { oficial: 'festivo oficial', tradicional: 'festivo tradicional', domingo: 'domingo', sabado: 'sábado después de las 15:00', noche: 'noche (20:01 a 08:59)' },
       linea: { consulta: 'Consulta', subsecuente: 'Consulta subsecuente', festivo: 'Consulta en día festivo', visita: 'Visita', seguimiento: 'Seguimiento a domicilio', iv: 'Hidratación intravenosa (si está indicada)', enf: 'Honorario de enfermería', asis: 'Asistente de traducción al francés', tele: 'Teleconsulta' },
       total: 'Total estimado', sinIV: 'Si la hidratación no está indicada',
-      cuando: { consultorio: ['Al reservar en línea (100 % de la consulta)', 'En el consultorio, el día de la cita'], domicilio: ['Anticipo por transferencia (50 % de la tarifa ordinaria de su zona)', 'Al médico, en la visita'], hotel: [null, 'Al médico, en la visita (sin anticipo)'], teleconsulta: ['Antes de la videollamada', null] },
+      cuando: { consultorio: ['Al reservar en línea (100 % de la consulta)', 'En el consultorio, el día de la cita'], domicilio: ['Anticipo por transferencia (50 % de la tarifa ordinaria de su zona)', 'Al médico, en la visita'], hotel: ['Anticipo por transferencia (50 % de la visita)', 'Al médico, en la visita'], teleconsulta: ['Antes de la videollamada', null] },
       pago: {
-        consultorio: 'Al reservar en línea se paga el 100 % de la consulta ({a}). Si usted cancela, ese pago no es reembolsable, pero puede reprogramar sin costo si avisa con 24 horas o más. Si le conviene más, agende por WhatsApp: se confirma con una transferencia del 50 % ({b}), el resto se paga en el consultorio y, si cancela con 24 horas o más, se le devuelve (si fue transferencia SPEI desde una cuenta bancaria). La asistente de traducción, si la eligió, se paga en el consultorio. Después de reservar, envíe un WhatsApp.',
+        consultorio: 'Al reservar en línea se paga el 100 % de la consulta ({a}); por WhatsApp, la cita se confirma con una transferencia del 50 % ({b}) y el resto se paga en el consultorio. Después de reservar en línea es obligatorio enviar un WhatsApp y llenar el consentimiento informado; sin ellos, la cita se da por cancelada. La asistente de traducción, si la eligió, se paga en el consultorio.',
         consultorioFestivo: 'El consultorio no abre en días festivos oficiales ni tradicionales. Ese día puede pedir teleconsulta por WhatsApp (la consulta a domicilio en festivo es solo para pacientes conocidos).',
-        hotel: 'Sin anticipo: se paga directamente al médico, en pesos (tarjeta, transferencia o efectivo).',
+        hotel: 'Se confirma con un anticipo del 50 % de la visita por transferencia; el resto se paga al médico en pesos (tarjeta, transferencia o efectivo). Si su hotel tiene convenio con el médico, todo se paga en la visita.',
         domicilio: 'Se solicita por WhatsApp y se confirma con una transferencia del 50 % de la tarifa ordinaria de su zona ({a}); el resto (y, fuera de horario, la diferencia), incluidas la hidratación intravenosa y la enfermería si se aplican, se paga al médico en la visita.',
-        cancelaWA: 'Si cancela con 24 horas o más de anticipación, se le devuelve la transferencia, siempre que haya sido SPEI desde una cuenta bancaria (la app de su banco sí cuenta), no por Mercado Pago, PayPal u otras plataformas de pago.',
+        cancelaWA: 'Sin reembolsos: una vez confirmada la cita, lo pagado no se devuelve. Puede cambiar la fecha una sola vez si avisa con 24 horas o más. Si nosotros cancelamos, le devolvemos el anticipo si fue por transferencia SPEI desde una cuenta bancaria; si no, reprogramamos sin costo.',
         teleconsulta: 'Se agenda por WhatsApp; el pago completo se hace antes de la videollamada y ahí se le indica cómo pagar.', teleFestivo: 'Se agenda por WhatsApp; el pago completo se hace antes de la videollamada.'
       },
       aviso: 'Estimación con los honorarios publicados. El médico confirma el total al coordinar su cita. No incluye procedimientos, medicamentos ni documentos. Atención desde los 12 años; los menores de 18 vienen con madre, padre o tutor. No se atiende a personas embarazadas.',
@@ -101,13 +101,13 @@
       motivo: { oficial: 'official public holiday', tradicional: 'traditional holiday', domingo: 'Sunday', sabado: 'Saturday after 3:00 pm', noche: 'night (8:01 pm–8:59 am)' },
       linea: { consulta: 'Visit', subsecuente: 'Follow-up visit', festivo: 'Holiday visit', visita: 'Visit', seguimiento: 'Follow-up house call', iv: 'IV hydration (if indicated)', enf: 'Nursing fee', asis: 'French translation assistant', tele: 'Telemedicine' },
       total: 'Estimated total', sinIV: 'If IV hydration is not indicated',
-      cuando: { consultorio: ['When booking online (100% of the consultation)', 'At the clinic, on the day of the visit'], domicilio: ['Deposit by bank transfer (50% of the standard fee for your area)', 'To the physician, at the visit'], hotel: [null, 'To the physician, at the visit (no deposit)'], teleconsulta: ['Before the video call', null] },
+      cuando: { consultorio: ['When booking online (100% of the consultation)', 'At the clinic, on the day of the visit'], domicilio: ['Deposit by bank transfer (50% of the standard fee for your area)', 'To the physician, at the visit'], hotel: ['Deposit by bank transfer (50% of the visit)', 'To the physician, at the visit'], teleconsulta: ['Before the video call', null] },
       pago: {
-        consultorio: 'When booking online you pay 100% of the consultation ({a}). If you cancel, this payment is non-refundable, but you can reschedule free of charge with at least 24 hours’ notice. If it suits you better, book on WhatsApp: it is confirmed with a 50% bank transfer ({b}), the rest is paid at the clinic and, if you cancel at least 24 hours ahead, it is refunded (if it was a SPEI transfer from a bank account). The translation assistant, if you chose her, is paid at the clinic. After booking, please send a WhatsApp message.',
+        consultorio: 'When booking online you pay 100% of the consultation ({a}); on WhatsApp, the appointment is confirmed with a 50% bank transfer ({b}) and the rest is paid at the clinic. After booking online you must send a WhatsApp and fill in the informed consent; without them, the appointment is considered cancelled. The translation assistant, if you chose her, is paid at the clinic.',
         consultorioFestivo: 'The clinic is closed on official and traditional holidays. That day you can request telemedicine via WhatsApp (holiday house calls are only for existing patients).',
-        hotel: 'No deposit: you pay the physician directly, in Mexican pesos (card, transfer or cash).',
+        hotel: 'Confirmed with a 50% deposit of the visit fee by bank transfer; the rest is paid to the physician in Mexican pesos (card, transfer or cash). If your hotel has an agreement with the physician, everything is paid at the visit.',
         domicilio: 'Requested on WhatsApp and confirmed with a bank transfer of 50% of the standard fee for your area ({a}); the rest (and, outside standard hours, the difference), including IV hydration and nursing if given, is paid to the physician at the visit.',
-        cancelaWA: 'If you cancel at least 24 hours in advance, your transfer is refunded, as long as it was a SPEI transfer from a bank account (your bank’s app is fine), not via Mercado Pago, PayPal or other payment platforms.',
+        cancelaWA: 'No refunds: once an appointment is confirmed, payments are non-refundable. You may reschedule once with at least 24 hours’ notice. If we cancel, we refund your deposit if it was a SPEI transfer from a bank account; otherwise, we reschedule free of charge.',
         teleconsulta: 'Booked on WhatsApp; full payment is made before the video call, and we tell you how to pay there.', teleFestivo: 'Booked on WhatsApp; full payment is made before the video call.'
       },
       aviso: 'Estimate based on the published fees. The physician confirms the total when arranging your visit. Procedures, medications and documents are not included. We see patients aged 12 and older; under 18s come with a parent or legal guardian. We do not see pregnant patients.',
@@ -166,13 +166,13 @@
       motivo: { oficial: 'jour férié officiel', tradicional: 'jour férié traditionnel', domingo: 'dimanche', sabado: 'samedi après 15 h', noche: 'nuit (20 h 01 – 8 h 59)' },
       linea: { consulta: 'Consultation', subsecuente: 'Consultation de suivi', festivo: 'Consultation un jour férié', visita: 'Visite', seguimiento: 'Visite de suivi à domicile', iv: 'Hydratation intraveineuse (si indiquée)', enf: 'Honoraires infirmiers', asis: 'Assistante de traduction en français', tele: 'Téléconsultation' },
       total: 'Total estimé', sinIV: 'Si l’hydratation n’est pas indiquée',
-      cuando: { consultorio: ['En réservant en ligne (100 % de la consultation)', 'Au cabinet, le jour du rendez-vous'], domicilio: ['Acompte par virement (50 % du tarif ordinaire de votre quartier)', 'Au médecin, lors de la visite'], hotel: [null, 'Au médecin, lors de la visite (sans acompte)'], teleconsulta: ['Avant l’appel vidéo', null] },
+      cuando: { consultorio: ['En réservant en ligne (100 % de la consultation)', 'Au cabinet, le jour du rendez-vous'], domicilio: ['Acompte par virement (50 % du tarif ordinaire de votre quartier)', 'Au médecin, lors de la visite'], hotel: ['Acompte par virement (50 % de la visite)', 'Au médecin, lors de la visite'], teleconsulta: ['Avant l’appel vidéo', null] },
       pago: {
-        consultorio: 'En réservant en ligne, vous payez 100 % de la consultation ({a}). Si vous annulez, ce paiement n’est pas remboursable, mais vous pouvez reporter le rendez-vous sans frais en prévenant au moins 24 heures à l’avance. Si cela vous convient mieux, réservez par WhatsApp : le rendez-vous est confirmé par un virement de 50 % ({b}), le reste se règle au cabinet et, si vous annulez au moins 24 heures à l’avance, il vous est remboursé (s’il s’agit d’un virement SPEI depuis un compte bancaire). L’assistante de traduction, si vous l’avez choisie, se règle au cabinet. Après la réservation, envoyez un message WhatsApp.',
+        consultorio: 'En réservant en ligne, vous payez 100 % de la consultation ({a}) ; par WhatsApp, le rendez-vous est confirmé par un virement de 50 % ({b}) et le reste se règle au cabinet. Après une réservation en ligne, vous devez obligatoirement envoyer un WhatsApp et remplir le consentement éclairé ; sans cela, le rendez-vous est considéré comme annulé. L’assistante de traduction, si vous l’avez choisie, se règle au cabinet.',
         consultorioFestivo: 'Le cabinet est fermé les jours fériés officiels et traditionnels. Ce jour-là, vous pouvez demander une téléconsultation par WhatsApp (la visite à domicile un jour férié est réservée aux patients déjà suivis).',
-        hotel: 'Sans acompte : vous payez directement le médecin, en pesos (carte, virement ou espèces).',
+        hotel: 'Confirmée par un acompte de 50 % de la visite par virement ; le reste se règle au médecin en pesos (carte, virement ou espèces). Si votre hôtel a un accord avec le médecin, tout se règle lors de la visite.',
         domicilio: 'Se demande par WhatsApp et se confirme par un virement de 50 % du tarif ordinaire de votre quartier ({a}) ; le reste (et, hors horaires, la différence), y compris l’hydratation intraveineuse et les soins infirmiers le cas échéant, se règle au médecin lors de la visite.',
-        cancelaWA: 'Si vous annulez au moins 24 heures à l’avance, votre virement vous est remboursé, à condition qu’il s’agisse d’un virement SPEI depuis un compte bancaire (l’application de votre banque est acceptée), et non via Mercado Pago, PayPal ou une autre plateforme de paiement.',
+        cancelaWA: 'Aucun remboursement : une fois le rendez-vous confirmé, les sommes versées ne sont pas remboursées. Vous pouvez changer la date une seule fois en prévenant au moins 24 heures à l’avance. Si nous annulons, nous remboursons l’acompte s’il a été versé par virement SPEI depuis un compte bancaire ; sinon, nous reportons le rendez-vous sans frais.',
         teleconsulta: 'Se réserve par WhatsApp ; le paiement complet se fait avant l’appel vidéo et nous vous indiquons comment payer.', teleFestivo: 'Se réserve par WhatsApp ; le paiement complet se fait avant l’appel vidéo.'
       },
       aviso: 'Estimation selon les honoraires publiés. Le médecin confirme le total en planifiant votre rendez-vous. Les actes, les médicaments et les documents ne sont pas inclus. Consultations dès 12 ans ; les mineurs viennent avec un parent ou un tuteur légal. Nous ne recevons pas les personnes enceintes.',
@@ -320,12 +320,14 @@
         r.notas.push(L.pago.consultorio.replace('{a}', mxn(r.ahora)).replace('{b}', mxn(r.total / 2)));
         r.reservar = (s.tipo === 'subsecuente' ? D.calSub : D.cal)[s.sede];
       }
+      r.notas.push(L.pago.cancelaWA);
       if (s.asistente) asistente(s, hz, add, r);
     } else if (s.svc === 'hotel') {
       var letra = D.hotel.zonas[s.zona];
       add(L.linea.visita + ' · ' + s.zona, D.hotel[letra][hz.n]);
+      r.ahora = D.hotel[letra][hz.n] / 2;  // anticipo del 50 % de la visita (hoteles sin convenio)
       if (hz.n !== 0) r.notas.push(L.hotelFuera);  // fuera de horario: solo hoteles con acuerdo previo
-      r.notas.push(L.cita, L.pago.hotel);
+      r.notas.push(L.cita, L.pago.hotel, L.pago.cancelaWA);
     } else if (s.svc === 'domicilio') {
       var area = D.domicilio[s.zona];
       if (hz.n !== 0 && !s.conocido) { r.error = L.domFuera; return r; }  // fuera de horario: solo pacientes conocidos
@@ -346,7 +348,6 @@
       r.notas.push(L.ivNota.replace('{iv}', mxn(D.iv)));
       if (s.junto) r.notas.push(L.juntoNota);
     }
-    if (s.svc === 'hotel') r.ahora = 0;
     if (s.svc === 'teleconsulta') r.ahora = r.total;  // la intérprete no se paga por adelantado
     if (s.svc !== 'consultorio' && s.asistente) asistente(s, hz, add, r);
     if (r.ahora != null) r.despues = r.total - r.ahora;

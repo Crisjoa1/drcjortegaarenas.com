@@ -284,11 +284,11 @@ def physician(lang):
 
 
 OFFERS = [  # (es, en, precio "desde" en MXN) — deben coincidir con las tarifas publicadas
-    ('Visita médica en hotel', 'Hotel medical visit', 2500),
-    ('Consulta a domicilio', 'House call', 1000),
-    ('Consulta en consultorio', 'Clinic visit', 1000),
-    ('Teleconsulta', 'Telemedicine consultation', 700),
-    ('Paquete Viajero', 'Traveler Package', 2600),
+    ('Visita médica en hotel', 'Hotel medical visit', 2700),
+    ('Consulta a domicilio', 'House call', 1100),
+    ('Consulta en consultorio', 'Clinic visit', 1100),
+    ('Teleconsulta', 'Telemedicine consultation', 800),
+    ('Paquete Viajero', 'Traveler Package', 2700),
     ('Certificado médico digital', 'Digital medical certificate', 700),
 ]
 
