@@ -19,9 +19,7 @@
       paso: ['¿Qué servicio necesita?', '¿Dónde?', '¿Cuándo?', 'Extras'],
       sede: 'Sede', zona: 'Zona', otraZona: 'Otra zona', tipo: 'Tipo de consulta', primera: 'Primera vez', subsecuente: 'Subsecuente',
       seguimiento: 'Es una consulta de seguimiento', fecha: 'Fecha', hora: 'Hora',
-      iv: 'Hidratación intravenosa, si el médico la indica', ivNota: 'Solo adultos (18 años o más). El médico valora primero; si no está indicada, no se cobran los {iv}; la enfermería tampoco, salvo que haya pedido que la enfermera llegue junto con el médico.',
-      junto: 'Prefiero que la enfermera llegue junto con el médico', juntoNota: 'Así evita esperar alrededor de 1 h 30 min, pero el honorario de enfermería se cobra aunque la hidratación no esté indicada.',
-      asistente: 'Asistente de traducción al francés', sinAsistente: 'La asistente de francés no está disponible en esa fecha: la consulta será en español o inglés y no se cobra la asistente.', asistenteNota: 'Apoyo administrativo y de traducción; no realiza actos médicos. Mismo honorario que enfermería ($1,500 en horario ordinario, $2,500 en horario especial y $3,500 en festivo oficial); no se incluye en el pago en línea: se paga directamente en la consulta. Avise por WhatsApp con anticipación para confirmar su disponibilidad.',
+      asistente: 'Asistente de traducción al francés', sinAsistente: 'La asistente de francés no está disponible en esa fecha: la consulta será en español o inglés y no se cobra la asistente.', asistenteNota: 'Apoyo administrativo y de traducción; no realiza actos médicos. Mismo honorario que enfermería ($1,600 en horario ordinario, $2,700 en horario especial y $3,800 en festivo oficial); no se incluye en el pago en línea: se paga directamente en la consulta. Avise por WhatsApp con anticipación para confirmar su disponibilidad.',
       elija: 'Elija un servicio para ver el costo.', faltaFecha: 'Elija fecha y hora para calcular.', pasada: 'Esa fecha ya pasó. Elija una fecha a partir de hoy.',
       cerrado: 'El consultorio no abre ese día. Horario: lunes a viernes de 18:30 a 21:00 y sábado de 11:00 a 15:00.',
       bloq: 'Próximas fechas sin servicio: ', bloqCons: 'El consultorio también cierra en festivos oficiales y tradicionales.', al: 'al', desdeHora: 'desde las {h}', soloTeleCorto: 'solo teleconsulta', sep: '; ',
@@ -36,14 +34,14 @@
       waHotel: 'Compartir con la recepción', waHotelHola: 'Solicitud de visita médica en hotel con el Dr. Ortega-Arenas', waHotelCierre: 'Para coordinarla, por favor escriban por WhatsApp al +52 595 109 3969 con el nombre del huésped y el número de habitación.',
       horario: ['Horario ordinario', 'Horario especial', 'Festivo oficial'],
       motivo: { oficial: 'festivo oficial', tradicional: 'festivo tradicional', domingo: 'domingo', sabado: 'sábado después de las 15:00', noche: 'noche (20:01 a 08:59)' },
-      linea: { consulta: 'Consulta', subsecuente: 'Consulta subsecuente', festivo: 'Consulta en día festivo', visita: 'Visita', seguimiento: 'Seguimiento a domicilio', iv: 'Hidratación intravenosa (si está indicada)', enf: 'Honorario de enfermería', asis: 'Asistente de traducción al francés', tele: 'Teleconsulta' },
-      total: 'Total estimado', sinIV: 'Si la hidratación no está indicada',
+      linea: { consulta: 'Consulta', subsecuente: 'Consulta subsecuente', festivo: 'Consulta en día festivo', visita: 'Visita', seguimiento: 'Seguimiento a domicilio', asis: 'Asistente de traducción al francés', tele: 'Teleconsulta' },
+      total: 'Total estimado',
       cuando: { consultorio: ['Al reservar en línea (100 % de la consulta)', 'En el consultorio, el día de la cita'], domicilio: ['Anticipo por transferencia (50 % de la tarifa ordinaria de su zona)', 'Al médico, en la visita'], hotel: ['Anticipo por transferencia (50 % de la visita)', 'Al médico, en la visita'], teleconsulta: ['Antes de la videollamada', null] },
       pago: {
         consultorio: 'Al reservar en línea se paga el 100 % de la consulta ({a}); por WhatsApp, la cita se confirma con una transferencia del 50 % ({b}) y el resto se paga en el consultorio. Después de reservar en línea es obligatorio enviar un WhatsApp y llenar el consentimiento informado; sin ellos, la cita se da por cancelada. La asistente de traducción, si la eligió, se paga en el consultorio.',
         consultorioFestivo: 'El consultorio no abre en días festivos oficiales ni tradicionales. Ese día puede pedir teleconsulta por WhatsApp (la consulta a domicilio en festivo es solo para pacientes conocidos).',
         hotel: 'Se confirma con un anticipo del 50 % de la visita por transferencia; el resto se paga al médico en pesos (tarjeta, transferencia o efectivo). Si su hotel tiene convenio con el médico, todo se paga en la visita.',
-        domicilio: 'Se solicita por WhatsApp y se confirma con una transferencia del 50 % de la tarifa ordinaria de su zona ({a}); el resto (y, fuera de horario, la diferencia), incluidas la hidratación intravenosa y la enfermería si se aplican, se paga al médico en la visita.',
+        domicilio: 'Se solicita por WhatsApp y se confirma con una transferencia del 50 % de la tarifa ordinaria de su zona ({a}); el resto (y, fuera de horario, la diferencia) se paga al médico en la visita.',
         cancelaWA: 'Sin reembolsos: una vez confirmada la cita, lo pagado no se devuelve. Puede cambiar la fecha una sola vez si avisa con 24 horas o más. Si nosotros cancelamos, le devolvemos el anticipo si fue por transferencia SPEI desde una cuenta bancaria; si no, reprogramamos sin costo.',
         teleconsulta: 'Se agenda por WhatsApp; el pago completo se hace antes de la videollamada y ahí se le indica cómo pagar.', teleFestivo: 'Se agenda por WhatsApp; el pago completo se hace antes de la videollamada.'
       },
@@ -55,7 +53,7 @@
         alarma: ["Dolor u opresión en el pecho, o dolor en brazo, mandíbula, cuello o espalda, con falta de aire, debilidad o sensación de desmayo", "Dificultad para respirar que aparece de pronto o empeora, o falta de aire en reposo", "Signos de EVC de aparición súbita: cara caída, brazo débil, habla arrastrada, pérdida de equilibrio o de la visión", "Pérdida del estado de alerta, desmayo, confusión súbita o dificultad para despertar a la persona", "Convulsión", "Sangrado abundante que no se detiene con presión directa, o vómito o evacuaciones con mucha sangre", "Reacción alérgica grave: hinchazón de labios, lengua o garganta, dificultad para respirar o tragar, o ronchas extensas con mareo", "Dolor abdominal intenso o que no cede, sobre todo con el abdomen duro", "Fiebre con rigidez de nuca, dolor de cabeza intenso, confusión o sensibilidad a la luz", "Deshidratación grave: no poder beber ni retener líquidos, orinar muy poco o nada, somnolencia o confusión", "Golpe en la cabeza con vómito, somnolencia o confusión; accidente de tránsito; posible fractura o herida profunda"],
         ninguno: 'Ninguno de estos', continuar: 'Continuar',
         urgT: 'Llame al 911 o acuda a urgencias ahora', urgS: 'Estos signos necesitan atención de urgencias. Este servicio es ambulatorio y no atiende urgencias. Si está en un hotel, avise también a la recepción.', urgLink: 'Ver la guía: cuándo ir a urgencias →',
-        quienT: '¿Quién es el paciente?', quien: ['Tiene 18 años o más y no está embarazada', 'Tiene entre 12 y 17 años y no está embarazada', 'Es menor de 12 años', 'Está embarazada'], menor: 'Durante la consulta debe estar presente su madre, padre o tutor, quien firma el consentimiento informado. La hidratación intravenosa es solo para adultos.',
+        quienT: '¿Quién es el paciente?', quien: ['Tiene 18 años o más y no está embarazada', 'Tiene entre 12 y 17 años y no está embarazada', 'Es menor de 12 años', 'Está embarazada'], menor: 'Durante la consulta debe estar presente su madre, padre o tutor, quien firma el consentimiento informado.',
         noT: 'Este servicio no atiende a menores de 12 años ni a personas embarazadas', noS: 'Acuda con un pediatra o con su ginecólogo-obstetra. Ante una emergencia, llame al 911.',
         dondeT: '¿Dónde está?', donde: ['En un hotel de la Ciudad de México', 'En una casa de la Ciudad de México', 'Puedo ir a un consultorio', 'Fuera de la Ciudad de México'],
         explT: '¿Necesita que lo revisen en persona?', expl: ['Sí: tengo síntomas que hay que revisar', 'No: renovar o revisar una receta (el médico decide si procede), revisar estudios, un seguimiento o una duda'],
@@ -86,9 +84,7 @@
       paso: ['Which service do you need?', 'Where?', 'When?', 'Extras'],
       sede: 'Location', zona: 'Area', otraZona: 'Other area', tipo: 'Type of visit', primera: 'First visit', subsecuente: 'Follow-up',
       seguimiento: 'This is a follow-up visit', fecha: 'Date', hora: 'Time',
-      iv: 'IV hydration, if the physician prescribes it', ivNota: 'Adults only (18 and older). The physician assesses first; if it is not indicated, the {iv} fee is not charged, and neither is the nursing fee unless you asked for the nurse to arrive with the physician.',
-      junto: 'I prefer the nurse to arrive together with the physician', juntoNota: 'This avoids waiting about 1 h 30 min, but the nursing fee is charged even if IV hydration is not indicated.',
-      asistente: 'French translation assistant', sinAsistente: 'The French assistant is not available on that date: the visit will be in Spanish or English and there is no assistant fee.', asistenteNota: 'Administrative and translation support only; she does not provide any medical care. Same fee as the nurse ($1,500 MXN at standard hours, $2,500 MXN after hours, $3,500 MXN on official holidays); it is not included in the online payment and is paid directly at the visit. Let us know in advance on WhatsApp so we can confirm her availability.',
+      asistente: 'French translation assistant', sinAsistente: 'The French assistant is not available on that date: the visit will be in Spanish or English and there is no assistant fee.', asistenteNota: 'Administrative and translation support only; she does not provide any medical care. Same fee as the nurse ($1,600 MXN at standard hours, $2,700 MXN after hours, $3,800 MXN on official holidays); it is not included in the online payment and is paid directly at the visit. Let us know in advance on WhatsApp so we can confirm her availability.',
       elija: 'Choose a service to see the cost.', faltaFecha: 'Choose a date and time to calculate.', pasada: 'That date has already passed. Please choose a date from today on.',
       cerrado: 'The clinic is closed that day. Hours: Monday to Friday 6:30–9 pm and Saturday 11 am–3 pm.',
       bloq: 'Upcoming dates with no service: ', bloqCons: 'The clinic is also closed on official and traditional holidays.', al: 'to', desdeHora: 'from {h}', soloTeleCorto: 'telemedicine only', sep: '; ',
@@ -103,14 +99,14 @@
       waHotel: 'Share with the front desk', waHotelHola: 'Hotel medical visit request with Dr. Ortega-Arenas', waHotelCierre: 'To arrange it, please message +52 595 109 3969 on WhatsApp with the guest’s name and room number.',
       horario: ['Standard hours', 'Special hours', 'Official public holiday'],
       motivo: { oficial: 'official public holiday', tradicional: 'traditional holiday', domingo: 'Sunday', sabado: 'Saturday after 3:00 pm', noche: 'night (8:01 pm–8:59 am)' },
-      linea: { consulta: 'Visit', subsecuente: 'Follow-up visit', festivo: 'Holiday visit', visita: 'Visit', seguimiento: 'Follow-up house call', iv: 'IV hydration (if indicated)', enf: 'Nursing fee', asis: 'French translation assistant', tele: 'Telemedicine' },
-      total: 'Estimated total', sinIV: 'If IV hydration is not indicated',
+      linea: { consulta: 'Visit', subsecuente: 'Follow-up visit', festivo: 'Holiday visit', visita: 'Visit', seguimiento: 'Follow-up house call', asis: 'French translation assistant', tele: 'Telemedicine' },
+      total: 'Estimated total',
       cuando: { consultorio: ['When booking online (100% of the consultation)', 'At the clinic, on the day of the visit'], domicilio: ['Deposit by bank transfer (50% of the standard fee for your area)', 'To the physician, at the visit'], hotel: ['Deposit by bank transfer (50% of the visit)', 'To the physician, at the visit'], teleconsulta: ['Before the video call', null] },
       pago: {
         consultorio: 'When booking online you pay 100% of the consultation ({a}); on WhatsApp, the appointment is confirmed with a 50% bank transfer ({b}) and the rest is paid at the clinic. After booking online you must send a WhatsApp and fill in the informed consent; without them, the appointment is considered cancelled. The translation assistant, if you chose her, is paid at the clinic.',
         consultorioFestivo: 'The clinic is closed on official and traditional holidays. That day you can request telemedicine via WhatsApp (holiday house calls are only for existing patients).',
         hotel: 'Confirmed with a 50% deposit of the visit fee by bank transfer; the rest is paid to the physician in Mexican pesos (card, transfer or cash). If your hotel has an agreement with the physician, everything is paid at the visit.',
-        domicilio: 'Requested on WhatsApp and confirmed with a bank transfer of 50% of the standard fee for your area ({a}); the rest (and, outside standard hours, the difference), including IV hydration and nursing if given, is paid to the physician at the visit.',
+        domicilio: 'Requested on WhatsApp and confirmed with a bank transfer of 50% of the standard fee for your area ({a}); the rest (and, outside standard hours, the difference) is paid to the physician at the visit.',
         cancelaWA: 'No refunds: once an appointment is confirmed, payments are non-refundable. You may reschedule once with at least 24 hours’ notice. If we cancel, we refund your deposit if it was a SPEI transfer from a bank account; otherwise, we reschedule free of charge.',
         teleconsulta: 'Booked on WhatsApp; full payment is made before the video call, and we tell you how to pay there.', teleFestivo: 'Booked on WhatsApp; full payment is made before the video call.'
       },
@@ -122,7 +118,7 @@
         alarma: ["Chest pain or pressure, or pain in the arm, jaw, neck or back, with shortness of breath, weakness or feeling faint", "Trouble breathing that starts suddenly or gets worse, or shortness of breath at rest", "Sudden signs of a stroke: facial droop, arm weakness, slurred speech, loss of balance or vision", "Loss of consciousness, fainting, sudden confusion or difficulty waking the person", "A seizure", "Heavy bleeding that does not stop with direct pressure, or vomit or stools with a lot of blood", "A severe allergic reaction: swelling of the lips, tongue or throat, trouble breathing or swallowing, or widespread hives with dizziness", "Severe abdominal pain or pain that does not ease, especially with a hard belly", "Fever with a stiff neck, severe headache, confusion or sensitivity to light", "Severe dehydration: unable to drink or keep fluids down, passing little or no urine, drowsiness or confusion", "A blow to the head followed by vomiting, drowsiness or confusion; a traffic accident; a possible broken bone or a deep wound"],
         ninguno: 'None of these', continuar: 'Continue',
         urgT: 'Call 911 or go to an emergency room now', urgS: 'These signs need emergency care. This is an outpatient service and does not handle emergencies. If you are at a hotel, also tell the front desk.', urgLink: 'Read the guide: when to go to the ER →',
-        quienT: 'Who is the patient?', quien: ['Aged 18 or older and not pregnant', 'Aged 12 to 17 and not pregnant', 'Under 12 years old', 'Pregnant'], menor: 'A parent or legal guardian must be present during the visit and signs the informed consent. IV hydration is for adults only.',
+        quienT: 'Who is the patient?', quien: ['Aged 18 or older and not pregnant', 'Aged 12 to 17 and not pregnant', 'Under 12 years old', 'Pregnant'], menor: 'A parent or legal guardian must be present during the visit and signs the informed consent.',
         noT: 'This service does not see children under 12 or pregnant patients', noS: 'Please see a pediatrician or your obstetrician. In an emergency, call 911.',
         dondeT: 'Where are you?', donde: ['At a hotel in Mexico City', 'At a home in Mexico City', 'I can go to a clinic', 'Outside Mexico City'],
         explT: 'Do you need an in-person examination?', expl: ['Yes: I have symptoms that need to be checked', 'No: renewing or reviewing a prescription (the physician decides if appropriate), reviewing test results, a follow-up or a question'],
@@ -153,9 +149,7 @@
       paso: ['De quel service avez-vous besoin ?', 'Où ?', 'Quand ?', 'Options'],
       sede: 'Cabinet', zona: 'Quartier', otraZona: 'Autre quartier', tipo: 'Type de consultation', primera: 'Première consultation', subsecuente: 'Suivi',
       seguimiento: 'Il s’agit d’une visite de suivi', fecha: 'Date', hora: 'Heure',
-      iv: 'Hydratation intraveineuse, si le médecin la prescrit', ivNota: 'Adultes uniquement (18 ans ou plus). Le médecin évalue d’abord ; si elle n’est pas indiquée, les {iv} ne sont pas facturés, ni les honoraires infirmiers, sauf si vous avez demandé que l’infirmière arrive avec le médecin.',
-      junto: 'Je préfère que l’infirmière arrive avec le médecin', juntoNota: 'Vous évitez ainsi d’attendre environ 1 h 30, mais ses honoraires sont facturés même si l’hydratation n’est pas indiquée.',
-      asistente: 'Assistante de traduction en français', sinAsistente: 'L’assistante francophone n’est pas disponible à cette date : la consultation se déroulera en espagnol ou en anglais et l’assistante n’est pas facturée.', asistenteNota: 'Soutien administratif et de traduction uniquement ; elle ne réalise aucun acte médical. Mêmes honoraires que l’infirmière (1 500 MXN aux horaires ordinaires, 2 500 MXN hors horaires, 3 500 MXN les jours fériés officiels) ; ils ne sont pas inclus dans le paiement en ligne et se règlent directement lors de la consultation. Prévenez-nous à l’avance par WhatsApp pour vérifier sa disponibilité.',
+      asistente: 'Assistante de traduction en français', sinAsistente: 'L’assistante francophone n’est pas disponible à cette date : la consultation se déroulera en espagnol ou en anglais et l’assistante n’est pas facturée.', asistenteNota: 'Soutien administratif et de traduction uniquement ; elle ne réalise aucun acte médical. Mêmes honoraires que l’infirmière (1 600 MXN aux horaires ordinaires, 2 700 MXN hors horaires, 3 800 MXN les jours fériés officiels) ; ils ne sont pas inclus dans le paiement en ligne et se règlent directement lors de la consultation. Prévenez-nous à l’avance par WhatsApp pour vérifier sa disponibilité.',
       elija: 'Choisissez un service pour voir le coût.', faltaFecha: 'Choisissez une date et une heure pour calculer.', pasada: 'Cette date est déjà passée. Choisissez une date à partir d’aujourd’hui.',
       cerrado: 'Le cabinet est fermé ce jour-là. Horaires : du lundi au vendredi de 18 h 30 à 21 h et le samedi de 11 h à 15 h.',
       bloq: 'Prochaines dates sans service : ', bloqCons: 'Le cabinet est aussi fermé les jours fériés officiels et traditionnels.', al: 'au', desdeHora: 'à partir de {h}', soloTeleCorto: 'téléconsultation uniquement', sep: ' ; ',
@@ -170,14 +164,14 @@
       waHotel: 'Partager avec la réception', waHotelHola: 'Demande de visite médicale à l’hôtel avec le Dr Ortega-Arenas', waHotelCierre: 'Pour l’organiser, merci d’écrire par WhatsApp au +52 595 109 3969 avec le nom du client et le numéro de chambre.',
       horario: ['Horaires ordinaires', 'Horaires spéciaux', 'Jour férié officiel'],
       motivo: { oficial: 'jour férié officiel', tradicional: 'jour férié traditionnel', domingo: 'dimanche', sabado: 'samedi après 15 h', noche: 'nuit (20 h 01 – 8 h 59)' },
-      linea: { consulta: 'Consultation', subsecuente: 'Consultation de suivi', festivo: 'Consultation un jour férié', visita: 'Visite', seguimiento: 'Visite de suivi à domicile', iv: 'Hydratation intraveineuse (si indiquée)', enf: 'Honoraires infirmiers', asis: 'Assistante de traduction en français', tele: 'Téléconsultation' },
-      total: 'Total estimé', sinIV: 'Si l’hydratation n’est pas indiquée',
+      linea: { consulta: 'Consultation', subsecuente: 'Consultation de suivi', festivo: 'Consultation un jour férié', visita: 'Visite', seguimiento: 'Visite de suivi à domicile', asis: 'Assistante de traduction en français', tele: 'Téléconsultation' },
+      total: 'Total estimé',
       cuando: { consultorio: ['En réservant en ligne (100 % de la consultation)', 'Au cabinet, le jour du rendez-vous'], domicilio: ['Acompte par virement (50 % du tarif ordinaire de votre quartier)', 'Au médecin, lors de la visite'], hotel: ['Acompte par virement (50 % de la visite)', 'Au médecin, lors de la visite'], teleconsulta: ['Avant l’appel vidéo', null] },
       pago: {
         consultorio: 'En réservant en ligne, vous payez 100 % de la consultation ({a}) ; par WhatsApp, le rendez-vous est confirmé par un virement de 50 % ({b}) et le reste se règle au cabinet. Après une réservation en ligne, vous devez obligatoirement envoyer un WhatsApp et remplir le consentement éclairé ; sans cela, le rendez-vous est considéré comme annulé. L’assistante de traduction, si vous l’avez choisie, se règle au cabinet.',
         consultorioFestivo: 'Le cabinet est fermé les jours fériés officiels et traditionnels. Ce jour-là, vous pouvez demander une téléconsultation par WhatsApp (la visite à domicile un jour férié est réservée aux patients déjà suivis).',
         hotel: 'Confirmée par un acompte de 50 % de la visite par virement ; le reste se règle au médecin en pesos (carte, virement ou espèces). Si votre hôtel a un accord avec le médecin, tout se règle lors de la visite.',
-        domicilio: 'Se demande par WhatsApp et se confirme par un virement de 50 % du tarif ordinaire de votre quartier ({a}) ; le reste (et, hors horaires, la différence), y compris l’hydratation intraveineuse et les soins infirmiers le cas échéant, se règle au médecin lors de la visite.',
+        domicilio: 'Se demande par WhatsApp et se confirme par un virement de 50 % du tarif ordinaire de votre quartier ({a}) ; le reste (et, hors horaires, la différence) se règle au médecin lors de la visite.',
         cancelaWA: 'Aucun remboursement : une fois le rendez-vous confirmé, les sommes versées ne sont pas remboursées. Vous pouvez changer la date une seule fois en prévenant au moins 24 heures à l’avance. Si nous annulons, nous remboursons l’acompte s’il a été versé par virement SPEI depuis un compte bancaire ; sinon, nous reportons le rendez-vous sans frais.',
         teleconsulta: 'Se réserve par WhatsApp ; le paiement complet se fait avant l’appel vidéo et nous vous indiquons comment payer.', teleFestivo: 'Se réserve par WhatsApp ; le paiement complet se fait avant l’appel vidéo.'
       },
@@ -189,7 +183,7 @@
         alarma: ["Douleur ou oppression dans la poitrine, ou douleur dans le bras, la mâchoire, le cou ou le dos, avec essoufflement, faiblesse ou sensation d’évanouissement", "Difficulté à respirer qui apparaît brusquement ou s’aggrave, ou essoufflement au repos", "Signes soudains d’AVC : visage qui tombe, bras faible, parole pâteuse, perte d’équilibre ou de vision", "Perte de connaissance, évanouissement, confusion soudaine ou difficulté à réveiller la personne", "Crise convulsive", "Saignement abondant qui ne s’arrête pas par une pression directe, ou vomissements ou selles contenant beaucoup de sang", "Réaction allergique grave : gonflement des lèvres, de la langue ou de la gorge, difficulté à respirer ou à avaler, ou urticaire étendue avec étourdissements", "Douleur abdominale intense ou qui ne cède pas, surtout si le ventre est dur", "Fièvre avec raideur de la nuque, mal de tête intense, confusion ou sensibilité à la lumière", "Déshydratation grave : impossibilité de boire ou de garder les liquides, très peu ou pas d’urine, somnolence ou confusion", "Coup à la tête suivi de vomissements, de somnolence ou de confusion ; accident de la route ; fracture possible ou plaie profonde"],
         ninguno: 'Aucun de ces signes', continuar: 'Continuer',
         urgT: 'Appelez le 911 ou allez aux urgences maintenant', urgS: 'Ces signes nécessitent des soins d’urgence. Ce service est ambulatoire et ne prend pas en charge les urgences. Si vous êtes à l’hôtel, prévenez aussi la réception.', urgLink: 'Lire le guide : quand aller aux urgences →',
-        quienT: 'Qui est le patient ?', quien: ['18 ans ou plus et pas enceinte', 'Entre 12 et 17 ans et pas enceinte', 'Moins de 12 ans', 'Enceinte'], menor: 'Un parent ou un tuteur légal doit être présent pendant la consultation et signe le consentement éclairé. L’hydratation intraveineuse est réservée aux adultes.',
+        quienT: 'Qui est le patient ?', quien: ['18 ans ou plus et pas enceinte', 'Entre 12 et 17 ans et pas enceinte', 'Moins de 12 ans', 'Enceinte'], menor: 'Un parent ou un tuteur légal doit être présent pendant la consultation et signe le consentement éclairé.',
         noT: 'Ce service ne reçoit pas les enfants de moins de 12 ans ni les personnes enceintes', noS: 'Consultez un pédiatre ou votre gynécologue-obstétricien. En cas d’urgence, appelez le 911.',
         dondeT: 'Où êtes-vous ?', donde: ['Dans un hôtel à Mexico', 'Dans un logement à Mexico', 'Je peux aller au cabinet', 'En dehors de Mexico'],
         explT: 'Avez-vous besoin d’un examen en personne ?', expl: ['Oui : j’ai des symptômes à examiner', 'Non : renouveler ou revoir une ordonnance (le médecin décide si c’est approprié), des résultats à revoir, un suivi ou une question'],
@@ -347,13 +341,6 @@
       else { add(L.linea.tele, D.teleconsulta[0]); r.notas.push(L.pago.teleconsulta); }
       r.notas.push(L.pago.cancelaWA);
     }
-    if ((s.svc === 'hotel' || s.svc === 'domicilio') && s.iv) {
-      r.base = r.total + (s.junto ? D.enfermeria[hz.n] : 0);
-      add(L.linea.iv, D.iv);
-      add(L.linea.enf, D.enfermeria[hz.n]);
-      r.notas.push(L.ivNota.replace('{iv}', mxn(D.iv)));
-      if (s.junto) r.notas.push(L.juntoNota);
-    }
     if (s.svc === 'teleconsulta') r.ahora = r.total;  // la intérprete no se paga por adelantado
     if (s.svc !== 'consultorio' && s.asistente) asistente(s, hz, add, r);
     if (r.ahora != null) r.despues = r.total - r.ahora;
@@ -409,7 +396,7 @@
   window.addEventListener('resize', moverIndicador);
 
   /* ── cotizador ────────────────────────────── */
-  var S = { svc: null, sede: 'Del Valle', tipo: 'primera', zona: null, fecha: '', hora: '', iv: false, junto: false, asistente: false, seguimiento: false, conocido: false };
+  var S = { svc: null, sede: 'Del Valle', tipo: 'primera', zona: null, fecha: '', hora: '', asistente: false, seguimiento: false, conocido: false };
   var URLP = new URLSearchParams(location.search), PRE = raiz.dataset || {};
   var PREF = URLP.get('zona') || PRE.zona || null;
   function zonaPara(svc) {
@@ -418,10 +405,9 @@
     return PREF && lista[PREF] ? PREF : (svc === 'hotel' ? 'Roma' : 'Del Valle');
   }
   if (PREF && D.consultorio[PREF]) S.sede = PREF;
-  var COT = URLP.get('cotizar') || PRE.cotizar, IV = URLP.get('iv') || PRE.iv;
+  var COT = URLP.get('cotizar') || PRE.cotizar;
   if (['consultorio', 'hotel', 'domicilio', 'teleconsulta'].indexOf(COT) >= 0) {
     S.svc = COT; S.zona = zonaPara(S.svc);
-    S.iv = IV === '1' && (S.svc === 'hotel' || S.svc === 'domicilio');
   }
   var P0 = paneles[0];
   var formulario = h('div', { class: 'pl-form' });
@@ -455,7 +441,7 @@
     formulario.appendChild(paso(1, L.paso[0], [chips(L.paso[0], ['consultorio', 'hotel', 'domicilio', 'teleconsulta'].map(function (k) { return { v: k, t: L.svc[k], d: L.svcDesc[k] }; }), S.svc, function (v) {
       var nuevo = S.svc !== v;
       S.svc = v;
-      if (nuevo) { S.hora = ''; S.zona = zonaPara(v); S.iv = S.junto = S.asistente = S.seguimiento = S.conocido = false; }
+      if (nuevo) { S.hora = ''; S.zona = zonaPara(v); S.asistente = S.seguimiento = S.conocido = false; }
       dibujarForm(); calcular(); entrar(formulario.lastElementChild);
     }, true)]));
     if (!S.svc) return;
@@ -499,8 +485,6 @@
     var extras = [];
     if (S.svc === 'domicilio') extras.push(casilla(L.conocido, S.conocido, function (v) { S.conocido = v; dibujarForm(); calcular(); }, L.conocidoNota));
     if (S.svc === 'hotel' || S.svc === 'domicilio') {
-      extras.push(casilla(L.iv, S.iv, function (v) { S.iv = v; if (!v) S.junto = false; dibujarForm(); calcular(); }));
-      if (S.iv) extras.push(casilla(L.junto, S.junto, function (v) { S.junto = v; calcular(); }, L.juntoNota));
     }
     extras.push(casilla(L.asistente, S.asistente, function (v) { S.asistente = v; calcular(); }));
     if (extras.length) formulario.appendChild(paso(n++, L.paso[3], extras));
@@ -524,7 +508,6 @@
     resultado.appendChild(tabla);
     resultado.appendChild(h('div', { class: 'pl-total' }, [h('p', { class: 'pl-total-l', text: L.total }), totalEl]));
     contar(totalEl, r.total);
-    if (r.base != null) resultado.appendChild(h('p', { class: 'pl-sub', text: L.sinIV + ': ' + mxn(r.base) }));
     var cuando = L.cuando[S.svc];
     if (r.ahora != null && cuando) {
       var pagos = h('dl', { class: 'pl-lines pl-pagos' });
@@ -547,7 +530,6 @@
     if (S.fecha && S.hora) partes.push(fechaBonita(S.fecha) + ' ' + S.hora + (r && r.horario ? ' (' + L.horario[r.horario.n] + ')' : ''));
     if (S.svc === 'domicilio' && S.seguimiento) partes.push(L.seguimiento);
     if (S.svc === 'domicilio' && S.conocido) partes.push(L.conocido);
-    if (S.iv) partes.push(L.linea.iv);
     if (S.asistente) partes.push(L.linea.asis);
     if (r && r.total) partes.push(L.waTotal + ': ' + mxn(r.total));
     var cuando = r && L.cuando[S.svc];

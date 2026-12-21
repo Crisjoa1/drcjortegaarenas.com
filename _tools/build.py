@@ -472,8 +472,6 @@ def fechas_lista(card, anio_base):
         yield li, dias, desde.group(1) if desde else '00:00'
 
 
-IV_PRECIO = 1800
-ENFERMERIA = [1500, 2500, 3500]
 
 
 def planear_datos():
@@ -502,10 +500,6 @@ def planear_datos():
                 consultorio[sede]['subsecuente'] = num(t[f'subsecuente:{sede}'])
     tele = next(c for c in soup.select('.service-card') if c.select_one('h3') and c.select_one('h3').get('data-es') == 'Teleconsulta')
     teleconsulta = [num(td.get_text()) for td in tele.select('tbody .price-col')]
-    # La hidratación intravenosa ya no se anuncia como servicio (28-nov-2026): solo vive en el cotizador,
-    # para cuando el médico la indica en la consulta. Precio de la vía y de enfermería (ordinario, especial, festivo).
-    iv = IV_PRECIO
-    enfermeria = ENFERMERIA
     asistente = [num(t[k]) for k in ('asistente-frances', 'asistente-frances-especial', 'asistente-frances-festivo')]
 
     anio_base = int(re.search(r'(\d{4})', soup.select_one('.schedule-card h3')['data-es']).group(1))
@@ -527,7 +521,7 @@ def planear_datos():
     tarjetas = {k: soup.select_one(f'.schedule-card:has(.schedule-type.{k})') for k in ('official', 'traditional', 'unavail')}
     return json.dumps({
         'hotel': hotel, 'domicilio': domicilio, 'consultorio': consultorio,
-        'teleconsulta': teleconsulta, 'iv': iv, 'enfermeria': enfermeria, 'asistente': asistente,
+        'teleconsulta': teleconsulta, 'asistente': asistente,
         'oficiales': [f['fecha'] for f in fechas(tarjetas['official'])],
         'tradicionales': [f['fecha'] for f in fechas(tarjetas['traditional'])],
         'sinServicio': fechas(tarjetas['unavail']),
