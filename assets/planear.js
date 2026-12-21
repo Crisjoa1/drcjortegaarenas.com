@@ -32,6 +32,8 @@
       conocido: 'Ya soy paciente del médico', conocidoNota: 'Necesario para domicilio en noches, sábado después de las 15:00, domingos y festivos: solo pacientes que ya se atendieron con el médico, con acuerdo previo por WhatsApp.', domConocido: 'Fuera de horario, la consulta a domicilio es solo para pacientes conocidos y se confirma por WhatsApp según la agenda del médico.',
       hotelFuera: 'Noches, sábado después de las 15:00, domingos y festivos: solo para hoteles con acuerdo previo con el médico. Si su hotel no lo tiene, elija una hora de lunes a viernes de 9:00 a 20:00 o sábado de 9:00 a 15:00.',
       cita: 'Visita con cita, no inmediata: la hora se confirma por WhatsApp según la agenda del médico (puede ser más tarde el mismo día u otro día). Ante una urgencia, llame al 911.',
+      citaHotel: 'Visita con cita, no inmediata. La coordina la recepción o el concierge de su hotel: pídales que nos escriban por WhatsApp al +52 595 109 3969 con su nombre y número de habitación; con ellos se confirma la hora según la agenda del médico (puede ser más tarde el mismo día u otro día). Ante una urgencia, llame al 911.',
+      waHotel: 'Compartir con la recepción', waHotelHola: 'Solicitud de visita médica en hotel con el Dr. Ortega-Arenas', waHotelCierre: 'Para coordinarla, por favor escriban por WhatsApp al +52 595 109 3969 con el nombre del huésped y el número de habitación.',
       horario: ['Horario ordinario', 'Horario especial', 'Festivo oficial'],
       motivo: { oficial: 'festivo oficial', tradicional: 'festivo tradicional', domingo: 'domingo', sabado: 'sábado después de las 15:00', noche: 'noche (20:01 a 08:59)' },
       linea: { consulta: 'Consulta', subsecuente: 'Consulta subsecuente', festivo: 'Consulta en día festivo', visita: 'Visita', seguimiento: 'Seguimiento a domicilio', iv: 'Hidratación intravenosa (si está indicada)', enf: 'Honorario de enfermería', asis: 'Asistente de traducción al francés', tele: 'Teleconsulta' },
@@ -59,7 +61,7 @@
         explT: '¿Necesita que lo revisen en persona?', expl: ['Sí: tengo síntomas que hay que revisar', 'No: renovar o revisar una receta (el médico decide si procede), revisar estudios, un seguimiento o una duda'],
         resT: 'Servicio sugerido', calcular: 'Calcular el costo', atras: 'Atrás',
         res: {
-          hotel: 'El médico va a su habitación, con cita. Escriba por WhatsApp: la hora se confirma según la agenda del médico (puede ser más tarde el mismo día u otro día); no es atención inmediata.',
+          hotel: 'El médico va a su habitación, con cita. Pida a la recepción o al concierge de su hotel que nos escriba por WhatsApp: con ellos se confirma la hora según la agenda del médico (puede ser más tarde el mismo día u otro día); no es atención inmediata.',
           domicilio: 'El médico va a su casa, con cita, de lunes a viernes de 9:00 a 20:00 o sábado de 9:00 a 15:00 (fuera de ese horario, solo pacientes conocidos). Se solicita por WhatsApp y la hora se confirma según la agenda del médico.',
           consultorio: 'Consulta en Del Valle, Roma o Polanco, con cita en línea o por WhatsApp.',
           teleconsulta: 'Por videollamada, sin traslados; se agenda por WhatsApp. Solo para pacientes subsecuentes o, si es la primera vez, como entrevista previa; después, si así se decide, se agenda una consulta presencial. Por teleconsulta no se recetan antibióticos ni medicamentos controlados: la farmacia necesita la receta original con firma autógrafa, así que esos casos requieren consulta presencial. Si la teleconsulta termina en una consulta presencial, se cobran las dos; si cree que puede necesitar uno de estos medicamentos, le conviene agendar directamente la consulta presencial.',
@@ -71,7 +73,7 @@
         titulo: 'Su lista', servicio: 'Su servicio', frances: 'Quiero la consulta en francés', listo: '¡Todo listo para su consulta!', borrar: 'Borrar marcas', enviar: 'Enviar por WhatsApp', copiar: 'Copiar lista', copiado: 'Lista copiada.', compartirT: 'Lista para mi consulta con el Dr. Ortega-Arenas ({s}):', compartirF: 'Formularios: drcjortegaarenas.com/formularios', local: 'Sus marcas se guardan solo en este dispositivo.',
         comun: [['form1', 'Llenar el consentimiento informado', '/formularios/'], ['form2', 'Llenar el cuestionario de salud', '/formularios/'], ['id', 'Tener a la mano su identificación oficial (INE o pasaporte): el consentimiento pide una foto'], ['meds', 'Anotar sus medicamentos con dosis, y sus alergias'], ['estudios', 'Reunir sus estudios previos (puede adjuntarlos en el cuestionario)']],
         consultorio: [['res', 'Reservar en línea y pagar la consulta (o agendar por WhatsApp con anticipo del 50 %)'], ['wa', 'Enviar un WhatsApp después de reservar']],
-        hotel: [['wa', 'Escribir por WhatsApp para coordinar la visita'], ['recep', 'Avisar a la recepción que espera al médico y dar su número de habitación'], ['pago', 'Tener lista la forma de pago en pesos: tarjeta, transferencia o efectivo']],
+        hotel: [['wa', 'Pedir a la recepción o al concierge que nos escriba por WhatsApp para coordinar la visita'], ['recep', 'Avisar a la recepción que espera al médico y dar su número de habitación'], ['pago', 'Tener lista la forma de pago en pesos: tarjeta, transferencia o efectivo']],
         domicilio: [['wa', 'Solicitar la visita por WhatsApp'], ['ant', 'Hacer la transferencia del anticipo (50 % de la tarifa de su zona)'], ['dir', 'Tener lista su dirección completa y una referencia']],
         teleconsulta: [['wa', 'Agendar la teleconsulta por WhatsApp'], ['pago', 'Hacer el pago antes de la videollamada (por WhatsApp se le indica cómo)'], ['app', 'Tener lista la app de la videollamada (Google Meet, WhatsApp o FaceTime) y buena conexión']],
         fr: ['fr', 'Avisar por WhatsApp con anticipación para confirmar a la asistente de traducción']
@@ -97,6 +99,8 @@
       conocido: 'I am already the physician’s patient', conocidoNota: 'Required for house calls at night, on Saturdays after 3 pm, Sundays and holidays: only for patients the physician has already seen, with prior agreement on WhatsApp.', domConocido: 'Outside standard hours, house calls are only for existing patients and are confirmed on WhatsApp based on the physician’s schedule.',
       hotelFuera: 'Nights, Saturdays after 3 pm, Sundays and holidays: only for hotels with a prior agreement with the physician. If your hotel does not have one, choose a time Monday to Friday 9 am–8 pm or Saturday 9 am–3 pm.',
       cita: 'Scheduled visit, not immediate care: the time is confirmed on WhatsApp based on the physician’s schedule (it may be later the same day or another day). In an emergency, call 911.',
+      citaHotel: 'Scheduled visit, not immediate care. It is arranged by your hotel’s front desk or concierge: ask them to message us on WhatsApp at +52 595 109 3969 with your name and room number; the time is confirmed with them based on the physician’s schedule (it may be later the same day or another day). In an emergency, call 911.',
+      waHotel: 'Share with the front desk', waHotelHola: 'Hotel medical visit request with Dr. Ortega-Arenas', waHotelCierre: 'To arrange it, please message +52 595 109 3969 on WhatsApp with the guest’s name and room number.',
       horario: ['Standard hours', 'Special hours', 'Official public holiday'],
       motivo: { oficial: 'official public holiday', tradicional: 'traditional holiday', domingo: 'Sunday', sabado: 'Saturday after 3:00 pm', noche: 'night (8:01 pm–8:59 am)' },
       linea: { consulta: 'Visit', subsecuente: 'Follow-up visit', festivo: 'Holiday visit', visita: 'Visit', seguimiento: 'Follow-up house call', iv: 'IV hydration (if indicated)', enf: 'Nursing fee', asis: 'French translation assistant', tele: 'Telemedicine' },
@@ -124,7 +128,7 @@
         explT: 'Do you need an in-person examination?', expl: ['Yes: I have symptoms that need to be checked', 'No: renewing or reviewing a prescription (the physician decides if appropriate), reviewing test results, a follow-up or a question'],
         resT: 'Suggested service', calcular: 'Estimate the cost', atras: 'Back',
         res: {
-          hotel: 'The physician comes to your room, by appointment. Send a WhatsApp message: the time is confirmed based on the physician’s schedule (it may be later the same day or another day); this is not immediate care.',
+          hotel: 'The physician comes to your room, by appointment. Ask your hotel’s front desk or concierge to message us on WhatsApp: the time is confirmed with them based on the physician’s schedule (it may be later the same day or another day); this is not immediate care.',
           domicilio: 'The physician comes to your home, by appointment, Monday to Friday 9 am–8 pm or Saturday 9 am–3 pm (outside those hours, existing patients only). Requested on WhatsApp; the time is confirmed based on the physician’s schedule.',
           consultorio: 'A clinic visit in Del Valle, Roma or Polanco, booked online or on WhatsApp.',
           teleconsulta: 'By video call, no travel needed; booked on WhatsApp. Only for follow-up patients or, for a first contact, as a preliminary interview; afterwards, if so decided, an in-person visit is booked. Antibiotics and controlled medicines are not prescribed by telemedicine: the pharmacy needs the original prescription with a handwritten signature, so those cases require an in-person visit. If the telemedicine visit ends up requiring an in-person visit, both are charged; if you think you may need one of these medicines, it is better to book the in-person visit directly.',
@@ -136,7 +140,7 @@
         titulo: 'Your checklist', servicio: 'Your service', frances: 'I want the visit in French', listo: 'You are all set for your visit!', borrar: 'Clear checkmarks', enviar: 'Send on WhatsApp', copiar: 'Copy list', copiado: 'List copied.', compartirT: 'Checklist for my visit with Dr. Ortega-Arenas ({s}):', compartirF: 'Forms: drcjortegaarenas.com/formularios', local: 'Your checkmarks are saved only on this device.',
         comun: [['form1', 'Fill in the informed consent form', '/formularios/'], ['form2', 'Fill in the health questionnaire', '/formularios/'], ['id', 'Have your official ID (passport or INE) at hand: the consent form asks for a photo'], ['meds', 'Write down your medications with doses, and your allergies'], ['estudios', 'Gather your previous test results (you can attach them to the questionnaire)']],
         consultorio: [['res', 'Book online and pay the consultation (or book on WhatsApp with a 50% deposit)'], ['wa', 'Send a WhatsApp message after booking']],
-        hotel: [['wa', 'Send a WhatsApp message to arrange the visit'], ['recep', 'Tell the front desk you are expecting the physician and give your room number'], ['pago', 'Have your payment ready in Mexican pesos: card, transfer or cash']],
+        hotel: [['wa', 'Ask the front desk or concierge to message us on WhatsApp to arrange the visit'], ['recep', 'Tell the front desk you are expecting the physician and give your room number'], ['pago', 'Have your payment ready in Mexican pesos: card, transfer or cash']],
         domicilio: [['wa', 'Request the visit on WhatsApp'], ['ant', 'Make the deposit transfer (50% of the fee for your area)'], ['dir', 'Have your full address and a landmark ready']],
         teleconsulta: [['wa', 'Book the video call on WhatsApp'], ['pago', 'Pay before the video call (we tell you how on WhatsApp)'], ['app', 'Have the video call app ready (Google Meet, WhatsApp or FaceTime) and a good connection']],
         fr: ['fr', 'Let us know on WhatsApp in advance so we can confirm the translation assistant']
@@ -162,6 +166,8 @@
       conocido: 'Je suis déjà patient(e) du médecin', conocidoNota: 'Nécessaire pour une visite à domicile la nuit, le samedi après 15 h, le dimanche et les jours fériés : uniquement pour les patients déjà vus par le médecin, avec accord préalable par WhatsApp.', domConocido: 'Hors horaires, la visite à domicile est réservée aux patients déjà suivis et se confirme par WhatsApp selon l’agenda du médecin.',
       hotelFuera: 'Nuits, samedi après 15 h, dimanches et jours fériés : uniquement pour les hôtels ayant un accord préalable avec le médecin. Si votre hôtel n’en a pas, choisissez une heure du lundi au vendredi de 9 h à 20 h ou le samedi de 9 h à 15 h.',
       cita: 'Visite sur rendez-vous, pas de prise en charge immédiate : l’heure est confirmée par WhatsApp selon l’agenda du médecin (le rendez-vous peut avoir lieu plus tard le même jour ou un autre jour). En cas d’urgence, appelez le 911.',
+      citaHotel: 'Visite sur rendez-vous, pas de prise en charge immédiate. Elle est organisée par la réception ou le concierge de votre hôtel : demandez-leur de nous écrire par WhatsApp au +52 595 109 3969 avec votre nom et votre numéro de chambre ; l’heure est confirmée avec eux selon l’agenda du médecin (le rendez-vous peut avoir lieu plus tard le même jour ou un autre jour). En cas d’urgence, appelez le 911.',
+      waHotel: 'Partager avec la réception', waHotelHola: 'Demande de visite médicale à l’hôtel avec le Dr Ortega-Arenas', waHotelCierre: 'Pour l’organiser, merci d’écrire par WhatsApp au +52 595 109 3969 avec le nom du client et le numéro de chambre.',
       horario: ['Horaires ordinaires', 'Horaires spéciaux', 'Jour férié officiel'],
       motivo: { oficial: 'jour férié officiel', tradicional: 'jour férié traditionnel', domingo: 'dimanche', sabado: 'samedi après 15 h', noche: 'nuit (20 h 01 – 8 h 59)' },
       linea: { consulta: 'Consultation', subsecuente: 'Consultation de suivi', festivo: 'Consultation un jour férié', visita: 'Visite', seguimiento: 'Visite de suivi à domicile', iv: 'Hydratation intraveineuse (si indiquée)', enf: 'Honoraires infirmiers', asis: 'Assistante de traduction en français', tele: 'Téléconsultation' },
@@ -189,7 +195,7 @@
         explT: 'Avez-vous besoin d’un examen en personne ?', expl: ['Oui : j’ai des symptômes à examiner', 'Non : renouveler ou revoir une ordonnance (le médecin décide si c’est approprié), des résultats à revoir, un suivi ou une question'],
         resT: 'Service suggéré', calcular: 'Estimer le coût', atras: 'Retour',
         res: {
-          hotel: 'Le médecin vient dans votre chambre, sur rendez-vous. Écrivez par WhatsApp : l’heure est confirmée selon l’agenda du médecin (le rendez-vous peut avoir lieu plus tard le même jour ou un autre jour) ; ce n’est pas une prise en charge immédiate.',
+          hotel: 'Le médecin vient dans votre chambre, sur rendez-vous. Demandez à la réception ou au concierge de votre hôtel de nous écrire par WhatsApp : l’heure est confirmée avec eux selon l’agenda du médecin (le rendez-vous peut avoir lieu plus tard le même jour ou un autre jour) ; ce n’est pas une prise en charge immédiate.',
           domicilio: 'Le médecin vient chez vous, sur rendez-vous, du lundi au vendredi de 9 h à 20 h ou le samedi de 9 h à 15 h (en dehors de ces horaires, uniquement pour les patients déjà suivis). Se demande par WhatsApp ; l’heure est confirmée selon l’agenda du médecin.',
           consultorio: 'Consultation à Del Valle, Roma ou Polanco, sur rendez-vous en ligne ou par WhatsApp.',
           teleconsulta: 'Par appel vidéo, sans déplacement ; se réserve par WhatsApp. Uniquement pour les patients déjà suivis ou, la première fois, comme entretien préalable ; ensuite, si cela est décidé, une consultation en présentiel est programmée. Les antibiotiques et les médicaments contrôlés ne sont pas prescrits en téléconsultation : la pharmacie a besoin de l’ordonnance originale avec signature manuscrite, ces cas nécessitent donc une consultation en présentiel. Si la téléconsultation aboutit à une consultation en présentiel, les deux sont facturées ; si vous pensez avoir besoin de l’un de ces médicaments, mieux vaut réserver directement une consultation en présentiel.',
@@ -201,7 +207,7 @@
         titulo: 'Votre liste', servicio: 'Votre service', frances: 'Je souhaite la consultation en français', listo: 'Tout est prêt pour votre consultation !', borrar: 'Effacer les coches', enviar: 'Envoyer par WhatsApp', copiar: 'Copier la liste', copiado: 'Liste copiée.', compartirT: 'Liste pour ma consultation avec le Dr Ortega-Arenas ({s}) :', compartirF: 'Formulaires : drcjortegaarenas.com/formularios', local: 'Vos coches sont enregistrées uniquement sur cet appareil.',
         comun: [['form1', 'Remplir le consentement éclairé', '/formularios/'], ['form2', 'Remplir le questionnaire de santé', '/formularios/'], ['id', 'Avoir votre pièce d’identité (passeport ou carte d’identité) : le consentement demande une photo'], ['meds', 'Noter vos médicaments avec les doses, et vos allergies'], ['estudios', 'Rassembler vos examens antérieurs (vous pouvez les joindre au questionnaire)']],
         consultorio: [['res', 'Réserver en ligne et payer la consultation (ou réserver par WhatsApp avec un acompte de 50 %)'], ['wa', 'Envoyer un message WhatsApp après la réservation']],
-        hotel: [['wa', 'Écrire par WhatsApp pour organiser la visite'], ['recep', 'Prévenir la réception que vous attendez le médecin et donner votre numéro de chambre'], ['pago', 'Prévoir le paiement en pesos : carte, virement ou espèces']],
+        hotel: [['wa', 'Demander à la réception ou au concierge de nous écrire par WhatsApp pour organiser la visite'], ['recep', 'Prévenir la réception que vous attendez le médecin et donner votre numéro de chambre'], ['pago', 'Prévoir le paiement en pesos : carte, virement ou espèces']],
         domicilio: [['wa', 'Demander la visite par WhatsApp'], ['ant', 'Faire le virement de l’acompte (50 % du tarif de votre quartier)'], ['dir', 'Préparer votre adresse complète et un point de repère']],
         teleconsulta: [['wa', 'Réserver la téléconsultation par WhatsApp'], ['pago', 'Payer avant l’appel vidéo (nous vous indiquons comment par WhatsApp)'], ['app', 'Préparer l’application d’appel vidéo (Google Meet, WhatsApp ou FaceTime) et une bonne connexion']],
         fr: ['fr', 'Prévenir à l’avance par WhatsApp pour confirmer l’assistante de traduction']
@@ -327,7 +333,7 @@
       add(L.linea.visita + ' · ' + s.zona, D.hotel[letra][hz.n]);
       r.ahora = D.hotel[letra][hz.n] / 2;  // anticipo del 50 % de la visita (hoteles sin convenio)
       if (hz.n !== 0) r.notas.push(L.hotelFuera);  // fuera de horario: solo hoteles con acuerdo previo
-      r.notas.push(L.cita, L.pago.hotel, L.pago.cancelaWA);
+      r.notas.push(L.citaHotel, L.pago.hotel, L.pago.cancelaWA);
     } else if (s.svc === 'domicilio') {
       var area = D.domicilio[s.zona];
       if (hz.n !== 0 && !s.conocido) { r.error = L.domFuera; return r; }  // fuera de horario: solo pacientes conocidos
@@ -534,7 +540,8 @@
     resultado.appendChild(acciones);
   }
   function mensaje(r) {
-    var partes = [L.waHola + ': ' + (S.svc ? L.svc[S.svc] : '')];
+    var hotel = S.svc === 'hotel';
+    var partes = [hotel ? L.waHotelHola : L.waHola + ': ' + (S.svc ? L.svc[S.svc] : '')];
     if (S.svc === 'consultorio') partes.push(S.sede + ' (' + (S.tipo === 'subsecuente' ? L.subsecuente : L.primera) + ')');
     else if (S.zona && S.zona !== 'otra') partes.push(S.zona);
     if (S.fecha && S.hora) partes.push(fechaBonita(S.fecha) + ' ' + S.hora + (r && r.horario ? ' (' + L.horario[r.horario.n] + ')' : ''));
@@ -548,10 +555,12 @@
       if (cuando[0] && r.ahora) partes.push(cuando[0] + ': ' + mxn(r.ahora));
       if (cuando[1] && r.despues) partes.push(cuando[1] + ': ' + mxn(r.despues));
     }
-    return partes.join(' · ') + '. ' + L.waCierre;
+    return partes.join(' · ') + '. ' + (hotel ? L.waHotelCierre : L.waCierre);
   }
   function botonWA(texto) {
-    return h('a', { class: 'hero-cta', href: 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(texto), target: '_blank', rel: 'noopener', text: L.wa });
+    // hotel: el huésped reenvía la cotización a su recepción; la visita la coordina el hotel, no el huésped
+    var hotel = S.svc === 'hotel';
+    return h('a', { class: 'hero-cta', href: 'https://wa.me/' + (hotel ? '' : D.whatsapp) + '?text=' + encodeURIComponent(texto), target: '_blank', rel: 'noopener', text: hotel ? L.waHotel : L.wa });
   }
   dibujarForm(); calcular();
 
@@ -627,8 +636,8 @@
     if (lang === 'fr') tarjeta.appendChild(h('p', { class: 'pl-note', text: G.frances }));
     var acciones = h('div', { class: 'pl-actions' }, [
       h('button', { type: 'button', class: 'hero-cta', text: G.calcular, onclick: function () { S.svc = svc; S.zona = zonaPara(svc); S.hora = ''; dibujarForm(); calcular(); lServicio = svc; dibujarLista(); abrir(0); } }),
-      h('a', { class: 'hero-cta ghost', href: 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(L.waHola + ': ' + L.svc[svc] + '. ' + L.waCierre), target: '_blank', rel: 'noopener', text: L.wa })
-    ]);
+      svc === 'hotel' ? null : h('a', { class: 'hero-cta ghost', href: 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(L.waHola + ': ' + L.svc[svc] + '. ' + L.waCierre), target: '_blank', rel: 'noopener', text: L.wa })
+    ].filter(Boolean));
     tarjeta.appendChild(acciones);
     guia.appendChild(tarjeta);
     guia.appendChild(h('button', { type: 'button', class: 'pl-back', text: '← ' + L.reiniciar, onclick: guiaAlarma }));
