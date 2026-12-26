@@ -429,7 +429,7 @@
   .lang-hint[hidden] { display:none; }
 
 
-  /* ── Botón Reservar en el menú y barra fija en móvil ── */
+  /* ── Botón Agendar en el menú y barra fija en móvil ── */
   .nav-cta { font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; padding:9px 18px; background:var(--offwhite); color:var(--black); text-decoration:none; font-weight:500; white-space:nowrap; }
   .nav-cta:hover { background:var(--white); }
   .mobile-bar { display:none; }
@@ -592,7 +592,7 @@
     .section,.contact-section { padding:68px 20px; }
     .section-inner { padding:0 20px; }
     .sep,.cofepris-bar { margin:0; padding:14px 20px; }
-    .profile-grid,.services-grid,.iv-cards,.iv-assist-grid,.schedule-grid,.payment-grid { grid-template-columns:1fr; }
+    .profile-grid,.services-grid,.iv-cards,.iv-assist-grid,.schedule-grid,.payment-grid { grid-template-columns:minmax(0,1fr); }
     .iv-cards.iv-single { grid-template-columns:1fr; }
     .hero-creds { flex-direction:column; border:none; }
     .hero-cred { border-right:none; border-bottom:1px solid var(--border); }
@@ -622,8 +622,10 @@
   .cv-note { font-size:0.9rem; }
   .hero-cred-value, .verify-list .v-val, .proc-price, .price-col { font-weight:400; }
   .t-sub { display:block; color:var(--muted); font-size:0.8rem; line-height:1.5; }
+  td.t-sub { display:table-cell; }  /* celda de horario: que la línea de la fila no se corte */
   .price-table th { font-size:0.72rem; letter-spacing:0.08em; white-space:nowrap; }
   .price-table th + th, .price-table td + td { padding-left:12px; }
+  @media(max-width:1260px){ .price-table th { white-space:normal; vertical-align:bottom; } }
   .lang-hint { left:0; right:0; bottom:auto; display:flex; justify-content:center; align-items:center; gap:14px; padding:10px 16px; border:0; border-bottom:1px solid var(--border-hi); font-size:0.85rem; }
   .lang-hint[hidden] { display:none; }
   .lang-hint a { color:var(--offwhite); text-underline-offset:3px; }
@@ -642,7 +644,21 @@
     .creds-band .hero-cred:nth-last-child(-n+2) { border-bottom:none; }
     .hero-cred-value { font-size:0.95rem; }
   }
-  @media(max-width:600px){ .price-col { font-size:0.95rem; } }
+  @media(max-width:600px){  /* tarifas en celular: que todas las columnas quepan sin cortarse */
+    .service-card { padding:28px 18px; }
+    .price-col { font-size:0.95rem; }
+    .price-table th { font-size:0.62rem; letter-spacing:0; white-space:normal; vertical-align:bottom; }
+    .price-table th + th, .price-table td + td { padding-left:8px; }
+    .price-table td { overflow-wrap:break-word; }
+  }
+  @media(max-width:360px){
+    .service-card { padding:26px 14px; }
+    .payment-card { padding:26px 18px; }
+    .payment-card .hero-cta { white-space:normal; }
+    .price-col { font-size:0.86rem; }
+    .price-table td { overflow-wrap:anywhere; hyphens:auto; }
+    .price-table .price-col { overflow-wrap:normal; hyphens:manual; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -685,7 +701,7 @@
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "opens": "18:30",
+        "opens": "18:00",
         "closes": "21:00",
         "dayOfWeek": [
           "Monday",
@@ -753,7 +769,7 @@
       "name": "Me hospedo en un departamento de renta temporal en la Roma o la Condesa. ¿Qué tarifa aplica?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Al escribir por WhatsApp al +52 595 109 3969, indique si está en un hotel, en un departamento de renta temporal o en una casa particular, y la dirección; así se le confirma qué tarifa aplica antes de la visita. Como referencia, en horario ordinario la visita en hotel cuesta desde $2,700 MXN y la consulta a domicilio $1,400 MXN."
+        "text": "Al escribir por WhatsApp al +52 595 109 3969, indique si está en un departamento de renta temporal o en una casa particular, y la dirección; así se le confirma qué tarifa aplica antes de la visita. Como referencia, en horario ordinario la visita en hotel cuesta desde $2,700 MXN y la consulta a domicilio $1,400 MXN. La visita a hotel la pide la recepción o el concierge."
       }
     },
     {
@@ -769,7 +785,7 @@
       "name": "¿Hay consultorio en la Condesa?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No; el consultorio está en la Roma, en Briyam Coworking Médico, sede Roma Sur: Monterrey 243, piso 5, Roma Sur, Cuauhtémoc, CDMX. Atiende con cita de lunes a viernes de 18:30 a 21:00 y sábados de 11:00 a 15:00. La consulta cuesta $1,300 MXN; al reservar en línea se paga completa con tarjeta (sin reembolso; puede cambiar la fecha una vez con 24 horas de aviso), o por WhatsApp se confirma con un anticipo de $650 MXN por transferencia."
+        "text": "No; el consultorio está en la Roma, en Briyam Coworking Médico, sede Roma Sur: Monterrey 243, piso 5, Roma Sur, Cuauhtémoc, CDMX. Atiende con cita de lunes a viernes de 18:00 a 21:00 y sábados de 11:00 a 15:00. La consulta cuesta $1,300 MXN. La cita se pide por WhatsApp al +52 595 109 3969 con al menos un día de anticipación y se confirma con un anticipo del 50 % ( $650 MXN); la forma de pago se la indicamos por WhatsApp y el resto se paga en el consultorio."
       }
     }
   ]
@@ -800,7 +816,7 @@
 <a href="/#tarifas">Tarifas</a>
 <a href="/#contacto">Contacto</a>
 </div>
-<a class="nav-cta" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Reservar</a>
+<a aria-label="Agendar por WhatsApp" class="nav-cta" href="https://wa.me/525951093969?text=Hola%20Dr.%20Ortega-Arenas%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta." rel="noopener" target="_blank">Agendar</a>
 <div class="lang-toggle">
 <a class="lang-btn" data-lang="es" href="/zonas/roma-condesa/" hreflang="es" lang="es"><img alt="" class="lang-flag" height="12" src="/assets/flags/mx.png" width="16"/>ES</a>
 <a class="lang-btn" data-lang="en" href="/en/doctor-roma-condesa/" hreflang="en" lang="en"><img alt="" class="lang-flag" height="12" src="/assets/flags/gb.svg" width="16"/>EN</a>
@@ -815,7 +831,7 @@
 <p class="page-lead">Consulta médica en español o inglés en las colonias Roma y Condesa: visita en su hotel desde <span>$2,700</span> MXN (Zona <span>A</span>, horario ordinario), consulta a domicilio <span>$1,400</span> MXN y consultorio en la Roma con cita por <span>$1,300</span> MXN. Domicilio y hotel, siempre con cita.</p>
 <div class="hero-ctas">
 <a class="hero-cta" href="https://wa.me/525951093969?text=Hola%2C%20solicito%20una%20consulta%20en%20Roma%20o%20Condesa." rel="noopener" target="_blank">Escribir por WhatsApp</a>
-<a class="hero-cta ghost" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Reservar consultorio</a>
+<a class="hero-cta ghost" href="https://wa.me/525951093969?text=Hola%2C%20Dr.%20Ortega-Arenas.%20Quiero%20agendar%20una%20cita%20en%20el%20consultorio%20de%20la%20Roma.%0AD%C3%ADa%20que%20prefiero%3A%20%0APrimera%20vez%20o%20subsecuente%3A%20" rel="noopener" target="_blank">Agendar consultorio</a>
 <a class="hero-cta ghost pl-cta-planear" href="#planear">Calcule su costo</a>
 </div>
 <div class="emergency-note"><strong>No es un servicio de urgencias.</strong> Ante dolor en el pecho, dificultad para respirar, pérdida del conocimiento, sangrado abundante o cualquier otra emergencia, llame al <strong>911</strong> o acuda a urgencias hospitalarias. No espere al médico.</div>
@@ -845,22 +861,22 @@
 <h3>Calcule su costo</h3>
 <p>Elija el servicio, el día y la hora: el cotizador usa los honorarios publicados y no deja cotizar en las fechas sin servicio. Es una estimación y no guarda ningún dato.</p>
 <div class="planear" data-zona="Roma" id="planear-app"><noscript><p>Active JavaScript para usar el cotizador, o consulte las tarifas de esta página.</p></noscript></div>
-<script id="planear-datos" type="application/json">{"hotel":{"zonas":{"Pedregal":"A","Coyoacán":"A","Del Valle":"A","Roma":"A","Condesa":"A","Centro":"B","Reforma":"B","Polanco":"B"},"A":[2700,4300,5900],"B":[3200,4800,6400]},"domicilio":{"Del Valle":{"precios":[1100,2700,3800]},"Texcoco":{"precios":[1100,2700,3800]},"Pedregal":{"precios":[1400,3200,4300]},"Coyoacán":{"precios":[1400,3200,4300]},"Roma":{"precios":[1400,3200,4300]},"Condesa":{"precios":[1400,3200,4300]},"Reforma":{"precios":[1900,3800,4800]},"Polanco":{"precios":[1900,3800,4800]}},"consultorio":{"Del Valle":{"precio":1100},"Roma":{"precio":1300},"Polanco":{"precio":1600}},"teleconsulta":[800,1100],"asistente":[1600,2700,3800],"oficiales":["2026-01-01","2026-02-02","2026-03-16","2026-05-01","2026-09-16","2026-11-16","2026-12-25","2027-01-01","2027-02-01","2027-03-15","2027-05-01","2027-09-16","2027-11-15","2027-12-25"],"tradicionales":["2026-04-02","2026-04-03","2026-05-10","2026-11-02","2026-12-12","2026-12-24","2026-12-31","2027-03-25","2027-03-26","2027-05-10","2027-11-02","2027-12-12","2027-12-24","2027-12-31"],"sinServicio":[{"fecha":"2026-12-24","desde":"16:00"},{"fecha":"2026-12-25","desde":"00:00"},{"fecha":"2026-12-31","desde":"16:00"},{"fecha":"2027-01-01","desde":"00:00"},{"fecha":"2027-01-11","desde":"00:00"},{"fecha":"2027-01-12","desde":"00:00"},{"fecha":"2027-01-13","desde":"00:00"},{"fecha":"2027-01-14","desde":"00:00"},{"fecha":"2027-01-15","desde":"00:00"},{"fecha":"2027-01-25","desde":"00:00"},{"fecha":"2027-01-26","desde":"00:00"},{"fecha":"2027-01-27","desde":"00:00"},{"fecha":"2027-01-28","desde":"00:00"},{"fecha":"2027-01-29","desde":"00:00"},{"fecha":"2027-01-30","desde":"00:00"},{"fecha":"2027-02-07","desde":"00:00"},{"fecha":"2027-02-08","desde":"00:00"},{"fecha":"2027-02-09","desde":"00:00"},{"fecha":"2027-02-10","desde":"00:00"},{"fecha":"2027-02-11","desde":"00:00"},{"fecha":"2027-02-12","desde":"00:00"},{"fecha":"2027-02-13","desde":"00:00"},{"fecha":"2027-02-14","desde":"00:00"},{"fecha":"2027-02-23","desde":"00:00"},{"fecha":"2027-02-24","desde":"00:00"},{"fecha":"2027-02-25","desde":"00:00"},{"fecha":"2027-02-26","desde":"00:00"},{"fecha":"2027-02-27","desde":"00:00"},{"fecha":"2027-03-11","desde":"00:00"},{"fecha":"2027-03-16","desde":"00:00"},{"fecha":"2027-03-17","desde":"00:00"},{"fecha":"2027-03-18","desde":"00:00"},{"fecha":"2027-03-19","desde":"00:00"},{"fecha":"2027-03-20","desde":"00:00"},{"fecha":"2027-05-07","desde":"00:00"},{"fecha":"2027-05-26","desde":"00:00"},{"fecha":"2027-09-30","desde":"00:00"},{"fecha":"2027-10-07","desde":"00:00"},{"fecha":"2027-10-08","desde":"00:00"},{"fecha":"2027-10-09","desde":"00:00"},{"fecha":"2027-12-24","desde":"16:00"},{"fecha":"2027-12-25","desde":"00:00"},{"fecha":"2027-12-31","desde":"16:00"},{"fecha":"2028-01-01","desde":"00:00"},{"fecha":"2028-01-11","desde":"00:00"}],"sinAsistente":[],"cal":{"Del Valle":"https://cal.com/drcjortegaarenas/consultorio-del-valle","Roma":"https://cal.com/drcjortegaarenas/consultorio-roma","Polanco":"https://cal.com/drcjortegaarenas/consultorio-polanco"},"calSub":{"Del Valle":"https://cal.com/drcjortegaarenas/consultorio-del-valle-subsecuente","Roma":"https://cal.com/drcjortegaarenas/consultorio-roma-subsecuente","Polanco":"https://cal.com/drcjortegaarenas/consultorio-polanco-subsecuente"},"whatsapp":"525951093969"}</script>
-<script defer="" src="/assets/planear.js?v=20261221c"></script>
+<script id="planear-datos" type="application/json">{"hotel":{"zonas":{"Pedregal":"A","Coyoacán":"A","Del Valle":"A","Roma":"A","Condesa":"A","Centro":"B","Reforma":"B","Polanco":"B"},"A":[2700,4300,5900],"B":[3200,4800,6400]},"domicilio":{"Del Valle":{"precios":[1100,2700,3800]},"Texcoco":{"precios":[1100,2700,3800]},"Pedregal":{"precios":[1400,3200,4300]},"Coyoacán":{"precios":[1400,3200,4300]},"Roma":{"precios":[1400,3200,4300]},"Condesa":{"precios":[1400,3200,4300]},"Reforma":{"precios":[1900,3800,4800]},"Polanco":{"precios":[1900,3800,4800]}},"consultorio":{"Del Valle":{"precio":1100},"Roma":{"precio":1300},"Polanco":{"precio":1600}},"teleconsulta":[800,1100],"asistente":[1600,2700,3800],"oficiales":["2026-01-01","2026-02-02","2026-03-16","2026-05-01","2026-09-16","2026-11-16","2026-12-25","2027-01-01","2027-02-01","2027-03-15","2027-05-01","2027-09-16","2027-11-15","2027-12-25"],"tradicionales":["2026-04-02","2026-04-03","2026-05-10","2026-11-02","2026-12-12","2026-12-24","2026-12-31","2027-03-25","2027-03-26","2027-05-10","2027-11-02","2027-12-12","2027-12-24","2027-12-31"],"sinServicio":[{"fecha":"2026-12-24","desde":"16:00"},{"fecha":"2026-12-25","desde":"00:00"},{"fecha":"2026-12-31","desde":"16:00"},{"fecha":"2027-01-01","desde":"00:00"},{"fecha":"2027-01-11","desde":"00:00"},{"fecha":"2027-01-12","desde":"00:00"},{"fecha":"2027-01-13","desde":"00:00"},{"fecha":"2027-01-14","desde":"00:00"},{"fecha":"2027-01-15","desde":"00:00"},{"fecha":"2027-01-25","desde":"00:00"},{"fecha":"2027-01-26","desde":"00:00"},{"fecha":"2027-01-27","desde":"00:00"},{"fecha":"2027-01-28","desde":"00:00"},{"fecha":"2027-01-29","desde":"00:00"},{"fecha":"2027-01-30","desde":"00:00"},{"fecha":"2027-02-07","desde":"00:00"},{"fecha":"2027-02-08","desde":"00:00"},{"fecha":"2027-02-09","desde":"00:00"},{"fecha":"2027-02-10","desde":"00:00"},{"fecha":"2027-02-11","desde":"00:00"},{"fecha":"2027-02-12","desde":"00:00"},{"fecha":"2027-02-13","desde":"00:00"},{"fecha":"2027-02-14","desde":"00:00"},{"fecha":"2027-02-23","desde":"00:00"},{"fecha":"2027-02-24","desde":"00:00"},{"fecha":"2027-02-25","desde":"00:00"},{"fecha":"2027-02-26","desde":"00:00"},{"fecha":"2027-02-27","desde":"00:00"},{"fecha":"2027-03-11","desde":"00:00"},{"fecha":"2027-03-16","desde":"00:00"},{"fecha":"2027-03-17","desde":"00:00"},{"fecha":"2027-03-18","desde":"00:00"},{"fecha":"2027-03-19","desde":"00:00"},{"fecha":"2027-03-20","desde":"00:00"},{"fecha":"2027-05-07","desde":"00:00"},{"fecha":"2027-05-26","desde":"00:00"},{"fecha":"2027-09-30","desde":"00:00"},{"fecha":"2027-10-07","desde":"00:00"},{"fecha":"2027-10-08","desde":"00:00"},{"fecha":"2027-10-09","desde":"00:00"},{"fecha":"2027-12-24","desde":"16:00"},{"fecha":"2027-12-25","desde":"00:00"},{"fecha":"2027-12-31","desde":"16:00"},{"fecha":"2028-01-01","desde":"00:00"},{"fecha":"2028-01-11","desde":"00:00"}],"sinAsistente":[],"whatsapp":"525951093969"}</script>
+<script defer="" src="/assets/planear.js?v=20261225a"></script>
 </div>
 <h2>Si se hospeda en un departamento de renta temporal</h2>
-<p>Al escribir por WhatsApp, indique si está en un hotel, en un departamento de renta temporal o en una casa particular, y la dirección. Así se le confirma qué tarifa aplica antes de la visita. Tenga a la mano el nombre del edificio, el número de departamento y, si hay vigilancia en la entrada, avise que espera al médico.</p>
+<p>Al escribir por WhatsApp, indique si está en un departamento de renta temporal o en una casa particular, y la dirección. Así se le confirma qué tarifa aplica antes de la visita. Tenga a la mano el nombre del edificio, el número de departamento y, si hay vigilancia en la entrada, avise que espera al médico.</p>
 <h2>Cómo se agenda la visita</h2>
 <p>Las visitas a domicilio y a hotel son con cita, no atención inmediata. A domicilio, escriba por WhatsApp al +52 595 109 3969; en un hotel, pida a la recepción o al concierge que nos escriba a ese número. La hora se confirma según la agenda del médico y puede ser más tarde el mismo día u otro día. Ante una urgencia, llame al 911.</p>
 <h2>Consultorio en la Roma</h2>
-<p>Con cita, de lunes a viernes por la tarde y los sábados por la mañana. El consultorio está en Briyam Coworking Médico, sede Roma Sur: <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Monterrey+243%2C+Roma+Sur%2C+Cuauht%C3%A9moc%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Monterrey 243, piso 5, Roma Sur, Cuauhtémoc, CDMX</a></span>. Si reserva en línea, su cita queda confirmada al pagar con tarjeta el total de la consulta (<span>$1,300</span>). Después de reservar es obligatorio enviar un WhatsApp al +52 595 109 3969 y llenar el consentimiento informado; sin ellos, la cita se da por cancelada. Si lo prefiere, agende por WhatsApp con un anticipo del 50 % (<span>$650</span>) por transferencia; el resto se paga en el consultorio. Horario detallado y política de pagos en la <a href="/#tarifas">sección de tarifas</a>.</p>
+<p>Con cita, de lunes a viernes de 18:00 a 21:00 y los sábados de 11:00 a 15:00. El consultorio está en Briyam Coworking Médico, sede Roma Sur: <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Monterrey+243%2C+Roma+Sur%2C+Cuauht%C3%A9moc%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Monterrey 243, piso 5, Roma Sur, Cuauhtémoc, CDMX</a></span>. La consulta cuesta <span>$1,300</span> MXN. La cita se pide por WhatsApp al +52 595 109 3969 con al menos un día de anticipación y se confirma con un anticipo del 50 % (<span>$650</span> MXN); la forma de pago se la indicamos por WhatsApp y el resto se paga en el consultorio. Horario detallado y política de pagos en la <a href="/#tarifas">sección de tarifas</a>.</p>
 <h2>Para viajeros</h2>
 <p>Si necesita un certificado médico para su aerolínea o un resumen clínico en inglés, vea <a href="/certificados-y-viajeros/">certificados y documentos para viajeros</a>. Para molestias que pueden presentarse al llegar a la ciudad, hay guías sobre la <a href="/guias/altitud-cdmx/">altitud</a>, la <a href="/guias/diarrea-del-viajero/">diarrea del viajero</a> y las <a href="/guias/farmacias-cdmx/">farmacias en la CDMX</a>.</p>
 <p>Es medicina general ambulatoria para padecimientos leves; no sustituye a un hospital. Vea <a href="/guias/cuando-ir-a-urgencias/">cuándo ir a urgencias</a>.</p>
 <h2>Preguntas frecuentes</h2>
 <div class="faq-item">
 <h3>Me hospedo en un departamento de renta temporal en la Roma o la Condesa. ¿Qué tarifa aplica?</h3>
-<p>Al escribir por WhatsApp al +52 595 109 3969, indique si está en un hotel, en un departamento de renta temporal o en una casa particular, y la dirección; así se le confirma qué tarifa aplica antes de la visita. Como referencia, en horario ordinario la visita en hotel cuesta desde <span>$2,700</span> MXN y la consulta a domicilio <span>$1,400</span> MXN.</p>
+<p>Al escribir por WhatsApp al +52 595 109 3969, indique si está en un departamento de renta temporal o en una casa particular, y la dirección; así se le confirma qué tarifa aplica antes de la visita. Como referencia, en horario ordinario la visita en hotel cuesta desde <span>$2,700</span> MXN y la consulta a domicilio <span>$1,400</span> MXN. La visita a hotel la pide la recepción o el concierge.</p>
 </div>
 <div class="faq-item">
 <h3>¿Qué datos debo tener listos para que el médico llegue al departamento?</h3>
@@ -868,7 +884,7 @@
 </div>
 <div class="faq-item">
 <h3>¿Hay consultorio en la Condesa?</h3>
-<p>No; el consultorio está en la Roma, en Briyam Coworking Médico, sede Roma Sur: <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Monterrey+243%2C+Roma+Sur%2C+Cuauht%C3%A9moc%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Monterrey 243, piso 5, Roma Sur, Cuauhtémoc, CDMX</a></span>. Atiende con cita de lunes a viernes de 18:30 a 21:00 y sábados de 11:00 a 15:00. La consulta cuesta <span>$1,300</span> MXN; al reservar en línea se paga completa con tarjeta (sin reembolso; puede cambiar la fecha una vez con 24 horas de aviso), o por WhatsApp se confirma con un anticipo de <span>$650</span> MXN por transferencia.</p>
+<p>No; el consultorio está en la Roma, en Briyam Coworking Médico, sede Roma Sur: <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Monterrey+243%2C+Roma+Sur%2C+Cuauht%C3%A9moc%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Monterrey 243, piso 5, Roma Sur, Cuauhtémoc, CDMX</a></span>. Atiende con cita de lunes a viernes de 18:00 a 21:00 y sábados de 11:00 a 15:00. La consulta cuesta <span>$1,300</span> MXN. La cita se pide por WhatsApp al +52 595 109 3969 con al menos un día de anticipación y se confirma con un anticipo del 50 % (<span>$650</span> MXN); la forma de pago se la indicamos por WhatsApp y el resto se paga en el consultorio.</p>
 </div>
 <p class="review-meta">Dr. Cristóbal J. Ortega-Arenas, Médico Cirujano (UNAM), cédula profesional 14848636. Información revisada el 8 de diciembre de 2026. Otras zonas: <a href="/zonas/del-valle/">Del Valle</a> · <a href="/zonas/polanco/">Polanco</a> · <a href="/hoteles/">información para hoteles</a>.</p>
 </article>
@@ -910,7 +926,7 @@
 <!-- ══ BARRA FIJA DE RESERVA (móvil) ══ -->
 <div class="mobile-bar">
 <a class="mobile-bar-btn primary" href="https://wa.me/525951093969?text=Hola%20Dr.%20Ortega-Arenas%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta." rel="noopener" target="_blank">WhatsApp</a>
-<a class="mobile-bar-btn" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Reservar consultorio</a>
+<a aria-label="Agendar consultorio por WhatsApp" class="mobile-bar-btn" href="https://wa.me/525951093969?text=Hola%2C%20Dr.%20Ortega-Arenas.%20Quiero%20agendar%20una%20cita%20en%20consultorio.%0ASede%20%28Del%20Valle%2C%20Roma%20o%20Polanco%29%3A%20%0AD%C3%ADa%20que%20prefiero%3A%20%0APrimera%20vez%20o%20subsecuente%3A%20" rel="noopener" target="_blank">Consultorio</a>
 </div>
 <!-- ══ WHATSAPP FLOAT CTA ══════════════════════ -->
 <a aria-label="WhatsApp" class="wa-float" href="https://wa.me/525951093969?text=Hola%20Dr.%20Ortega-Arenas%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta." rel="noopener" target="_blank">
@@ -980,11 +996,11 @@ document.querySelectorAll('.proc-cat-header').forEach(btn => {
   check();
 })();
 
-/* ── MEDICIÓN: clics en WhatsApp y en reservar (Google Analytics) ── */
+/* ── MEDICIÓN: clics en WhatsApp (Google Analytics) ── */
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[href*="wa.me"], a[href*="cal.com"]');
+  const a = e.target.closest('a[href*="wa.me"]');
   if (!a || typeof gtag !== 'function') return;
-  gtag('event', a.href.includes('wa.me') ? 'clic_whatsapp' : 'clic_reservar',
+  gtag('event', 'clic_whatsapp',
        { ubicacion: a.className || 'enlace', pagina: location.pathname });
 });
 

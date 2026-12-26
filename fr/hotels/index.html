@@ -423,7 +423,7 @@
   .lang-hint[hidden] { display:none; }
 
 
-  /* ── Botón Reservar en el menú y barra fija en móvil ── */
+  /* ── Botón Agendar en el menú y barra fija en móvil ── */
   .nav-cta { font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; padding:9px 18px; background:var(--offwhite); color:var(--black); text-decoration:none; font-weight:500; white-space:nowrap; }
   .nav-cta:hover { background:var(--white); }
   .mobile-bar { display:none; }
@@ -586,7 +586,7 @@
     .section,.contact-section { padding:68px 20px; }
     .section-inner { padding:0 20px; }
     .sep,.cofepris-bar { margin:0; padding:14px 20px; }
-    .profile-grid,.services-grid,.iv-cards,.iv-assist-grid,.schedule-grid,.payment-grid { grid-template-columns:1fr; }
+    .profile-grid,.services-grid,.iv-cards,.iv-assist-grid,.schedule-grid,.payment-grid { grid-template-columns:minmax(0,1fr); }
     .iv-cards.iv-single { grid-template-columns:1fr; }
     .hero-creds { flex-direction:column; border:none; }
     .hero-cred { border-right:none; border-bottom:1px solid var(--border); }
@@ -616,8 +616,10 @@
   .cv-note { font-size:0.9rem; }
   .hero-cred-value, .verify-list .v-val, .proc-price, .price-col { font-weight:400; }
   .t-sub { display:block; color:var(--muted); font-size:0.8rem; line-height:1.5; }
+  td.t-sub { display:table-cell; }  /* celda de horario: que la línea de la fila no se corte */
   .price-table th { font-size:0.72rem; letter-spacing:0.08em; white-space:nowrap; }
   .price-table th + th, .price-table td + td { padding-left:12px; }
+  @media(max-width:1260px){ .price-table th { white-space:normal; vertical-align:bottom; } }
   .lang-hint { left:0; right:0; bottom:auto; display:flex; justify-content:center; align-items:center; gap:14px; padding:10px 16px; border:0; border-bottom:1px solid var(--border-hi); font-size:0.85rem; }
   .lang-hint[hidden] { display:none; }
   .lang-hint a { color:var(--offwhite); text-underline-offset:3px; }
@@ -636,7 +638,21 @@
     .creds-band .hero-cred:nth-last-child(-n+2) { border-bottom:none; }
     .hero-cred-value { font-size:0.95rem; }
   }
-  @media(max-width:600px){ .price-col { font-size:0.95rem; } }
+  @media(max-width:600px){  /* tarifas en celular: que todas las columnas quepan sin cortarse */
+    .service-card { padding:28px 18px; }
+    .price-col { font-size:0.95rem; }
+    .price-table th { font-size:0.62rem; letter-spacing:0; white-space:normal; vertical-align:bottom; }
+    .price-table th + th, .price-table td + td { padding-left:8px; }
+    .price-table td { overflow-wrap:break-word; }
+  }
+  @media(max-width:360px){
+    .service-card { padding:26px 14px; }
+    .payment-card { padding:26px 18px; }
+    .payment-card .hero-cta { white-space:normal; }
+    .price-col { font-size:0.86rem; }
+    .price-table td { overflow-wrap:anywhere; hyphens:auto; }
+    .price-table .price-col { overflow-wrap:normal; hyphens:manual; }
+  }
   /* ── Página para hoteles ─────────────────── */
   .page-hero .hero-badge { animation:none; margin-bottom:28px; }
   .page-hero .hero-ctas { justify-content:flex-start; margin-bottom:0; }
@@ -783,7 +799,7 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "opens": "18:30",
+          "opens": "18:00",
           "closes": "21:00",
           "dayOfWeek": [
             "Monday",
@@ -829,7 +845,7 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "opens": "18:30",
+          "opens": "18:00",
           "closes": "21:00",
           "dayOfWeek": [
             "Monday",
@@ -875,7 +891,7 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "opens": "18:30",
+          "opens": "18:00",
           "closes": "21:00",
           "dayOfWeek": [
             "Monday",
@@ -1001,7 +1017,7 @@
 <a href="/fr/#tarifas">Tarifs</a>
 <a href="/fr/#contacto">Contact</a>
 </div>
-<a class="nav-cta" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Réserver</a>
+<a aria-label="Réserver par WhatsApp" class="nav-cta" href="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas%2C%20je%20souhaite%20prendre%20rendez-vous." rel="noopener" target="_blank">Réserver</a>
 <div class="lang-toggle">
 <a class="lang-btn" data-lang="es" href="/hoteles/" hreflang="es" lang="es"><img alt="" class="lang-flag" height="12" src="/assets/flags/mx.png" width="16"/>ES</a>
 <a class="lang-btn" data-lang="en" href="/en/hotels/" hreflang="en" lang="en"><img alt="" class="lang-flag" height="12" src="/assets/flags/gb.svg" width="16"/>EN</a>
@@ -1022,7 +1038,7 @@
 </div>
 <div class="emergency-note"><strong>Ce n’est pas un service d’urgences.</strong> Si le client présente une douleur thoracique, une difficulté à respirer, une perte de connaissance, un saignement abondant, des signes d’accident vasculaire cérébral ou toute autre urgence, appelez le <strong>911</strong> ou conduisez-le aux urgences d’un hôpital.</div>
 <div class="callout"><strong>Consultations dès 12 ans ; les mineurs viennent avec un parent ou un tuteur légal. Nous ne recevons pas les personnes enceintes.</strong> Si le client a entre 12 et 17 ans, un parent ou un tuteur légal doit être présent. Si le client a moins de 12 ans, ou s’il s’agit d’une cliente enceinte, orientez-le ou orientez-la vers un pédiatre, un gynécologue-obstétricien ou les urgences d’un hôpital.</div>
-<div class="callout"><strong>Consultation en espagnol ou en anglais.</strong> Si vous souhaitez une consultation entièrement en français, une assistante de traduction vous accompagne au cabinet, à l’hôtel, à domicile ou en téléconsultation (en supplément : <span>$1,600</span> MXN en horaires ordinaires, <span>$2,700</span> MXN en horaires spéciaux et <span>$3,800</span> MXN les jours fériés officiels ; réglés directement lors de la consultation, ils ne sont pas inclus dans le paiement en ligne). Prévenez-nous à l’avance par WhatsApp au +52 595 109 3969 : nous vérifions sa disponibilité. Si vous n’en avez pas besoin, la consultation se déroule en espagnol ou en anglais. <strong>Documents :</strong> le médecin rédige les certificats et résumés en espagnol et en anglais ; si vous avez besoin d’une version en français, l’assistante aide le médecin à la rédiger dans un français correct, avec un supplément, comme pour la version en anglais (700 MXN en PDF, 1 000 MXN imprimée). Il ne s’agit pas d’une traduction officielle : si votre démarche exige une traduction assermentée, demandez-la à un traducteur assermenté (perito traductor). La présence de l’assistante est couverte par le consentement éclairé, obligatoire avant la consultation. Les échanges par WhatsApp se font en espagnol ou en anglais.</div>
+<div class="callout"><strong>Consultation en espagnol ou en anglais.</strong> Si vous souhaitez une consultation entièrement en français, une assistante de traduction vous accompagne au cabinet, à l’hôtel, à domicile ou en téléconsultation (en supplément : <span>$1,600</span> MXN en horaires ordinaires, <span>$2,700</span> MXN en horaires spéciaux et <span>$3,800</span> MXN les jours fériés officiels ; réglés directement lors de la consultation). Prévenez-nous à l’avance par WhatsApp au +52 595 109 3969 : nous vérifions sa disponibilité. Si vous n’en avez pas besoin, la consultation se déroule en espagnol ou en anglais. <strong>Documents :</strong> le médecin rédige les certificats et résumés en espagnol et en anglais ; si vous avez besoin d’une version en français, l’assistante aide le médecin à la rédiger dans un français correct, avec un supplément, comme pour la version en anglais (700 MXN en PDF, 1 000 MXN imprimée). Il ne s’agit pas d’une traduction officielle : si votre démarche exige une traduction assermentée, demandez-la à un traducteur assermenté (perito traductor). La présence de l’assistante est couverte par le consentement éclairé, obligatoire avant la consultation. Les échanges par WhatsApp se font en espagnol ou en anglais.</div>
 </header>
 <div class="sep"></div>
 <!-- ══ CÓMO SOLICITAR ════════════════════════ -->
@@ -1035,7 +1051,7 @@
 <div class="payment-card reveal">
 <p class="service-num">01</p>
 <h3>Écrire sur WhatsApp</h3>
-<p>Par <strong>WhatsApp au +52 595 109 3969</strong>, toujours par l’intermédiaire de la réception ou du concierge de l’hôtel : l’heure de la visite est confirmée avec vous. Si un client nous écrit directement, nous lui demandons de passer par la réception. Les visites à l’hôtel ne se réservent pas en ligne.</p>
+<p>Par <strong>WhatsApp au +52 595 109 3969</strong>, toujours par l’intermédiaire de la réception ou du concierge de l’hôtel : l’heure de la visite est confirmée avec vous. Si un client nous écrit directement, nous lui demandons de passer par la réception.</p>
 </div>
 <div class="payment-card reveal">
 <p class="service-num">02</p>
@@ -1088,7 +1104,7 @@
 <div class="zone-badge"><strong>A</strong> Pedregal · Coyoacán · Del Valle · Roma · Condesa</div>
 <div class="zone-badge"><strong>B</strong> Centro · Reforma · Polanco</div>
 </div>
-<div class="important-note"><strong>Hors horaires et jours fériés</strong> (nuits, samedi à partir de 15 h 01, dimanches et jours fériés) : uniquement pour les hôtels ayant un accord préalable avec le médecin ; à organiser uniquement par WhatsApp, sans réservation en ligne. Dates dans la section des <a href="/fr/#tarifas" style="color:var(--silver)">tarifs</a>. Certains jours sont sans service : confirmez toujours la disponibilité.<br/><strong>Test rapide grippe et COVID-19 :</strong> dans la chambre, $1,000 en plus de la visite (matériel compris).<br/><strong>Autres zones :</strong> renseignez-vous par WhatsApp.<br/><strong>Non inclus :</strong> les actes, certificats et autres documents, qui ont leur propre tarif publié dans la section <a href="/fr/#procedimientos" style="color:var(--silver)">Actes</a>.</div>
+<div class="important-note"><strong>Hors horaires et jours fériés</strong> (nuits, samedi à partir de 15 h 01, dimanches et jours fériés) : uniquement pour les hôtels ayant un accord préalable avec le médecin ; à organiser uniquement par WhatsApp. Dates dans la section des <a href="/fr/#tarifas" style="color:var(--silver)">tarifs</a>. Certains jours sont sans service : vérifiez toujours la disponibilité.<br/><strong>Test rapide grippe et COVID-19 :</strong> dans la chambre, $1,000 en plus de la visite (matériel compris).<br/><strong>Autres zones :</strong> renseignez-vous par WhatsApp.<br/><strong>Non inclus :</strong> les actes, certificats et autres documents, qui ont leur propre tarif publié dans la section <a href="/fr/#procedimientos" style="color:var(--silver)">Actes</a>.</div>
 </div>
 </section>
 <div class="sep"></div>
@@ -1100,8 +1116,8 @@
 <p class="section-subtitle">Choisissez la zone, le jour et l’heure. L’estimation utilise les mêmes honoraires publiés ; elle reste indicative et ne conserve aucune donnée.</p>
 </div>
 <div class="planear" data-cotizar="hotel" id="planear-app"><noscript><p>Activez JavaScript pour utiliser l’estimation, ou consultez les tarifs de cette page.</p></noscript></div>
-<script id="planear-datos" type="application/json">{"hotel":{"zonas":{"Pedregal":"A","Coyoacán":"A","Del Valle":"A","Roma":"A","Condesa":"A","Centro":"B","Reforma":"B","Polanco":"B"},"A":[2700,4300,5900],"B":[3200,4800,6400]},"domicilio":{"Del Valle":{"precios":[1100,2700,3800]},"Texcoco":{"precios":[1100,2700,3800]},"Pedregal":{"precios":[1400,3200,4300]},"Coyoacán":{"precios":[1400,3200,4300]},"Roma":{"precios":[1400,3200,4300]},"Condesa":{"precios":[1400,3200,4300]},"Reforma":{"precios":[1900,3800,4800]},"Polanco":{"precios":[1900,3800,4800]}},"consultorio":{"Del Valle":{"precio":1100},"Roma":{"precio":1300},"Polanco":{"precio":1600}},"teleconsulta":[800,1100],"asistente":[1600,2700,3800],"oficiales":["2026-01-01","2026-02-02","2026-03-16","2026-05-01","2026-09-16","2026-11-16","2026-12-25","2027-01-01","2027-02-01","2027-03-15","2027-05-01","2027-09-16","2027-11-15","2027-12-25"],"tradicionales":["2026-04-02","2026-04-03","2026-05-10","2026-11-02","2026-12-12","2026-12-24","2026-12-31","2027-03-25","2027-03-26","2027-05-10","2027-11-02","2027-12-12","2027-12-24","2027-12-31"],"sinServicio":[{"fecha":"2026-12-24","desde":"16:00"},{"fecha":"2026-12-25","desde":"00:00"},{"fecha":"2026-12-31","desde":"16:00"},{"fecha":"2027-01-01","desde":"00:00"},{"fecha":"2027-01-11","desde":"00:00"},{"fecha":"2027-01-12","desde":"00:00"},{"fecha":"2027-01-13","desde":"00:00"},{"fecha":"2027-01-14","desde":"00:00"},{"fecha":"2027-01-15","desde":"00:00"},{"fecha":"2027-01-25","desde":"00:00"},{"fecha":"2027-01-26","desde":"00:00"},{"fecha":"2027-01-27","desde":"00:00"},{"fecha":"2027-01-28","desde":"00:00"},{"fecha":"2027-01-29","desde":"00:00"},{"fecha":"2027-01-30","desde":"00:00"},{"fecha":"2027-02-07","desde":"00:00"},{"fecha":"2027-02-08","desde":"00:00"},{"fecha":"2027-02-09","desde":"00:00"},{"fecha":"2027-02-10","desde":"00:00"},{"fecha":"2027-02-11","desde":"00:00"},{"fecha":"2027-02-12","desde":"00:00"},{"fecha":"2027-02-13","desde":"00:00"},{"fecha":"2027-02-14","desde":"00:00"},{"fecha":"2027-02-23","desde":"00:00"},{"fecha":"2027-02-24","desde":"00:00"},{"fecha":"2027-02-25","desde":"00:00"},{"fecha":"2027-02-26","desde":"00:00"},{"fecha":"2027-02-27","desde":"00:00"},{"fecha":"2027-03-11","desde":"00:00"},{"fecha":"2027-03-16","desde":"00:00"},{"fecha":"2027-03-17","desde":"00:00"},{"fecha":"2027-03-18","desde":"00:00"},{"fecha":"2027-03-19","desde":"00:00"},{"fecha":"2027-03-20","desde":"00:00"},{"fecha":"2027-05-07","desde":"00:00"},{"fecha":"2027-05-26","desde":"00:00"},{"fecha":"2027-09-30","desde":"00:00"},{"fecha":"2027-10-07","desde":"00:00"},{"fecha":"2027-10-08","desde":"00:00"},{"fecha":"2027-10-09","desde":"00:00"},{"fecha":"2027-12-24","desde":"16:00"},{"fecha":"2027-12-25","desde":"00:00"},{"fecha":"2027-12-31","desde":"16:00"},{"fecha":"2028-01-01","desde":"00:00"},{"fecha":"2028-01-11","desde":"00:00"}],"sinAsistente":[],"cal":{"Del Valle":"https://cal.com/drcjortegaarenas/consultorio-del-valle","Roma":"https://cal.com/drcjortegaarenas/consultorio-roma","Polanco":"https://cal.com/drcjortegaarenas/consultorio-polanco"},"calSub":{"Del Valle":"https://cal.com/drcjortegaarenas/consultorio-del-valle-subsecuente","Roma":"https://cal.com/drcjortegaarenas/consultorio-roma-subsecuente","Polanco":"https://cal.com/drcjortegaarenas/consultorio-polanco-subsecuente"},"whatsapp":"525951093969"}</script>
-<script defer="" src="/assets/planear.js?v=20261221c"></script>
+<script id="planear-datos" type="application/json">{"hotel":{"zonas":{"Pedregal":"A","Coyoacán":"A","Del Valle":"A","Roma":"A","Condesa":"A","Centro":"B","Reforma":"B","Polanco":"B"},"A":[2700,4300,5900],"B":[3200,4800,6400]},"domicilio":{"Del Valle":{"precios":[1100,2700,3800]},"Texcoco":{"precios":[1100,2700,3800]},"Pedregal":{"precios":[1400,3200,4300]},"Coyoacán":{"precios":[1400,3200,4300]},"Roma":{"precios":[1400,3200,4300]},"Condesa":{"precios":[1400,3200,4300]},"Reforma":{"precios":[1900,3800,4800]},"Polanco":{"precios":[1900,3800,4800]}},"consultorio":{"Del Valle":{"precio":1100},"Roma":{"precio":1300},"Polanco":{"precio":1600}},"teleconsulta":[800,1100],"asistente":[1600,2700,3800],"oficiales":["2026-01-01","2026-02-02","2026-03-16","2026-05-01","2026-09-16","2026-11-16","2026-12-25","2027-01-01","2027-02-01","2027-03-15","2027-05-01","2027-09-16","2027-11-15","2027-12-25"],"tradicionales":["2026-04-02","2026-04-03","2026-05-10","2026-11-02","2026-12-12","2026-12-24","2026-12-31","2027-03-25","2027-03-26","2027-05-10","2027-11-02","2027-12-12","2027-12-24","2027-12-31"],"sinServicio":[{"fecha":"2026-12-24","desde":"16:00"},{"fecha":"2026-12-25","desde":"00:00"},{"fecha":"2026-12-31","desde":"16:00"},{"fecha":"2027-01-01","desde":"00:00"},{"fecha":"2027-01-11","desde":"00:00"},{"fecha":"2027-01-12","desde":"00:00"},{"fecha":"2027-01-13","desde":"00:00"},{"fecha":"2027-01-14","desde":"00:00"},{"fecha":"2027-01-15","desde":"00:00"},{"fecha":"2027-01-25","desde":"00:00"},{"fecha":"2027-01-26","desde":"00:00"},{"fecha":"2027-01-27","desde":"00:00"},{"fecha":"2027-01-28","desde":"00:00"},{"fecha":"2027-01-29","desde":"00:00"},{"fecha":"2027-01-30","desde":"00:00"},{"fecha":"2027-02-07","desde":"00:00"},{"fecha":"2027-02-08","desde":"00:00"},{"fecha":"2027-02-09","desde":"00:00"},{"fecha":"2027-02-10","desde":"00:00"},{"fecha":"2027-02-11","desde":"00:00"},{"fecha":"2027-02-12","desde":"00:00"},{"fecha":"2027-02-13","desde":"00:00"},{"fecha":"2027-02-14","desde":"00:00"},{"fecha":"2027-02-23","desde":"00:00"},{"fecha":"2027-02-24","desde":"00:00"},{"fecha":"2027-02-25","desde":"00:00"},{"fecha":"2027-02-26","desde":"00:00"},{"fecha":"2027-02-27","desde":"00:00"},{"fecha":"2027-03-11","desde":"00:00"},{"fecha":"2027-03-16","desde":"00:00"},{"fecha":"2027-03-17","desde":"00:00"},{"fecha":"2027-03-18","desde":"00:00"},{"fecha":"2027-03-19","desde":"00:00"},{"fecha":"2027-03-20","desde":"00:00"},{"fecha":"2027-05-07","desde":"00:00"},{"fecha":"2027-05-26","desde":"00:00"},{"fecha":"2027-09-30","desde":"00:00"},{"fecha":"2027-10-07","desde":"00:00"},{"fecha":"2027-10-08","desde":"00:00"},{"fecha":"2027-10-09","desde":"00:00"},{"fecha":"2027-12-24","desde":"16:00"},{"fecha":"2027-12-25","desde":"00:00"},{"fecha":"2027-12-31","desde":"16:00"},{"fecha":"2028-01-01","desde":"00:00"},{"fecha":"2028-01-11","desde":"00:00"}],"sinAsistente":[],"whatsapp":"525951093969"}</script>
+<script defer="" src="/assets/planear.js?v=20261225a"></script>
 </section>
 <div class="sep"></div>
 <!-- ══ DOCUMENTOS ═══════════════════════════ -->
@@ -1160,7 +1176,7 @@
 <!-- ══ BARRA FIJA DE RESERVA (móvil) ══ -->
 <div class="mobile-bar">
 <a class="mobile-bar-btn primary" href="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas%2C%20je%20souhaite%20prendre%20rendez-vous." rel="noopener" target="_blank">WhatsApp</a>
-<a class="mobile-bar-btn" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Réserver au cabinet</a>
+<a aria-label="Réserver au cabinet par WhatsApp" class="mobile-bar-btn" href="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas.%20Je%20souhaite%20un%20rendez-vous%20au%20cabinet.%0ACabinet%20%28Del%20Valle%2C%20Roma%20ou%20Polanco%29%20%3A%20%0AJour%20souhait%C3%A9%20%3A%20%0APremi%C3%A8re%20consultation%20ou%20suivi%20%3A%20" rel="noopener" target="_blank">Cabinet</a>
 </div>
 <!-- ══ WHATSAPP FLOAT CTA ══════════════════════ -->
 <a aria-label="WhatsApp" class="wa-float" href="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas%2C%20je%20souhaite%20prendre%20rendez-vous." rel="noopener" target="_blank">
@@ -1230,11 +1246,11 @@ document.querySelectorAll('.proc-cat-header').forEach(btn => {
   check();
 })();
 
-/* ── MEDICIÓN: clics en WhatsApp y en reservar (Google Analytics) ── */
+/* ── MEDICIÓN: clics en WhatsApp (Google Analytics) ── */
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[href*="wa.me"], a[href*="cal.com"]');
+  const a = e.target.closest('a[href*="wa.me"]');
   if (!a || typeof gtag !== 'function') return;
-  gtag('event', a.href.includes('wa.me') ? 'clic_whatsapp' : 'clic_reservar',
+  gtag('event', 'clic_whatsapp',
        { ubicacion: a.className || 'enlace', pagina: location.pathname });
 });
 

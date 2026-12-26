@@ -422,7 +422,7 @@
   .lang-hint[hidden] { display:none; }
 
 
-  /* ── Botón Reservar en el menú y barra fija en móvil ── */
+  /* ── Botón Agendar en el menú y barra fija en móvil ── */
   .nav-cta { font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; padding:9px 18px; background:var(--offwhite); color:var(--black); text-decoration:none; font-weight:500; white-space:nowrap; }
   .nav-cta:hover { background:var(--white); }
   .mobile-bar { display:none; }
@@ -585,7 +585,7 @@
     .section,.contact-section { padding:68px 20px; }
     .section-inner { padding:0 20px; }
     .sep,.cofepris-bar { margin:0; padding:14px 20px; }
-    .profile-grid,.services-grid,.iv-cards,.iv-assist-grid,.schedule-grid,.payment-grid { grid-template-columns:1fr; }
+    .profile-grid,.services-grid,.iv-cards,.iv-assist-grid,.schedule-grid,.payment-grid { grid-template-columns:minmax(0,1fr); }
     .iv-cards.iv-single { grid-template-columns:1fr; }
     .hero-creds { flex-direction:column; border:none; }
     .hero-cred { border-right:none; border-bottom:1px solid var(--border); }
@@ -615,8 +615,10 @@
   .cv-note { font-size:0.9rem; }
   .hero-cred-value, .verify-list .v-val, .proc-price, .price-col { font-weight:400; }
   .t-sub { display:block; color:var(--muted); font-size:0.8rem; line-height:1.5; }
+  td.t-sub { display:table-cell; }  /* celda de horario: que la línea de la fila no se corte */
   .price-table th { font-size:0.72rem; letter-spacing:0.08em; white-space:nowrap; }
   .price-table th + th, .price-table td + td { padding-left:12px; }
+  @media(max-width:1260px){ .price-table th { white-space:normal; vertical-align:bottom; } }
   .lang-hint { left:0; right:0; bottom:auto; display:flex; justify-content:center; align-items:center; gap:14px; padding:10px 16px; border:0; border-bottom:1px solid var(--border-hi); font-size:0.85rem; }
   .lang-hint[hidden] { display:none; }
   .lang-hint a { color:var(--offwhite); text-underline-offset:3px; }
@@ -635,7 +637,21 @@
     .creds-band .hero-cred:nth-last-child(-n+2) { border-bottom:none; }
     .hero-cred-value { font-size:0.95rem; }
   }
-  @media(max-width:600px){ .price-col { font-size:0.95rem; } }
+  @media(max-width:600px){  /* tarifas en celular: que todas las columnas quepan sin cortarse */
+    .service-card { padding:28px 18px; }
+    .price-col { font-size:0.95rem; }
+    .price-table th { font-size:0.62rem; letter-spacing:0; white-space:normal; vertical-align:bottom; }
+    .price-table th + th, .price-table td + td { padding-left:8px; }
+    .price-table td { overflow-wrap:break-word; }
+  }
+  @media(max-width:360px){
+    .service-card { padding:26px 14px; }
+    .payment-card { padding:26px 18px; }
+    .payment-card .hero-cta { white-space:normal; }
+    .price-col { font-size:0.86rem; }
+    .price-table td { overflow-wrap:anywhere; hyphens:auto; }
+    .price-table .price-col { overflow-wrap:normal; hyphens:manual; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -732,7 +748,7 @@
 <a href="/en/#tarifas">Fees</a>
 <a href="/en/#contacto">Contact</a>
 </div>
-<a class="nav-cta" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Book</a>
+<a aria-label="Book on WhatsApp" class="nav-cta" href="https://wa.me/525951093969?text=Hello%20Dr.%20Ortega-Arenas%2C%20I%27d%20like%20to%20book%20a%20visit." rel="noopener" target="_blank">Book</a>
 <div class="lang-toggle">
 <a class="lang-btn" data-lang="es" href="/certificados-y-viajeros/" hreflang="es" lang="es"><img alt="" class="lang-flag" height="12" src="/assets/flags/mx.png" width="16"/>ES</a>
 <a class="lang-btn" data-lang="en" href="/en/travel-medical-certificates/" hreflang="en" lang="en"><img alt="" class="lang-flag" height="12" src="/assets/flags/gb.svg" width="16"/>EN</a>
@@ -747,7 +763,7 @@
 <p class="page-lead">Medical certificate in Mexico City from $700 MXN (digital, validated by video call) or $1,000 MXN plus the consultation (in person). Also a Travel Clinical Summary in English, a rapid influenza and COVID-19 test and the Traveler Package, at the clinic or at your hotel; the digital certificate, by video call.</p>
 <div class="hero-ctas">
 <a class="hero-cta" href="https://wa.me/525951093969?text=Hello%20Dr.%20Ortega-Arenas%2C%20I%27d%20like%20to%20book%20a%20visit." rel="noopener" target="_blank">Message on WhatsApp</a>
-<a class="hero-cta ghost" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Book a clinic visit</a>
+<a class="hero-cta ghost" href="https://wa.me/525951093969?text=Hello%20Dr.%20Ortega-Arenas.%20I%20would%20like%20to%20book%20a%20clinic%20visit.%0ALocation%20%28Del%20Valle%2C%20Roma%20or%20Polanco%29%3A%20%0APreferred%20day%3A%20%0AFirst%20visit%20or%20follow-up%3A%20" rel="noopener" target="_blank">Book a clinic visit</a>
 </div>
 
 </header>
@@ -841,7 +857,7 @@
 <tbody>
 <tr>
 <td>Del Valle clinic</td>
-<td rowspan="3">Monday to Friday, 6:30 to 9:00 pm and Saturday, 11:00 am to 3:00 pm (6:30 pm: first visit, 1 h 30 min, or follow-up, 50 min; 8 pm: follow-up, 50 min; Saturday, on WhatsApp only, one day ahead, saying whether it is a first visit or a follow-up: first visit 11 am, follow-ups 1 or 2 pm)</td>
+<td rowspan="3">Monday to Friday, 6:00 to 9:00 pm and Saturday, 11:00 am to 3:00 pm, only by appointment on WhatsApp, at least one day ahead (first visit, 2 hours: 6 to 8 pm, Saturday 11 am to 1 pm; follow-up, 50 min: 6, 7 or 8 pm, depending on the schedule, and Saturday 1 or 2 pm)</td>
 <td class="price-col">$1,100</td>
 </tr>
 <tr>
@@ -866,7 +882,7 @@
 </table>
 <p>The hotel visit fee depends on the zone, the day and the time. Prices in Mexican pesos (MXN).</p>
 <h2>How to book</h2>
-<p>On WhatsApp at <a href="https://wa.me/525951093969" rel="noopener" target="_blank">+52 595 109 3969</a>. Clinic visits can also be booked online at <a href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">cal.com/drcjortegaarenas</a>; house calls and telemedicine are WhatsApp only; hotel visits are requested on WhatsApp by your hotel’s front desk or concierge.</p>
+<p>On WhatsApp at <a href="https://wa.me/525951093969" rel="noopener" target="_blank">+52 595 109 3969</a>: clinic visits (at least one day ahead), house calls and telemedicine. Hotel visits are requested by your hotel’s front desk or concierge, also on WhatsApp. To confirm the appointment, you pay a 50% deposit (telemedicine is paid in full before the video call); we’ll tell you on WhatsApp how to pay. Once an appointment is confirmed, payments are non-refundable; you may reschedule once with at least 24 hours’ notice. The full policy is in the <a href="/en/#tarifas">fees section</a>.</p>
 
 <div class="emergency-note"><strong>This is not an emergency service.</strong> In an emergency, call <strong>911</strong> or go to a hospital emergency room.</div>
 <h2>Frequently asked questions</h2>
@@ -972,7 +988,7 @@
 <!-- ══ BARRA FIJA DE RESERVA (móvil) ══ -->
 <div class="mobile-bar">
 <a class="mobile-bar-btn primary" href="https://wa.me/525951093969?text=Hello%20Dr.%20Ortega-Arenas%2C%20I%27d%20like%20to%20book%20a%20visit." rel="noopener" target="_blank">WhatsApp</a>
-<a class="mobile-bar-btn" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Book a clinic visit</a>
+<a aria-label="Book a clinic visit on WhatsApp" class="mobile-bar-btn" href="https://wa.me/525951093969?text=Hello%20Dr.%20Ortega-Arenas.%20I%20would%20like%20to%20book%20a%20clinic%20visit.%0ALocation%20%28Del%20Valle%2C%20Roma%20or%20Polanco%29%3A%20%0APreferred%20day%3A%20%0AFirst%20visit%20or%20follow-up%3A%20" rel="noopener" target="_blank">Clinic visit</a>
 </div>
 <!-- ══ WHATSAPP FLOAT CTA ══════════════════════ -->
 <a aria-label="WhatsApp" class="wa-float" href="https://wa.me/525951093969?text=Hello%20Dr.%20Ortega-Arenas%2C%20I%27d%20like%20to%20book%20a%20visit." rel="noopener" target="_blank">
@@ -1042,11 +1058,11 @@ document.querySelectorAll('.proc-cat-header').forEach(btn => {
   check();
 })();
 
-/* ── MEDICIÓN: clics en WhatsApp y en reservar (Google Analytics) ── */
+/* ── MEDICIÓN: clics en WhatsApp (Google Analytics) ── */
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[href*="wa.me"], a[href*="cal.com"]');
+  const a = e.target.closest('a[href*="wa.me"]');
   if (!a || typeof gtag !== 'function') return;
-  gtag('event', a.href.includes('wa.me') ? 'clic_whatsapp' : 'clic_reservar',
+  gtag('event', 'clic_whatsapp',
        { ubicacion: a.className || 'enlace', pagina: location.pathname });
 });
 

@@ -423,7 +423,7 @@
   .lang-hint[hidden] { display:none; }
 
 
-  /* ── Botón Reservar en el menú y barra fija en móvil ── */
+  /* ── Botón Agendar en el menú y barra fija en móvil ── */
   .nav-cta { font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; padding:9px 18px; background:var(--offwhite); color:var(--black); text-decoration:none; font-weight:500; white-space:nowrap; }
   .nav-cta:hover { background:var(--white); }
   .mobile-bar { display:none; }
@@ -586,7 +586,7 @@
     .section,.contact-section { padding:68px 20px; }
     .section-inner { padding:0 20px; }
     .sep,.cofepris-bar { margin:0; padding:14px 20px; }
-    .profile-grid,.services-grid,.iv-cards,.iv-assist-grid,.schedule-grid,.payment-grid { grid-template-columns:1fr; }
+    .profile-grid,.services-grid,.iv-cards,.iv-assist-grid,.schedule-grid,.payment-grid { grid-template-columns:minmax(0,1fr); }
     .iv-cards.iv-single { grid-template-columns:1fr; }
     .hero-creds { flex-direction:column; border:none; }
     .hero-cred { border-right:none; border-bottom:1px solid var(--border); }
@@ -616,8 +616,10 @@
   .cv-note { font-size:0.9rem; }
   .hero-cred-value, .verify-list .v-val, .proc-price, .price-col { font-weight:400; }
   .t-sub { display:block; color:var(--muted); font-size:0.8rem; line-height:1.5; }
+  td.t-sub { display:table-cell; }  /* celda de horario: que la línea de la fila no se corte */
   .price-table th { font-size:0.72rem; letter-spacing:0.08em; white-space:nowrap; }
   .price-table th + th, .price-table td + td { padding-left:12px; }
+  @media(max-width:1260px){ .price-table th { white-space:normal; vertical-align:bottom; } }
   .lang-hint { left:0; right:0; bottom:auto; display:flex; justify-content:center; align-items:center; gap:14px; padding:10px 16px; border:0; border-bottom:1px solid var(--border-hi); font-size:0.85rem; }
   .lang-hint[hidden] { display:none; }
   .lang-hint a { color:var(--offwhite); text-underline-offset:3px; }
@@ -636,7 +638,21 @@
     .creds-band .hero-cred:nth-last-child(-n+2) { border-bottom:none; }
     .hero-cred-value { font-size:0.95rem; }
   }
-  @media(max-width:600px){ .price-col { font-size:0.95rem; } }
+  @media(max-width:600px){  /* tarifas en celular: que todas las columnas quepan sin cortarse */
+    .service-card { padding:28px 18px; }
+    .price-col { font-size:0.95rem; }
+    .price-table th { font-size:0.62rem; letter-spacing:0; white-space:normal; vertical-align:bottom; }
+    .price-table th + th, .price-table td + td { padding-left:8px; }
+    .price-table td { overflow-wrap:break-word; }
+  }
+  @media(max-width:360px){
+    .service-card { padding:26px 14px; }
+    .payment-card { padding:26px 18px; }
+    .payment-card .hero-cta { white-space:normal; }
+    .price-col { font-size:0.86rem; }
+    .price-table td { overflow-wrap:anywhere; hyphens:auto; }
+    .price-table .price-col { overflow-wrap:normal; hyphens:manual; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -763,7 +779,7 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "opens": "18:30",
+          "opens": "18:00",
           "closes": "21:00",
           "dayOfWeek": [
             "Monday",
@@ -809,7 +825,7 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "opens": "18:30",
+          "opens": "18:00",
           "closes": "21:00",
           "dayOfWeek": [
             "Monday",
@@ -855,7 +871,7 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "opens": "18:30",
+          "opens": "18:00",
           "closes": "21:00",
           "dayOfWeek": [
             "Monday",
@@ -961,7 +977,7 @@
 <a href="/fr/#tarifas">Tarifs</a>
 <a href="/fr/#contacto">Contact</a>
 </div>
-<a class="nav-cta" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Réserver</a>
+<a aria-label="Réserver par WhatsApp" class="nav-cta" href="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas%2C%20je%20souhaite%20prendre%20rendez-vous." rel="noopener" target="_blank">Réserver</a>
 <div class="lang-toggle">
 <a class="lang-btn" data-lang="es" href="/" hreflang="es" lang="es"><img alt="" class="lang-flag" height="12" src="/assets/flags/mx.png" width="16"/>ES</a>
 <a class="lang-btn" data-lang="en" href="/en/" hreflang="en" lang="en"><img alt="" class="lang-flag" height="12" src="/assets/flags/gb.svg" width="16"/>EN</a>
@@ -978,17 +994,17 @@
 <p class="hero2-lead">Médecine générale en espagnol ou en anglais : à votre hôtel, à domicile, en cabinet (Del Valle, Roma et Polanco) ou par appel vidéo. Une licence professionnelle (cédula) vérifiable et des honoraires que vous connaissez avant d’appeler.</p>
 <ul class="hero2-facts">
 <li><strong>Sur rendez-vous</strong>heure confirmée par WhatsApp, selon l’agenda du médecin</li>
-<li><strong>Hôtel et domicile</strong>toujours sur rendez-vous ; l’heure est convenue avec vous</li>
+<li><strong>Hôtel et domicile</strong>toujours sur rendez-vous ; la visite à l’hôtel est demandée par la réception ou le concierge</li>
 </ul>
 <p class="hero2-times">Visites programmées, sans prise en charge immédiate : le rendez-vous peut avoir lieu plus tard le même jour ou un autre jour. En cas d’urgence, appelez le 911.</p>
 <div class="hero-ctas">
 <a class="hero-cta" href="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas%2C%20je%20souhaite%20prendre%20rendez-vous." rel="noopener" target="_blank">Écrire sur WhatsApp</a>
-<a class="hero-cta ghost" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Réserver au cabinet</a>
+<a class="hero-cta ghost" href="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas.%20Je%20souhaite%20un%20rendez-vous%20au%20cabinet.%0ACabinet%20%28Del%20Valle%2C%20Roma%20ou%20Polanco%29%20%3A%20%0AJour%20souhait%C3%A9%20%3A%20%0APremi%C3%A8re%20consultation%20ou%20suivi%20%3A%20" rel="noopener" target="_blank">Réserver au cabinet</a>
 <a class="hero-cta ghost pl-cta-planear" href="#planear">Estimez le coût</a>
 </div>
 <p class="hero2-note">Médecine générale ambulatoire. <strong>Consultations dès 12 ans ; les mineurs viennent avec un parent ou un tuteur légal. Nous ne recevons pas les personnes enceintes.</strong> Ce n’est pas un service d’urgences : en cas d’urgence, appelez le 911.</p>
 <p class="hero2-note">Licence professionnelle (cédula) 14848636 · <a class="cred-verify" href="https://www.cedulaprofesional.sep.gob.mx/" rel="noopener" target="_blank">vérifier (SEP)</a></p>
-<p class="hero2-note"><strong>Consultation en espagnol ou en anglais.</strong> Si vous souhaitez une consultation entièrement en français, une assistante de traduction vous accompagne au cabinet, à l’hôtel, à domicile ou en téléconsultation (en supplément : <span>$1,600</span> MXN en horaires ordinaires, <span>$2,700</span> MXN en horaires spéciaux et <span>$3,800</span> MXN les jours fériés officiels ; réglés directement lors de la consultation, ils ne sont pas inclus dans le paiement en ligne). Prévenez-nous à l’avance par WhatsApp au +52 595 109 3969 : nous vérifions sa disponibilité (si vous réservez en ligne, cochez aussi l’option). Si vous n’en avez pas besoin, la consultation se déroule en espagnol ou en anglais. <strong>Documents :</strong> le médecin rédige les certificats et résumés en espagnol et en anglais ; si vous avez besoin d’une version en français, l’assistante aide le médecin à la rédiger dans un français correct, avec un supplément, comme pour la version en anglais (700 MXN en PDF, 1 000 MXN imprimée). Il ne s’agit pas d’une traduction officielle : si votre démarche exige une traduction assermentée, demandez-la à un traducteur assermenté (perito traductor). La présence de l’assistante est couverte par le consentement éclairé, obligatoire avant la consultation. Les échanges par WhatsApp se font en espagnol ou en anglais.</p>
+<p class="hero2-note"><strong>Consultation en espagnol ou en anglais.</strong> Si vous souhaitez une consultation entièrement en français, une assistante de traduction vous accompagne au cabinet, à l’hôtel, à domicile ou en téléconsultation (en supplément : <span>$1,600</span> MXN en horaires ordinaires, <span>$2,700</span> MXN en horaires spéciaux et <span>$3,800</span> MXN les jours fériés officiels ; réglés directement lors de la consultation). Prévenez-nous à l’avance par WhatsApp au +52 595 109 3969 : nous vérifions sa disponibilité. Si vous n’en avez pas besoin, la consultation se déroule en espagnol ou en anglais. <strong>Documents :</strong> le médecin rédige les certificats et résumés en espagnol et en anglais ; si vous avez besoin d’une version en français, l’assistante aide le médecin à la rédiger dans un français correct, avec un supplément, comme pour la version en anglais (700 MXN en PDF, 1 000 MXN imprimée). Il ne s’agit pas d’une traduction officielle : si votre démarche exige une traduction assermentée, demandez-la à un traducteur assermenté (perito traductor). La présence de l’assistante est couverte par le consentement éclairé, obligatoire avant la consultation. Les échanges par WhatsApp se font en espagnol ou en anglais.</p>
 </div>
 <figure class="hero2-photo">
 <img alt="Dr Cristóbal J. Ortega-Arenas portant la blouse de la Faculté de médecine de l’UNAM" decoding="async" fetchpriority="high" height="1016" sizes="(max-width:900px) 92vw, 460px" src="/assets/foto-perfil-color-813.webp" srcset="/assets/foto-perfil-color-600.webp 600w, /assets/foto-perfil-color-813.webp 813w" width="813"/>
@@ -1037,7 +1053,7 @@
 </a>
 <a class="svc-card reveal" href="#tarifas">
 <h3>Consultation en cabinet</h3>
-<p>Del Valle, Roma et Polanco. Du lundi au vendredi de 18 h 30 à 21 h et le samedi de 11 h à 15 h, sur rendez-vous.</p>
+<p>Uniquement à Del Valle, Roma et Polanco. Du lundi au vendredi de 18 h à 21 h et le samedi de 11 h à 15 h, sur rendez-vous par WhatsApp.</p>
 <div class="svc-price">$1,100 <small>à partir de</small></div>
 <span class="svc-link">Voir les cabinets et les honoraires →</span>
 </a>
@@ -1045,7 +1061,7 @@
 <h3>Téléconsultation</h3>
 <p>Par appel vidéo (Google Meet, WhatsApp ou FaceTime), uniquement pour les patients déjà suivis ou, la première fois, comme entretien préalable. Antibiotiques et médicaments contrôlés : consultation en présentiel uniquement.</p>
 <div class="svc-price">$800</div>
-<span class="svc-link">Voir les horaires →</span>
+<span class="svc-link">Voir les honoraires →</span>
 </a>
 <a class="svc-card reveal" href="/fr/certificats-voyageurs/">
 <h3>Certificats pour voyageurs</h3>
@@ -1071,8 +1087,8 @@
 <div class="planear reveal" id="planear-app">
 <noscript><p>Activez JavaScript pour utiliser l’estimation, ou consultez les <a class="text-link" href="#tarifas">honoraires</a>.</p></noscript>
 </div>
-<script id="planear-datos" type="application/json">{"hotel":{"zonas":{"Pedregal":"A","Coyoacán":"A","Del Valle":"A","Roma":"A","Condesa":"A","Centro":"B","Reforma":"B","Polanco":"B"},"A":[2700,4300,5900],"B":[3200,4800,6400]},"domicilio":{"Del Valle":{"precios":[1100,2700,3800]},"Texcoco":{"precios":[1100,2700,3800]},"Pedregal":{"precios":[1400,3200,4300]},"Coyoacán":{"precios":[1400,3200,4300]},"Roma":{"precios":[1400,3200,4300]},"Condesa":{"precios":[1400,3200,4300]},"Reforma":{"precios":[1900,3800,4800]},"Polanco":{"precios":[1900,3800,4800]}},"consultorio":{"Del Valle":{"precio":1100},"Roma":{"precio":1300},"Polanco":{"precio":1600}},"teleconsulta":[800,1100],"asistente":[1600,2700,3800],"oficiales":["2026-01-01","2026-02-02","2026-03-16","2026-05-01","2026-09-16","2026-11-16","2026-12-25","2027-01-01","2027-02-01","2027-03-15","2027-05-01","2027-09-16","2027-11-15","2027-12-25"],"tradicionales":["2026-04-02","2026-04-03","2026-05-10","2026-11-02","2026-12-12","2026-12-24","2026-12-31","2027-03-25","2027-03-26","2027-05-10","2027-11-02","2027-12-12","2027-12-24","2027-12-31"],"sinServicio":[{"fecha":"2026-12-24","desde":"16:00"},{"fecha":"2026-12-25","desde":"00:00"},{"fecha":"2026-12-31","desde":"16:00"},{"fecha":"2027-01-01","desde":"00:00"},{"fecha":"2027-01-11","desde":"00:00"},{"fecha":"2027-01-12","desde":"00:00"},{"fecha":"2027-01-13","desde":"00:00"},{"fecha":"2027-01-14","desde":"00:00"},{"fecha":"2027-01-15","desde":"00:00"},{"fecha":"2027-01-25","desde":"00:00"},{"fecha":"2027-01-26","desde":"00:00"},{"fecha":"2027-01-27","desde":"00:00"},{"fecha":"2027-01-28","desde":"00:00"},{"fecha":"2027-01-29","desde":"00:00"},{"fecha":"2027-01-30","desde":"00:00"},{"fecha":"2027-02-07","desde":"00:00"},{"fecha":"2027-02-08","desde":"00:00"},{"fecha":"2027-02-09","desde":"00:00"},{"fecha":"2027-02-10","desde":"00:00"},{"fecha":"2027-02-11","desde":"00:00"},{"fecha":"2027-02-12","desde":"00:00"},{"fecha":"2027-02-13","desde":"00:00"},{"fecha":"2027-02-14","desde":"00:00"},{"fecha":"2027-02-23","desde":"00:00"},{"fecha":"2027-02-24","desde":"00:00"},{"fecha":"2027-02-25","desde":"00:00"},{"fecha":"2027-02-26","desde":"00:00"},{"fecha":"2027-02-27","desde":"00:00"},{"fecha":"2027-03-11","desde":"00:00"},{"fecha":"2027-03-16","desde":"00:00"},{"fecha":"2027-03-17","desde":"00:00"},{"fecha":"2027-03-18","desde":"00:00"},{"fecha":"2027-03-19","desde":"00:00"},{"fecha":"2027-03-20","desde":"00:00"},{"fecha":"2027-05-07","desde":"00:00"},{"fecha":"2027-05-26","desde":"00:00"},{"fecha":"2027-09-30","desde":"00:00"},{"fecha":"2027-10-07","desde":"00:00"},{"fecha":"2027-10-08","desde":"00:00"},{"fecha":"2027-10-09","desde":"00:00"},{"fecha":"2027-12-24","desde":"16:00"},{"fecha":"2027-12-25","desde":"00:00"},{"fecha":"2027-12-31","desde":"16:00"},{"fecha":"2028-01-01","desde":"00:00"},{"fecha":"2028-01-11","desde":"00:00"}],"sinAsistente":[],"cal":{"Del Valle":"https://cal.com/drcjortegaarenas/consultorio-del-valle","Roma":"https://cal.com/drcjortegaarenas/consultorio-roma","Polanco":"https://cal.com/drcjortegaarenas/consultorio-polanco"},"calSub":{"Del Valle":"https://cal.com/drcjortegaarenas/consultorio-del-valle-subsecuente","Roma":"https://cal.com/drcjortegaarenas/consultorio-roma-subsecuente","Polanco":"https://cal.com/drcjortegaarenas/consultorio-polanco-subsecuente"},"whatsapp":"525951093969"}</script>
-<script defer="" src="/assets/planear.js?v=20261221c"></script>
+<script id="planear-datos" type="application/json">{"hotel":{"zonas":{"Pedregal":"A","Coyoacán":"A","Del Valle":"A","Roma":"A","Condesa":"A","Centro":"B","Reforma":"B","Polanco":"B"},"A":[2700,4300,5900],"B":[3200,4800,6400]},"domicilio":{"Del Valle":{"precios":[1100,2700,3800]},"Texcoco":{"precios":[1100,2700,3800]},"Pedregal":{"precios":[1400,3200,4300]},"Coyoacán":{"precios":[1400,3200,4300]},"Roma":{"precios":[1400,3200,4300]},"Condesa":{"precios":[1400,3200,4300]},"Reforma":{"precios":[1900,3800,4800]},"Polanco":{"precios":[1900,3800,4800]}},"consultorio":{"Del Valle":{"precio":1100},"Roma":{"precio":1300},"Polanco":{"precio":1600}},"teleconsulta":[800,1100],"asistente":[1600,2700,3800],"oficiales":["2026-01-01","2026-02-02","2026-03-16","2026-05-01","2026-09-16","2026-11-16","2026-12-25","2027-01-01","2027-02-01","2027-03-15","2027-05-01","2027-09-16","2027-11-15","2027-12-25"],"tradicionales":["2026-04-02","2026-04-03","2026-05-10","2026-11-02","2026-12-12","2026-12-24","2026-12-31","2027-03-25","2027-03-26","2027-05-10","2027-11-02","2027-12-12","2027-12-24","2027-12-31"],"sinServicio":[{"fecha":"2026-12-24","desde":"16:00"},{"fecha":"2026-12-25","desde":"00:00"},{"fecha":"2026-12-31","desde":"16:00"},{"fecha":"2027-01-01","desde":"00:00"},{"fecha":"2027-01-11","desde":"00:00"},{"fecha":"2027-01-12","desde":"00:00"},{"fecha":"2027-01-13","desde":"00:00"},{"fecha":"2027-01-14","desde":"00:00"},{"fecha":"2027-01-15","desde":"00:00"},{"fecha":"2027-01-25","desde":"00:00"},{"fecha":"2027-01-26","desde":"00:00"},{"fecha":"2027-01-27","desde":"00:00"},{"fecha":"2027-01-28","desde":"00:00"},{"fecha":"2027-01-29","desde":"00:00"},{"fecha":"2027-01-30","desde":"00:00"},{"fecha":"2027-02-07","desde":"00:00"},{"fecha":"2027-02-08","desde":"00:00"},{"fecha":"2027-02-09","desde":"00:00"},{"fecha":"2027-02-10","desde":"00:00"},{"fecha":"2027-02-11","desde":"00:00"},{"fecha":"2027-02-12","desde":"00:00"},{"fecha":"2027-02-13","desde":"00:00"},{"fecha":"2027-02-14","desde":"00:00"},{"fecha":"2027-02-23","desde":"00:00"},{"fecha":"2027-02-24","desde":"00:00"},{"fecha":"2027-02-25","desde":"00:00"},{"fecha":"2027-02-26","desde":"00:00"},{"fecha":"2027-02-27","desde":"00:00"},{"fecha":"2027-03-11","desde":"00:00"},{"fecha":"2027-03-16","desde":"00:00"},{"fecha":"2027-03-17","desde":"00:00"},{"fecha":"2027-03-18","desde":"00:00"},{"fecha":"2027-03-19","desde":"00:00"},{"fecha":"2027-03-20","desde":"00:00"},{"fecha":"2027-05-07","desde":"00:00"},{"fecha":"2027-05-26","desde":"00:00"},{"fecha":"2027-09-30","desde":"00:00"},{"fecha":"2027-10-07","desde":"00:00"},{"fecha":"2027-10-08","desde":"00:00"},{"fecha":"2027-10-09","desde":"00:00"},{"fecha":"2027-12-24","desde":"16:00"},{"fecha":"2027-12-25","desde":"00:00"},{"fecha":"2027-12-31","desde":"16:00"},{"fecha":"2028-01-01","desde":"00:00"},{"fecha":"2028-01-11","desde":"00:00"}],"sinAsistente":[],"whatsapp":"525951093969"}</script>
+<script defer="" src="/assets/planear.js?v=20261225a"></script>
 </section>
 <!-- ══ CÓMO FUNCIONA ════════════════════════ -->
 <section class="section" id="como-funciona">
@@ -1083,13 +1099,13 @@
 <div class="steps">
 <div class="step reveal">
 <span class="step-num">01</span>
-<h3>Réserver</h3>
-<p>Cabinet : en ligne via Cal.com, puis envoyez un WhatsApp au +52 595 109 3969 pour confirmer. Sur Cal.com, choisissez « primera vez » (première consultation) s’il s’agit de votre première visite et « subsecuente » (suivi) si vous êtes déjà patient(e). Pour éviter les déplacements, le Dr Ortega-Arenas consulte dans un seul cabinet par jour : si l’un d’eux n’affiche aucun horaire ce jour-là, consultez les deux autres. Téléconsultation, hôtel et domicile : uniquement par WhatsApp.</p>
+<h3>Écrivez sur WhatsApp</h3>
+<p>Tous les rendez-vous commencent par un message au +52 595 109 3969. Les consultations au cabinet ont lieu uniquement à Del Valle, Roma et Polanco et se demandent au moins la veille : indiquez-nous le cabinet, le jour et s’il s’agit d’une première consultation ou d’un suivi. Pour éviter les déplacements, le Dr Ortega-Arenas consulte dans un seul cabinet par jour ; si celui que vous préférez n’est pas disponible ce jour-là, nous vous proposons une autre date ou un autre cabinet. La visite à l’hôtel est demandée par la réception ou le concierge.</p>
 </div>
 <div class="step reveal">
 <span class="step-num">02</span>
 <h3>Confirmer</h3>
-<p>Cabinet, réservation en ligne (Cal.com) : vous payez 100 % de la consultation par carte et, après la réservation, vous devez obligatoirement envoyer un WhatsApp et remplir le consentement éclairé ; sans cela, le rendez-vous est considéré comme annulé. Cabinet, réservation par WhatsApp : confirmée par un virement de 50 % ; le reste se règle au cabinet. Visites à domicile : confirmées par un virement de 50 % des honoraires ordinaires de votre zone ; le reste se règle au médecin lors de la visite. Visites à l’hôtel : acompte de 50 % par virement (les hôtels partenaires paient lors de la visite). Téléconsultation : paiement intégral avant l’appel vidéo. Une fois le rendez-vous confirmé, les sommes versées ne sont pas remboursées ; vous pouvez changer la date une seule fois en prévenant au moins 24 heures à l’avance.</p>
+<p>Cabinet : confirmé par un acompte de 50 % de la consultation ; nous vous indiquons par WhatsApp comment payer, et le reste se règle au cabinet. Visites à domicile : confirmées par un virement de 50 % des honoraires ordinaires de votre zone ; le reste se règle au médecin lors de la visite. Visites à l’hôtel : acompte de 50 % par virement (les hôtels partenaires paient lors de la visite). Téléconsultation : paiement intégral avant l’appel vidéo. Une fois le rendez-vous confirmé, les sommes versées ne sont pas remboursées ; vous pouvez changer la date une seule fois en prévenant au moins 24 heures à l’avance.</p>
 </div>
 <div class="step reveal">
 <span class="step-num">03</span>
@@ -1132,7 +1148,7 @@
 <div>
 <p class="section-tag">Nouveau · Forfait Voyageur</p>
 <h2 class="offer-title">Consultation + Résumé clinique du voyageur en anglais + certificat médical (le cas échéant)</h2>
-<p class="offer-text">Comprend la consultation, le Résumé clinique du voyageur imprimé en anglais et, si l’évaluation clinique le justifie, un certificat médical en présentiel. Si le certificat n’est pas justifié, seuls la consultation et le résumé sont facturés ($2,100 à Del Valle ; $3,700 pour une visite à l’hôtel en zone A). Prix valable jusqu’à fin 2027. Autres cabinets, zones ou horaires : devis sur WhatsApp.</p>
+<p class="offer-text">Comprend la consultation, le Résumé clinique du voyageur imprimé en anglais et, si l’évaluation clinique le justifie, un certificat médical en présentiel. Si le certificat n’est pas justifié, seuls la consultation et le résumé sont facturés ($2,100 à Del Valle ; $3,700 pour une visite à l’hôtel en zone A). Prix valable jusqu’à fin 2027. Autres cabinets, zones ou horaires : devis sur WhatsApp. À l’hôtel, la visite est demandée par la réception ou le concierge.</p>
 </div>
 <div>
 <div class="offer-prices">
@@ -1228,7 +1244,7 @@
 <div class="payment-grid">
 <div class="payment-card reveal faq-item">
 <h3>Comment réserver ?</h3>
-<p>Consultation au cabinet : en ligne sur cal.com/drcjortegaarenas ou par WhatsApp au +52 595 109 3969. Sur Cal.com, choisissez « primera vez » (première consultation) s’il s’agit de votre première visite et « subsecuente » (suivi) si vous êtes déjà patient(e). Pour éviter les déplacements, le Dr Ortega-Arenas consulte dans un seul cabinet par jour : si l’un d’eux n’affiche aucun horaire ce jour-là, consultez les deux autres. Téléconsultation, visite à l’hôtel et à domicile : uniquement par WhatsApp.</p>
+<p>Par WhatsApp au +52 595 109 3969 : c’est là que se prennent tous les rendez-vous. Les consultations au cabinet ont lieu uniquement à Del Valle, Roma et Polanco et se demandent au moins la veille : indiquez-nous le cabinet, le jour et s’il s’agit d’une première consultation ou d’un suivi. Pour éviter les déplacements, le Dr Ortega-Arenas consulte dans un seul cabinet par jour ; si celui que vous préférez n’est pas disponible ce jour-là, nous vous proposons une autre date ou un autre cabinet. La visite à l’hôtel est demandée par la réception ou le concierge de l’hôtel. Pour le moment, il n’y a ni réservation ni paiement en ligne.</p>
 </div>
 <div class="payment-card reveal faq-item">
 <h3>Parlez-vous anglais ?</h3>
@@ -1240,7 +1256,7 @@
 </div>
 <div class="payment-card reveal faq-item">
 <h3>Recevez-vous des patients francophones ?</h3>
-<p>Oui. Le médecin consulte en espagnol ou en anglais. Si vous souhaitez une consultation entièrement en français, une assistante francophone traduit pendant la consultation, au cabinet, à l’hôtel, à domicile ou en téléconsultation, en supplément : <span>$1,600</span> MXN en horaires ordinaires, <span>$2,700</span> MXN en horaires spéciaux et <span>$3,800</span> MXN les jours fériés officiels. Ces honoraires se règlent directement lors de la consultation et ne sont pas inclus dans le paiement en ligne. Prévenez-nous à l’avance par WhatsApp au +52 595 109 3969 pour vérifier sa disponibilité (si vous réservez en ligne, cochez aussi l’option). Si vous avez besoin d’un document en français, le médecin le rédige en espagnol et en anglais, et l’assistante l’aide à le rédiger dans un français correct, avec un supplément, comme pour la version en anglais (700 MXN en PDF, 1 000 MXN imprimée). Ce n’est pas une traduction officielle (assermentée). La présence de l’assistante est couverte par le consentement éclairé que vous remplissez avant votre première consultation, et elle respecte la confidentialité de la consultation.</p>
+<p>Oui. Le médecin consulte en espagnol ou en anglais. Si vous souhaitez une consultation entièrement en français, une assistante francophone traduit pendant la consultation, au cabinet, à l’hôtel, à domicile ou en téléconsultation, en supplément : <span>$1,600</span> MXN en horaires ordinaires, <span>$2,700</span> MXN en horaires spéciaux et <span>$3,800</span> MXN les jours fériés officiels. Ces honoraires se règlent directement lors de la consultation. Prévenez-nous à l’avance par WhatsApp au +52 595 109 3969 pour vérifier sa disponibilité. Si vous avez besoin d’un document en français, le médecin le rédige en espagnol et en anglais, et l’assistante l’aide à le rédiger dans un français correct, avec un supplément, comme pour la version en anglais (700 MXN en PDF, 1 000 MXN imprimée). Ce n’est pas une traduction officielle (assermentée). La présence de l’assistante est couverte par le consentement éclairé que vous remplissez avant votre première consultation, et elle respecte la confidentialité de la consultation.</p>
 </div>
 <div class="payment-card reveal faq-item">
 <h3>Où se trouvent les cabinets ?</h3>
@@ -1260,7 +1276,7 @@
 </div>
 <div class="payment-card reveal faq-item">
 <h3>Quels sont les horaires du cabinet ?</h3>
-<p>Du lundi au vendredi de 18 h 30 à 21 h et le samedi de 11 h à 15 h, sur rendez-vous. Du lundi au vendredi, deux rendez-vous : à 18 h 30, première consultation (1 h 30) ou suivi (50 minutes), et à 20 h, suivi uniquement (50 minutes). Le samedi, les rendez-vous au cabinet se demandent uniquement par WhatsApp, au moins la veille, car il faut réserver le cabinet et il n’y a pas toujours de place ; en écrivant, précisez s’il s’agit d’une première consultation ou d’un suivi (première consultation à 11 h, 1 h 30 ; suivis à 13 h ou 14 h, 50 minutes). La téléconsultation, les visites à l’hôtel et les visites à domicile ont leurs propres horaires (voir Tarifs).</p>
+<p>Uniquement à Del Valle, Roma et Polanco, toujours sur rendez-vous : du lundi au vendredi de 18 h à 21 h et le samedi de 11 h à 15 h. Du lundi au vendredi, la première consultation a lieu de 18 h à 20 h (2 heures) et les suivis à 18 h, 19 h ou 20 h, selon l’agenda (50 minutes). Le samedi, la première consultation a lieu de 11 h à 13 h et les suivis à 13 h ou 14 h. Le rendez-vous se demande par WhatsApp au moins la veille, car il faut réserver le cabinet et il n’y a pas toujours de place. La téléconsultation et les visites à l’hôtel et à domicile se font aussi sur rendez-vous, par WhatsApp.</p>
 </div>
 <div class="payment-card reveal faq-item">
 <h3>Qu’est-ce que le Forfait Voyageur ?</h3>
@@ -1278,7 +1294,7 @@
       "name": "Comment réserver ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Consultation au cabinet : en ligne sur cal.com/drcjortegaarenas ou par WhatsApp au +52 595 109 3969. Sur Cal.com, choisissez « primera vez » (première consultation) s’il s’agit de votre première visite et « subsecuente » (suivi) si vous êtes déjà patient(e). Pour éviter les déplacements, le Dr Ortega-Arenas consulte dans un seul cabinet par jour : si l’un d’eux n’affiche aucun horaire ce jour-là, consultez les deux autres. Téléconsultation, visite à l’hôtel et à domicile : uniquement par WhatsApp."
+        "text": "Par WhatsApp au +52 595 109 3969 : c’est là que se prennent tous les rendez-vous. Les consultations au cabinet ont lieu uniquement à Del Valle, Roma et Polanco et se demandent au moins la veille : indiquez-nous le cabinet, le jour et s’il s’agit d’une première consultation ou d’un suivi. Pour éviter les déplacements, le Dr Ortega-Arenas consulte dans un seul cabinet par jour ; si celui que vous préférez n’est pas disponible ce jour-là, nous vous proposons une autre date ou un autre cabinet. La visite à l’hôtel est demandée par la réception ou le concierge de l’hôtel. Pour le moment, il n’y a ni réservation ni paiement en ligne."
       }
     },
     {
@@ -1302,7 +1318,7 @@
       "name": "Recevez-vous des patients francophones ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Oui. Le médecin consulte en espagnol ou en anglais. Si vous souhaitez une consultation entièrement en français, une assistante francophone traduit pendant la consultation, au cabinet, à l’hôtel, à domicile ou en téléconsultation, en supplément : $1,600 MXN en horaires ordinaires, $2,700 MXN en horaires spéciaux et $3,800 MXN les jours fériés officiels. Ces honoraires se règlent directement lors de la consultation et ne sont pas inclus dans le paiement en ligne. Prévenez-nous à l’avance par WhatsApp au +52 595 109 3969 pour vérifier sa disponibilité (si vous réservez en ligne, cochez aussi l’option). Si vous avez besoin d’un document en français, le médecin le rédige en espagnol et en anglais, et l’assistante l’aide à le rédiger dans un français correct, avec un supplément, comme pour la version en anglais (700 MXN en PDF, 1 000 MXN imprimée). Ce n’est pas une traduction officielle (assermentée). La présence de l’assistante est couverte par le consentement éclairé que vous remplissez avant votre première consultation, et elle respecte la confidentialité de la consultation."
+        "text": "Oui. Le médecin consulte en espagnol ou en anglais. Si vous souhaitez une consultation entièrement en français, une assistante francophone traduit pendant la consultation, au cabinet, à l’hôtel, à domicile ou en téléconsultation, en supplément : $1,600 MXN en horaires ordinaires, $2,700 MXN en horaires spéciaux et $3,800 MXN les jours fériés officiels. Ces honoraires se règlent directement lors de la consultation. Prévenez-nous à l’avance par WhatsApp au +52 595 109 3969 pour vérifier sa disponibilité. Si vous avez besoin d’un document en français, le médecin le rédige en espagnol et en anglais, et l’assistante l’aide à le rédiger dans un français correct, avec un supplément, comme pour la version en anglais (700 MXN en PDF, 1 000 MXN imprimée). Ce n’est pas une traduction officielle (assermentée). La présence de l’assistante est couverte par le consentement éclairé que vous remplissez avant votre première consultation, et elle respecte la confidentialité de la consultation."
       }
     },
     {
@@ -1342,7 +1358,7 @@
       "name": "Quels sont les horaires du cabinet ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Du lundi au vendredi de 18 h 30 à 21 h et le samedi de 11 h à 15 h, sur rendez-vous. Du lundi au vendredi, deux rendez-vous : à 18 h 30, première consultation (1 h 30) ou suivi (50 minutes), et à 20 h, suivi uniquement (50 minutes). Le samedi, les rendez-vous au cabinet se demandent uniquement par WhatsApp, au moins la veille, car il faut réserver le cabinet et il n’y a pas toujours de place ; en écrivant, précisez s’il s’agit d’une première consultation ou d’un suivi (première consultation à 11 h, 1 h 30 ; suivis à 13 h ou 14 h, 50 minutes). La téléconsultation, les visites à l’hôtel et les visites à domicile ont leurs propres horaires (voir Tarifs)."
+        "text": "Uniquement à Del Valle, Roma et Polanco, toujours sur rendez-vous : du lundi au vendredi de 18 h à 21 h et le samedi de 11 h à 15 h. Du lundi au vendredi, la première consultation a lieu de 18 h à 20 h (2 heures) et les suivis à 18 h, 19 h ou 20 h, selon l’agenda (50 minutes). Le samedi, la première consultation a lieu de 11 h à 13 h et les suivis à 13 h ou 14 h. Le rendez-vous se demande par WhatsApp au moins la veille, car il faut réserver le cabinet et il n’y a pas toujours de place. La téléconsultation et les visites à l’hôtel et à domicile se font aussi sur rendez-vous, par WhatsApp."
       }
     },
     {
@@ -1399,24 +1415,22 @@
 <!-- II -->
 <div class="service-card reveal">
 <h3 class="service-name">Cabinet privé<br/><em>Sur rendez-vous uniquement</em></h3>
-<p class="service-desc">Sur rendez-vous : du lundi au vendredi de 18 h 30 à 21 h et le samedi de 11 h à 15 h. Du lundi au vendredi, deux rendez-vous : à 18 h 30, première consultation (1 h 30) ou suivi (50 minutes), et à 20 h, suivi uniquement (50 minutes). Le samedi, les rendez-vous au cabinet se demandent uniquement par WhatsApp, au moins la veille, car il faut réserver le cabinet et il n’y a pas toujours de place ; en écrivant, précisez s’il s’agit d’une première consultation ou d’un suivi (première consultation à 11 h, 1 h 30 ; suivis à 13 h ou 14 h, 50 minutes). Les cabinets se trouvent chez Briyam Coworking Médico ; l’adresse de chaque site figure dans le tableau.</p>
+<p class="service-desc">Sur rendez-vous, uniquement à Del Valle, Roma et Polanco. À demander par WhatsApp au moins la veille, car il faut réserver le cabinet et il n’y a pas toujours de place ; en écrivant, indiquez le cabinet, le jour et s’il s’agit d’une première consultation ou d’un suivi. Les cabinets se trouvent chez Briyam Coworking Médico ; l’adresse de chaque site figure dans le tableau.</p>
 <table class="price-table">
 <thead><tr>
 <th>Site</th>
 <th>Horaires</th>
-<th style="text-align:right">Standard</th>
-<th style="text-align:right">Horaire spécial*</th>
-<th style="text-align:right">Jour férié*</th>
+<th style="text-align:right">Honoraires</th>
 </tr></thead>
 <tbody>
-<tr><td>Del Valle<br/><span class="sede-dir"><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+R%C3%ADo+Mixcoac+25%2C+Benito+Ju%C3%A1rez%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Av. Río Mixcoac 25, piso 8, Benito Juárez, CDMX</a></span></td><td class="t-sub">Lun–Ven 18:30–21:00* / Sam 11:00–15:00</td><td class="price-col">$1,100</td></tr>
-<tr><td>Roma<br/><span class="sede-dir"><a href="https://www.google.com/maps/search/?api=1&amp;query=Monterrey+243%2C+Roma+Sur%2C+Cuauht%C3%A9moc%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Monterrey 243, piso 5, Roma Sur, Cuauhtémoc, CDMX</a></span></td><td class="t-sub">Lun–Ven 18:30–21:00* / Sam 11:00–15:00</td><td class="price-col">$1,300</td></tr>
-<tr><td>Polanco<br/><span class="sede-dir"><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Presidente+Masaryk+134%2C+Polanco%2C+Miguel+Hidalgo%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Av. Presidente Masaryk 134, piso 4, Polanco, Miguel Hidalgo, CDMX</a></span></td><td class="t-sub">Lun–Ven 18:30–21:00* / Sam 11:00–15:00</td><td class="price-col">$1,600</td></tr>
+<tr><td>Del Valle<br/><span class="sede-dir"><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+R%C3%ADo+Mixcoac+25%2C+Benito+Ju%C3%A1rez%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Av. Río Mixcoac 25, piso 8, Benito Juárez, CDMX</a></span></td><td class="t-sub">Lun–Ven 18 h–21 h*<br/>Sam 11 h–15 h*</td><td class="price-col">$1,100</td></tr>
+<tr><td>Roma<br/><span class="sede-dir"><a href="https://www.google.com/maps/search/?api=1&amp;query=Monterrey+243%2C+Roma+Sur%2C+Cuauht%C3%A9moc%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Monterrey 243, piso 5, Roma Sur, Cuauhtémoc, CDMX</a></span></td><td class="t-sub">Lun–Ven 18 h–21 h*<br/>Sam 11 h–15 h*</td><td class="price-col">$1,300</td></tr>
+<tr><td>Polanco<br/><span class="sede-dir"><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Presidente+Masaryk+134%2C+Polanco%2C+Miguel+Hidalgo%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Av. Presidente Masaryk 134, piso 4, Polanco, Miguel Hidalgo, CDMX</a></span></td><td class="t-sub">Lun–Ven 18 h–21 h*<br/>Sam 11 h–15 h*</td><td class="price-col">$1,600</td></tr>
 <tr><td><strong style="color:var(--silver)">Jours fériés</strong></td><td class="t-sub">Officiels et traditionnels : téléconsultation par WhatsApp, sauf dates d’indisponibilité</td><td class="price-col">Fermé</td></tr>
 </tbody>
 </table>
-<p class="price-note">*Du lundi au vendredi, deux rendez-vous : à 18 h 30, première consultation (1 h 30) ou suivi (50 minutes), et à 20 h, suivi uniquement (50 minutes). Le samedi, les rendez-vous au cabinet se demandent uniquement par WhatsApp, au moins la veille, car il faut réserver le cabinet et il n’y a pas toujours de place ; en écrivant, précisez s’il s’agit d’une première consultation ou d’un suivi (première consultation à 11 h, 1 h 30 ; suivis à 13 h ou 14 h, 50 minutes).</p>
-<div class="important-note"><strong>Réservation en ligne (Cal.com) :</strong> vous payez 100 % de la consultation par carte. <strong>Après la réservation, vous devez obligatoirement</strong> envoyer un WhatsApp au +52 595 109 3969 avec votre nom et la date du rendez-vous, et remplir le consentement éclairé sur drcjortegaarenas.com/formularios : nous en avons besoin pour réserver le cabinet à votre nom. Si nous ne les recevons pas dans les 24 heures suivant la réservation, et toujours avant le rendez-vous, le rendez-vous est considéré comme annulé et le paiement n’est pas remboursé. <strong>Par WhatsApp</strong>, le rendez-vous est confirmé par un virement de 50 % de la consultation et le reste se règle au cabinet. Une fois le rendez-vous confirmé, les sommes versées ne sont pas remboursées ; vous pouvez changer la date une seule fois en prévenant au moins 24 heures à l’avance.</div>
+<p class="price-note">*Du lundi au vendredi : première consultation de 18 h à 20 h (2 heures) ; suivis à 18 h, 19 h ou 20 h, selon l’agenda (50 minutes). Le samedi : première consultation de 11 h à 13 h ; suivis à 13 h ou 14 h. L’heure est confirmée par WhatsApp.</p>
+<div class="important-note"><strong>Pour confirmer votre rendez-vous,</strong> un acompte de 50 % de la consultation est demandé ; nous vous indiquons par WhatsApp au +52 595 109 3969 comment payer. Le reste se règle au cabinet. <strong>S’il s’agit de votre première consultation,</strong> vous devez remplir avant le rendez-vous les deux formulaires (consentement éclairé et questionnaire de santé) sur drcjortegaarenas.com/formularios. Une fois le rendez-vous confirmé, les sommes versées ne sont pas remboursées ; vous pouvez changer la date une seule fois en prévenant au moins 24 heures à l’avance. Pour le moment, il n’y a ni réservation ni paiement en ligne.</div>
 </div>
 <!-- II.I -->
 <div class="service-card reveal">
@@ -1426,9 +1440,7 @@
 <thead><tr>
 <th>Service</th>
 <th>Horaires</th>
-<th style="text-align:right">Standard</th>
-<th style="text-align:right">Horaire spécial*</th>
-<th style="text-align:right">Jour férié*</th>
+<th style="text-align:right">Honoraires</th>
 </tr></thead>
 <tbody>
 <tr><td>Téléconsultation</td><td class="t-sub">Sur rendez-vous</td><td class="price-col">$800</td></tr>
@@ -1464,7 +1476,7 @@
 </div>
 <details class="more reveal">
 <summary>Jours fériés 2026–2027 et dates d’indisponibilité</summary>
-<div class="important-note reveal" style="margin-bottom:28px"><strong>Jours fériés :</strong> le cabinet est fermé les jours fériés officiels et traditionnels (non officiels). Ces jours-là, la téléconsultation reste possible, sauf aux dates d’indisponibilité indiquées ci-dessous, à convenir par WhatsApp (+52 595 109 3969). La visite à domicile un jour férié est réservée aux patients déjà suivis ; la visite à l’hôtel un jour férié est réservée aux hôtels ayant un accord préalable avec le médecin, au tarif férié ou hors horaires. Pas de réservation en ligne. <strong>Dates d’indisponibilité :</strong> ces jours-là, aucun service, pas même la téléconsultation ; voir les dates ci-dessous.</div>
+<div class="important-note reveal" style="margin-bottom:28px"><strong>Jours fériés :</strong> le cabinet est fermé les jours fériés officiels et traditionnels (non officiels). Ces jours-là, la téléconsultation reste possible, sauf aux dates d’indisponibilité indiquées ci-dessous, à convenir par WhatsApp (+52 595 109 3969). La visite à domicile un jour férié est réservée aux patients déjà suivis ; la visite à l’hôtel un jour férié est réservée aux hôtels ayant un accord préalable avec le médecin, au tarif jour férié ou hors horaires. <strong>Dates d’indisponibilité :</strong> ces jours-là, aucun service, pas même la téléconsultation ; voir les dates ci-dessous.</div>
 <div class="schedule-grid">
 <div class="schedule-card reveal">
 <span class="schedule-type official">Jours fériés officiels — tarif jour férié</span>
@@ -1533,7 +1545,7 @@
 <li data-hasta="2028-01-01"><span class="sdate">1er janv.</span><span>Nouvel An 2028 · toute la journée</span></li>
 <li data-hasta="2028-01-11"><span class="sdate">11 janv.</span><span>Toute la journée</span></li>
 </ul>
-<p style="font-size:0.78rem;color:var(--muted);line-height:1.7;margin-top:14px">Aux dates indiquées, aucun service n’est assuré, ni en présentiel ni en téléconsultation. Les 24 et 31 décembre, avant 16 h, les soins sont à convenir uniquement par WhatsApp, comme pour tous les jours fériés. Par ailleurs, chaque année, aucun service le 11 janvier, le 11 mars, le 7 mai, le 26 mai et le 30 septembre. Pour toute autre date, vérifiez la disponibilité dans l’agenda en ligne ou par WhatsApp.</p>
+<p style="font-size:0.78rem;color:var(--muted);line-height:1.7;margin-top:14px">Aux dates indiquées, aucun service n’est assuré, ni en présentiel ni en téléconsultation. Les 24 et 31 décembre, avant 16 h, les soins sont à convenir uniquement par WhatsApp, comme pour tous les jours fériés. Par ailleurs, chaque année, aucun service le 11 janvier, le 11 mars, le 7 mai, le 26 mai et le 30 septembre. Pour toute autre date, vérifiez la disponibilité par WhatsApp.</p>
 </div>
 </div>
 </details>
@@ -1552,7 +1564,7 @@
 </div>
 <div class="payment-card reveal">
 <h3>Paiements, modifications et annulations</h3>
-<p><strong>Pour confirmer votre rendez-vous</strong>, un acompte d’au moins 50 % est demandé. En ligne (Cal.com), vous payez 100 % par carte ; la téléconsultation se paie en totalité avant l’appel vidéo.<br/><br/><strong>Aucun remboursement :</strong> une fois le rendez-vous confirmé, les sommes versées ne sont pas remboursées.<br/><br/><strong>Changement de date :</strong> vous pouvez reporter une seule fois, sans frais, en prévenant au moins 24 heures à l’avance. À moins de 24 heures, ou si vous ne vous présentez pas, ne rejoignez pas l’appel ou n’êtes pas à l’adresse à l’heure convenue, le paiement est perdu.<br/><br/><strong>Si nous annulons</strong> (par exemple en raison d’une urgence du médecin) : nous remboursons votre acompte s’il a été versé par virement SPEI depuis un compte bancaire (l’application de votre banque est acceptée). Si vous avez payé par carte en ligne ou via une autre plateforme (Mercado Pago, PayPal), qui nous facturent une commission, nous reportons votre rendez-vous sans frais.<br/><br/><strong>Hôtel :</strong> les clients confirment par un acompte de 50 % ; les hôtels partenaires paient le médecin lors de la visite.</p>
+<p><strong>Pour confirmer votre rendez-vous</strong>, un acompte de 50 % est demandé ; nous vous indiquons par WhatsApp comment payer. La téléconsultation se paie en totalité avant l’appel vidéo.<br/><br/><strong>Aucun remboursement :</strong> une fois le rendez-vous confirmé, les sommes versées ne sont pas remboursées.<br/><br/><strong>Changement de date :</strong> vous pouvez reporter une seule fois, sans frais, en prévenant au moins 24 heures à l’avance. À moins de 24 heures, ou si vous ne vous présentez pas, ne rejoignez pas l’appel ou n’êtes pas à l’adresse à l’heure convenue, le paiement est perdu.<br/><br/><strong>Si nous annulons</strong> (par exemple en raison d’une urgence du médecin) : nous remboursons votre acompte s’il a été versé par virement SPEI depuis un compte bancaire (l’application de votre banque est acceptée). Si vous avez payé par carte ou via une autre plateforme (Mercado Pago, PayPal), qui nous facturent une commission, nous reportons votre rendez-vous sans frais.<br/><br/><strong>Hôtel :</strong> les clients confirment par un acompte de 50 % ; les hôtels partenaires paient le médecin lors de la visite.</p>
 </div>
 </div>
 <div class="important-note reveal" style="margin-top:6px"><strong>Confidentialité (LFPDPPP) :</strong> vos informations personnelles et cliniques sont strictement confidentielles. Consultez notre <a href="/aviso-de-privacidad/" style="color:inherit;text-decoration:underline">Avis de confidentialité</a>. · <strong>Ordonnances :</strong> lorsqu’un traitement est indiqué, une ordonnance écrite est remise (imprimée ou numérique, selon le cas). · <strong>Portée :</strong> services de médecine générale strictement ambulatoires.</div>
@@ -1573,7 +1585,7 @@
 <div class="proc-row"><div><p class="proc-name">Certificat médical en présentiel</p><p class="proc-note">+ honoraires de consultation au cabinet ou de visite à domicile</p></div><div class="proc-price">$1,000</div></div>
 <div class="proc-row"><div><p class="proc-name">Résumé clinique du voyageur imprimé</p><p class="proc-note">Rapport clinique détaillé en anglais pour l’immigration / les compagnies aériennes. Remis après la consultation. + honoraires de consultation au cabinet ou de visite à domicile</p></div><div class="proc-price">$1,000</div></div>
 <div class="proc-row"><div><p class="proc-name">Résumé clinique du voyageur numérique</p><p class="proc-note">Rapport clinique détaillé en anglais. Envoyé par e-mail / PDF</p></div><div class="proc-price">$700</div></div>
-<div class="proc-row"><div><p class="proc-name">Assistante de traduction en français — horaires ordinaires</p><p class="proc-note">Réglés directement lors de la consultation, ils ne sont pas inclus dans le paiement en ligne. Uniquement si vous souhaitez une consultation entièrement en français, au cabinet, à l’hôtel, à domicile ou en téléconsultation. Prévenez-nous à l’avance par WhatsApp au +52 595 109 3969 pour vérifier sa disponibilité. La version en français des documents a un supplément (voir ci-dessous). + honoraires de la consultation ou de la visite</p></div><div class="proc-price">$1,600</div></div>
+<div class="proc-row"><div><p class="proc-name">Assistante de traduction en français — horaires ordinaires</p><p class="proc-note">À régler directement lors de la consultation. Uniquement si vous souhaitez une consultation entièrement en français, au cabinet, à l’hôtel, à domicile ou en téléconsultation. Prévenez-nous à l’avance par WhatsApp au +52 595 109 3969 pour vérifier sa disponibilité. La version en français des documents a un supplément (voir ci-dessous). + honoraires de la consultation ou de la visite</p></div><div class="proc-price">$1,600</div></div>
 <div class="proc-row"><div><p class="proc-name">Assistante de traduction en français — horaires spéciaux</p><p class="proc-note">Nuits (20 h 01 – 8 h 59), jours fériés traditionnels, dimanches et samedis à partir de 15 h 01. Prévenez-nous à l’avance par WhatsApp. + honoraires de la visite</p></div><div class="proc-price">$2,700</div></div>
 <div class="proc-row"><div><p class="proc-name">Assistante de traduction en français — jours fériés officiels</p><p class="proc-note">Toute la journée. Prévenez-nous à l’avance par WhatsApp. + honoraires de la visite</p></div><div class="proc-price">$3,800</div></div>
 <div class="proc-row"><div><p class="proc-name">Version en français d’un document (PDF)</p><p class="proc-note">Certificat ou résumé clinique rédigé par le médecin en espagnol et en anglais ; l’assistante de traduction l’aide à le rédiger dans un français correct. Supplément, comme pour la version en anglais. Traduction non officielle (l’assistante n’est pas traductrice assermentée). Envoyée par e-mail / PDF.</p></div><div class="proc-price">$700</div></div>
@@ -1667,7 +1679,7 @@
 </div>
 <div class="hero-ctas contact-ctas">
 <a class="hero-cta" href="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas%2C%20je%20souhaite%20prendre%20rendez-vous." rel="noopener" target="_blank">Écrire sur WhatsApp</a>
-<a class="hero-cta ghost" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Réserver au cabinet</a>
+<a class="hero-cta ghost" href="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas.%20Je%20souhaite%20un%20rendez-vous%20au%20cabinet.%0ACabinet%20%28Del%20Valle%2C%20Roma%20ou%20Polanco%29%20%3A%20%0AJour%20souhait%C3%A9%20%3A%20%0APremi%C3%A8re%20consultation%20ou%20suivi%20%3A%20" rel="noopener" target="_blank">Réserver au cabinet</a>
 </div>
 <!-- Social / Profile links -->
 <div class="social-row">
@@ -1722,7 +1734,7 @@
 <!-- ══ BARRA FIJA DE RESERVA (móvil) ══ -->
 <div class="mobile-bar">
 <a class="mobile-bar-btn primary" href="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas%2C%20je%20souhaite%20prendre%20rendez-vous." rel="noopener" target="_blank">WhatsApp</a>
-<a class="mobile-bar-btn" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Réserver au cabinet</a>
+<a aria-label="Réserver au cabinet par WhatsApp" class="mobile-bar-btn" href="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas.%20Je%20souhaite%20un%20rendez-vous%20au%20cabinet.%0ACabinet%20%28Del%20Valle%2C%20Roma%20ou%20Polanco%29%20%3A%20%0AJour%20souhait%C3%A9%20%3A%20%0APremi%C3%A8re%20consultation%20ou%20suivi%20%3A%20" rel="noopener" target="_blank">Cabinet</a>
 </div>
 <!-- ══ WHATSAPP FLOAT CTA ══════════════════════ -->
 <a aria-label="WhatsApp" class="wa-float" href="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas%2C%20je%20souhaite%20prendre%20rendez-vous." rel="noopener" target="_blank">
@@ -1792,11 +1804,11 @@ document.querySelectorAll('.proc-cat-header').forEach(btn => {
   check();
 })();
 
-/* ── MEDICIÓN: clics en WhatsApp y en reservar (Google Analytics) ── */
+/* ── MEDICIÓN: clics en WhatsApp (Google Analytics) ── */
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[href*="wa.me"], a[href*="cal.com"]');
+  const a = e.target.closest('a[href*="wa.me"]');
   if (!a || typeof gtag !== 'function') return;
-  gtag('event', a.href.includes('wa.me') ? 'clic_whatsapp' : 'clic_reservar',
+  gtag('event', 'clic_whatsapp',
        { ubicacion: a.className || 'enlace', pagina: location.pathname });
 });
 

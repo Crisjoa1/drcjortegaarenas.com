@@ -30,7 +30,7 @@
 <!-- ══ BARRA FIJA DE RESERVA (móvil) ══ -->
 <div class="mobile-bar">
   <a href="https://wa.me/525951093969?text=Hola%20Dr.%20Ortega-Arenas%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta." data-href-en="https://wa.me/525951093969?text=Hello%20Dr.%20Ortega-Arenas%2C%20I%27d%20like%20to%20book%20a%20visit." data-href-fr="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener" class="mobile-bar-btn primary" data-es="WhatsApp" data-en="WhatsApp" data-fr="WhatsApp"></a>
-  <a href="https://cal.com/drcjortegaarenas" target="_blank" rel="noopener" class="mobile-bar-btn" data-es="Reservar consultorio" data-en="Book a clinic visit" data-fr="Réserver au cabinet"></a>
+  <a href="https://wa.me/525951093969?text=Hola%2C%20Dr.%20Ortega-Arenas.%20Quiero%20agendar%20una%20cita%20en%20consultorio.%0ASede%20%28Del%20Valle%2C%20Roma%20o%20Polanco%29%3A%20%0AD%C3%ADa%20que%20prefiero%3A%20%0APrimera%20vez%20o%20subsecuente%3A%20" data-href-en="https://wa.me/525951093969?text=Hello%20Dr.%20Ortega-Arenas.%20I%20would%20like%20to%20book%20a%20clinic%20visit.%0ALocation%20%28Del%20Valle%2C%20Roma%20or%20Polanco%29%3A%20%0APreferred%20day%3A%20%0AFirst%20visit%20or%20follow-up%3A%20" data-href-fr="https://wa.me/525951093969?text=Bonjour%20Dr%20Ortega-Arenas.%20Je%20souhaite%20un%20rendez-vous%20au%20cabinet.%0ACabinet%20%28Del%20Valle%2C%20Roma%20ou%20Polanco%29%20%3A%20%0AJour%20souhait%C3%A9%20%3A%20%0APremi%C3%A8re%20consultation%20ou%20suivi%20%3A%20" target="_blank" rel="noopener" class="mobile-bar-btn" aria-label="Agendar consultorio por WhatsApp" data-aria-en="Book a clinic visit on WhatsApp" data-aria-fr="Réserver au cabinet par WhatsApp" data-es="Consultorio" data-en="Clinic visit" data-fr="Cabinet"></a>
 </div>
 
 <!-- ══ WHATSAPP FLOAT CTA ══════════════════════ -->
@@ -103,11 +103,11 @@ document.querySelectorAll('.proc-cat-header').forEach(btn => {
   check();
 })();
 
-/* ── MEDICIÓN: clics en WhatsApp y en reservar (Google Analytics) ── */
+/* ── MEDICIÓN: clics en WhatsApp (Google Analytics) ── */
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[href*="wa.me"], a[href*="cal.com"]');
+  const a = e.target.closest('a[href*="wa.me"]');
   if (!a || typeof gtag !== 'function') return;
-  gtag('event', a.href.includes('wa.me') ? 'clic_whatsapp' : 'clic_reservar',
+  gtag('event', 'clic_whatsapp',
        { ubicacion: a.className || 'enlace', pagina: location.pathname });
 });
 

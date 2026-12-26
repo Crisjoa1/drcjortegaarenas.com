@@ -189,7 +189,7 @@ def clinica(sede):
             'url': SITE + {'Polanco': '/zonas/polanco/', 'Roma': '/zonas/roma-condesa/',
                            'Del Valle': '/zonas/del-valle/'}[sede],
             'openingHoursSpecification': [  # el mismo horario publicado en la tarjeta de consultorio
-                {'@type': 'OpeningHoursSpecification', 'opens': '18:30', 'closes': '21:00',
+                {'@type': 'OpeningHoursSpecification', 'opens': '18:00', 'closes': '21:00',
                  'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']},
                 {'@type': 'OpeningHoursSpecification', 'dayOfWeek': 'Saturday', 'opens': '11:00', 'closes': '15:00'}],
             'address': direccion,
@@ -387,10 +387,10 @@ def tarifas():
       hotel:Polanco:0..2    → visita a hotel en esa zona (0 ordinario; 1 especial y 2 festivo, solo hoteles con acuerdo previo)
       consultorio:Polanco   → consulta en la sede de ese nombre
       domicilio:Polanco:0..2 → consulta a domicilio en la fila que menciona ese nombre (1 especial y 2 festivo, solo pacientes conocidos)
-      anticipo:Polanco       → 50 % de la consulta en esa sede (anticipo por transferencia si se agenda por WhatsApp; en Cal.com se paga el 100 %)
+      anticipo:Polanco       → 50 % de la consulta en esa sede (anticipo para confirmar la cita; se agenda por WhatsApp)
       anticipo-domicilio:Polanco → 50 % de la tarifa ordinaria a domicilio (anticipo por transferencia)
       asistente-frances      → asistente de traducción al francés (tabla de procedimientos)
-      asistente-frances-especial → la misma asistente en horario especial (mismo honorario que enfermería)
+      asistente-frances-especial → la misma asistente en horario especial
       asistente-frances-festivo → la misma asistente en festivos oficiales
       subsecuente:Del Valle  → segundo precio de la celda del consultorio (consulta subsecuente)
       seguimiento:Del Valle  → segundo precio de la celda de domicilio ordinario (seguimiento*)
@@ -450,8 +450,8 @@ def tarifas():
 
 
 MESES_ES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
-CAL_EVENTOS = {'Del Valle': 'consultorio-del-valle', 'Roma': 'consultorio-roma', 'Polanco': 'consultorio-polanco'}  # primera vez (1 h 30 min)
-CAL_SUBSECUENTE = {sede: f'{slug}-subsecuente' for sede, slug in CAL_EVENTOS.items()}  # subsecuente (1 h)  # teleconsulta, hotel y domicilio: solo por WhatsApp
+# Cal.com está cerrado desde el 25-dic-2026: todas las citas se piden por WhatsApp. Para reabrirlo, los enlaces y el
+# cobro del 100 % en línea están en el commit b6ecc68 (aquí, en planear.js y en las plantillas).
 
 
 def fechas_lista(card, anio_base):
@@ -526,8 +526,6 @@ def planear_datos():
         'tradicionales': [f['fecha'] for f in fechas(tarjetas['traditional'])],
         'sinServicio': fechas(tarjetas['unavail']),
         'sinAsistente': sin_asistente,
-        'cal': {k: f'https://cal.com/drcjortegaarenas/{v}' for k, v in CAL_EVENTOS.items()},
-        'calSub': {k: f'https://cal.com/drcjortegaarenas/{v}' for k, v in CAL_SUBSECUENTE.items()},
         'whatsapp': '525951093969',
     }, ensure_ascii=False, separators=(',', ':'))
 
@@ -709,7 +707,7 @@ def build_llms():
              'consultorio (Del Valle, Roma, Polanco), teleconsulta, '
              'certificados médicos y Resumen Clínico del Viajero. Honorarios publicados en MXN. Atiende a personas de 12 años o más (menores de 18, con madre, padre o tutor); no atiende a '
              'menores de 12 años ni a personas embarazadas. No es un servicio de urgencias. Contacto: WhatsApp +52 595 109 3969. Aviso de publicidad COFEPRIS 2515192002A00033.', '',
-             '## Consultorios / Clinics (Briyam Coworking Médico, con cita / by appointment)', '',
+             '## Consultorios / Clinics (Briyam Coworking Médico, solo con cita por WhatsApp y al menos un día de anticipación / by appointment on WhatsApp, at least one day ahead)', '',
              *[f'- {sede}: {sede_texto(sede)}' for sede in SEDES], '',
              '## Páginas / Pages', '']
     for page in PAGES:

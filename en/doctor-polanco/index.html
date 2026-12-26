@@ -429,7 +429,7 @@
   .lang-hint[hidden] { display:none; }
 
 
-  /* ── Botón Reservar en el menú y barra fija en móvil ── */
+  /* ── Botón Agendar en el menú y barra fija en móvil ── */
   .nav-cta { font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; padding:9px 18px; background:var(--offwhite); color:var(--black); text-decoration:none; font-weight:500; white-space:nowrap; }
   .nav-cta:hover { background:var(--white); }
   .mobile-bar { display:none; }
@@ -592,7 +592,7 @@
     .section,.contact-section { padding:68px 20px; }
     .section-inner { padding:0 20px; }
     .sep,.cofepris-bar { margin:0; padding:14px 20px; }
-    .profile-grid,.services-grid,.iv-cards,.iv-assist-grid,.schedule-grid,.payment-grid { grid-template-columns:1fr; }
+    .profile-grid,.services-grid,.iv-cards,.iv-assist-grid,.schedule-grid,.payment-grid { grid-template-columns:minmax(0,1fr); }
     .iv-cards.iv-single { grid-template-columns:1fr; }
     .hero-creds { flex-direction:column; border:none; }
     .hero-cred { border-right:none; border-bottom:1px solid var(--border); }
@@ -622,8 +622,10 @@
   .cv-note { font-size:0.9rem; }
   .hero-cred-value, .verify-list .v-val, .proc-price, .price-col { font-weight:400; }
   .t-sub { display:block; color:var(--muted); font-size:0.8rem; line-height:1.5; }
+  td.t-sub { display:table-cell; }  /* celda de horario: que la línea de la fila no se corte */
   .price-table th { font-size:0.72rem; letter-spacing:0.08em; white-space:nowrap; }
   .price-table th + th, .price-table td + td { padding-left:12px; }
+  @media(max-width:1260px){ .price-table th { white-space:normal; vertical-align:bottom; } }
   .lang-hint { left:0; right:0; bottom:auto; display:flex; justify-content:center; align-items:center; gap:14px; padding:10px 16px; border:0; border-bottom:1px solid var(--border-hi); font-size:0.85rem; }
   .lang-hint[hidden] { display:none; }
   .lang-hint a { color:var(--offwhite); text-underline-offset:3px; }
@@ -642,7 +644,21 @@
     .creds-band .hero-cred:nth-last-child(-n+2) { border-bottom:none; }
     .hero-cred-value { font-size:0.95rem; }
   }
-  @media(max-width:600px){ .price-col { font-size:0.95rem; } }
+  @media(max-width:600px){  /* tarifas en celular: que todas las columnas quepan sin cortarse */
+    .service-card { padding:28px 18px; }
+    .price-col { font-size:0.95rem; }
+    .price-table th { font-size:0.62rem; letter-spacing:0; white-space:normal; vertical-align:bottom; }
+    .price-table th + th, .price-table td + td { padding-left:8px; }
+    .price-table td { overflow-wrap:break-word; }
+  }
+  @media(max-width:360px){
+    .service-card { padding:26px 14px; }
+    .payment-card { padding:26px 18px; }
+    .payment-card .hero-cta { white-space:normal; }
+    .price-col { font-size:0.86rem; }
+    .price-table td { overflow-wrap:anywhere; hyphens:auto; }
+    .price-table .price-col { overflow-wrap:normal; hyphens:manual; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -685,7 +701,7 @@
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "opens": "18:30",
+        "opens": "18:00",
         "closes": "21:00",
         "dayOfWeek": [
           "Monday",
@@ -769,7 +785,7 @@
       "name": "If I'd rather go to the clinic, where is it and when is it open?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "At Briyam Coworking Médico, Masaryk location: Av. Presidente Masaryk 134, piso 4, Polanco, Miguel Hidalgo, CDMX. By appointment, Monday to Friday 6:30–9 pm and Saturdays 11 am–3 pm. Monday to Friday there are two appointments: at 6:30 pm, a first visit (1 hour 30 minutes) or a follow-up (50 minutes), and at 8 pm, a follow-up only (50 minutes). On Saturdays, clinic appointments are requested on WhatsApp only, at least one day ahead, because the room has to be reserved and is not always available; when you write, please say whether it is a first visit or a follow-up (first visits at 11 am, 1 hour 30 minutes; follow-ups at 1 or 2 pm, 50 minutes). The visit costs $1,600 MXN; online, you pay it in full by card at booking (non-refundable; you may reschedule once with 24 hours’ notice), or on WhatsApp it is confirmed with a $800 MXN deposit by bank transfer and the rest is paid at the clinic."
+        "text": "At Briyam Coworking Médico, Masaryk location: Av. Presidente Masaryk 134, piso 4, Polanco, Miguel Hidalgo, CDMX. By appointment, Monday to Friday 6–9 pm and Saturdays 11 am–3 pm. Monday to Friday, first visits are from 6 to 8 pm (2 hours) and follow-ups are at 6, 7 or 8 pm, depending on the schedule (50 minutes). On Saturdays, first visits are from 11 am to 1 pm and follow-ups are at 1 or 2 pm. The visit costs $1,600 MXN. Request your appointment on WhatsApp at +52 595 109 3969 at least one day ahead; it is confirmed with a 50% deposit ( $800 MXN). We’ll tell you on WhatsApp how to pay, and the rest is paid at the clinic."
       }
     }
   ]
@@ -800,7 +816,7 @@
 <a href="/en/#tarifas">Fees</a>
 <a href="/en/#contacto">Contact</a>
 </div>
-<a class="nav-cta" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Book</a>
+<a aria-label="Book on WhatsApp" class="nav-cta" href="https://wa.me/525951093969?text=Hello%20Dr.%20Ortega-Arenas%2C%20I%27d%20like%20to%20book%20a%20visit." rel="noopener" target="_blank">Book</a>
 <div class="lang-toggle">
 <a class="lang-btn" data-lang="es" href="/zonas/polanco/" hreflang="es" lang="es"><img alt="" class="lang-flag" height="12" src="/assets/flags/mx.png" width="16"/>ES</a>
 <a class="lang-btn" data-lang="en" href="/en/doctor-polanco/" hreflang="en" lang="en"><img alt="" class="lang-flag" height="12" src="/assets/flags/gb.svg" width="16"/>EN</a>
@@ -815,7 +831,7 @@
 <p class="page-lead">Medical visits in English or Spanish for hotel guests, residents and people working in Polanco and along Reforma. Hotel room visits from <span>$3,200</span> MXN (Zone <span>B</span>, standard hours), a clinic in Polanco by appointment for <span>$1,600</span> MXN, and house calls <span>$1,900</span> MXN. House calls and hotel visits, always by appointment.</p>
 <div class="hero-ctas">
 <a class="hero-cta" href="https://wa.me/525951093969?text=Hello%2C%20I%27d%20like%20to%20request%20a%20doctor%20in%20Polanco." rel="noopener" target="_blank">Message on WhatsApp</a>
-<a class="hero-cta ghost" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Book a clinic visit</a>
+<a class="hero-cta ghost" href="https://wa.me/525951093969?text=Hello%20Dr.%20Ortega-Arenas.%20I%20would%20like%20to%20book%20a%20visit%20at%20the%20Polanco%20clinic.%0APreferred%20day%3A%20%0AFirst%20visit%20or%20follow-up%3A%20" rel="noopener" target="_blank">Book a clinic visit</a>
 <a class="hero-cta ghost pl-cta-planear" href="#planear">Estimate your cost</a>
 </div>
 <div class="emergency-note"><strong>This is not an emergency service.</strong> For chest pain, trouble breathing, loss of consciousness, heavy bleeding or any other emergency, call <strong>911</strong> or go to a hospital emergency room. Do not wait for the doctor.</div>
@@ -845,14 +861,14 @@
 <h3>Estimate your cost</h3>
 <p>Choose the service, day and time: the estimator uses the published fees and does not quote dates with no service. It is an estimate and does not store any data.</p>
 <div class="planear" data-zona="Polanco" id="planear-app"><noscript><p>Enable JavaScript to use the estimator, or see the fees on this page.</p></noscript></div>
-<script id="planear-datos" type="application/json">{"hotel":{"zonas":{"Pedregal":"A","Coyoacán":"A","Del Valle":"A","Roma":"A","Condesa":"A","Centro":"B","Reforma":"B","Polanco":"B"},"A":[2700,4300,5900],"B":[3200,4800,6400]},"domicilio":{"Del Valle":{"precios":[1100,2700,3800]},"Texcoco":{"precios":[1100,2700,3800]},"Pedregal":{"precios":[1400,3200,4300]},"Coyoacán":{"precios":[1400,3200,4300]},"Roma":{"precios":[1400,3200,4300]},"Condesa":{"precios":[1400,3200,4300]},"Reforma":{"precios":[1900,3800,4800]},"Polanco":{"precios":[1900,3800,4800]}},"consultorio":{"Del Valle":{"precio":1100},"Roma":{"precio":1300},"Polanco":{"precio":1600}},"teleconsulta":[800,1100],"asistente":[1600,2700,3800],"oficiales":["2026-01-01","2026-02-02","2026-03-16","2026-05-01","2026-09-16","2026-11-16","2026-12-25","2027-01-01","2027-02-01","2027-03-15","2027-05-01","2027-09-16","2027-11-15","2027-12-25"],"tradicionales":["2026-04-02","2026-04-03","2026-05-10","2026-11-02","2026-12-12","2026-12-24","2026-12-31","2027-03-25","2027-03-26","2027-05-10","2027-11-02","2027-12-12","2027-12-24","2027-12-31"],"sinServicio":[{"fecha":"2026-12-24","desde":"16:00"},{"fecha":"2026-12-25","desde":"00:00"},{"fecha":"2026-12-31","desde":"16:00"},{"fecha":"2027-01-01","desde":"00:00"},{"fecha":"2027-01-11","desde":"00:00"},{"fecha":"2027-01-12","desde":"00:00"},{"fecha":"2027-01-13","desde":"00:00"},{"fecha":"2027-01-14","desde":"00:00"},{"fecha":"2027-01-15","desde":"00:00"},{"fecha":"2027-01-25","desde":"00:00"},{"fecha":"2027-01-26","desde":"00:00"},{"fecha":"2027-01-27","desde":"00:00"},{"fecha":"2027-01-28","desde":"00:00"},{"fecha":"2027-01-29","desde":"00:00"},{"fecha":"2027-01-30","desde":"00:00"},{"fecha":"2027-02-07","desde":"00:00"},{"fecha":"2027-02-08","desde":"00:00"},{"fecha":"2027-02-09","desde":"00:00"},{"fecha":"2027-02-10","desde":"00:00"},{"fecha":"2027-02-11","desde":"00:00"},{"fecha":"2027-02-12","desde":"00:00"},{"fecha":"2027-02-13","desde":"00:00"},{"fecha":"2027-02-14","desde":"00:00"},{"fecha":"2027-02-23","desde":"00:00"},{"fecha":"2027-02-24","desde":"00:00"},{"fecha":"2027-02-25","desde":"00:00"},{"fecha":"2027-02-26","desde":"00:00"},{"fecha":"2027-02-27","desde":"00:00"},{"fecha":"2027-03-11","desde":"00:00"},{"fecha":"2027-03-16","desde":"00:00"},{"fecha":"2027-03-17","desde":"00:00"},{"fecha":"2027-03-18","desde":"00:00"},{"fecha":"2027-03-19","desde":"00:00"},{"fecha":"2027-03-20","desde":"00:00"},{"fecha":"2027-05-07","desde":"00:00"},{"fecha":"2027-05-26","desde":"00:00"},{"fecha":"2027-09-30","desde":"00:00"},{"fecha":"2027-10-07","desde":"00:00"},{"fecha":"2027-10-08","desde":"00:00"},{"fecha":"2027-10-09","desde":"00:00"},{"fecha":"2027-12-24","desde":"16:00"},{"fecha":"2027-12-25","desde":"00:00"},{"fecha":"2027-12-31","desde":"16:00"},{"fecha":"2028-01-01","desde":"00:00"},{"fecha":"2028-01-11","desde":"00:00"}],"sinAsistente":[],"cal":{"Del Valle":"https://cal.com/drcjortegaarenas/consultorio-del-valle","Roma":"https://cal.com/drcjortegaarenas/consultorio-roma","Polanco":"https://cal.com/drcjortegaarenas/consultorio-polanco"},"calSub":{"Del Valle":"https://cal.com/drcjortegaarenas/consultorio-del-valle-subsecuente","Roma":"https://cal.com/drcjortegaarenas/consultorio-roma-subsecuente","Polanco":"https://cal.com/drcjortegaarenas/consultorio-polanco-subsecuente"},"whatsapp":"525951093969"}</script>
-<script defer="" src="/assets/planear.js?v=20261221c"></script>
+<script id="planear-datos" type="application/json">{"hotel":{"zonas":{"Pedregal":"A","Coyoacán":"A","Del Valle":"A","Roma":"A","Condesa":"A","Centro":"B","Reforma":"B","Polanco":"B"},"A":[2700,4300,5900],"B":[3200,4800,6400]},"domicilio":{"Del Valle":{"precios":[1100,2700,3800]},"Texcoco":{"precios":[1100,2700,3800]},"Pedregal":{"precios":[1400,3200,4300]},"Coyoacán":{"precios":[1400,3200,4300]},"Roma":{"precios":[1400,3200,4300]},"Condesa":{"precios":[1400,3200,4300]},"Reforma":{"precios":[1900,3800,4800]},"Polanco":{"precios":[1900,3800,4800]}},"consultorio":{"Del Valle":{"precio":1100},"Roma":{"precio":1300},"Polanco":{"precio":1600}},"teleconsulta":[800,1100],"asistente":[1600,2700,3800],"oficiales":["2026-01-01","2026-02-02","2026-03-16","2026-05-01","2026-09-16","2026-11-16","2026-12-25","2027-01-01","2027-02-01","2027-03-15","2027-05-01","2027-09-16","2027-11-15","2027-12-25"],"tradicionales":["2026-04-02","2026-04-03","2026-05-10","2026-11-02","2026-12-12","2026-12-24","2026-12-31","2027-03-25","2027-03-26","2027-05-10","2027-11-02","2027-12-12","2027-12-24","2027-12-31"],"sinServicio":[{"fecha":"2026-12-24","desde":"16:00"},{"fecha":"2026-12-25","desde":"00:00"},{"fecha":"2026-12-31","desde":"16:00"},{"fecha":"2027-01-01","desde":"00:00"},{"fecha":"2027-01-11","desde":"00:00"},{"fecha":"2027-01-12","desde":"00:00"},{"fecha":"2027-01-13","desde":"00:00"},{"fecha":"2027-01-14","desde":"00:00"},{"fecha":"2027-01-15","desde":"00:00"},{"fecha":"2027-01-25","desde":"00:00"},{"fecha":"2027-01-26","desde":"00:00"},{"fecha":"2027-01-27","desde":"00:00"},{"fecha":"2027-01-28","desde":"00:00"},{"fecha":"2027-01-29","desde":"00:00"},{"fecha":"2027-01-30","desde":"00:00"},{"fecha":"2027-02-07","desde":"00:00"},{"fecha":"2027-02-08","desde":"00:00"},{"fecha":"2027-02-09","desde":"00:00"},{"fecha":"2027-02-10","desde":"00:00"},{"fecha":"2027-02-11","desde":"00:00"},{"fecha":"2027-02-12","desde":"00:00"},{"fecha":"2027-02-13","desde":"00:00"},{"fecha":"2027-02-14","desde":"00:00"},{"fecha":"2027-02-23","desde":"00:00"},{"fecha":"2027-02-24","desde":"00:00"},{"fecha":"2027-02-25","desde":"00:00"},{"fecha":"2027-02-26","desde":"00:00"},{"fecha":"2027-02-27","desde":"00:00"},{"fecha":"2027-03-11","desde":"00:00"},{"fecha":"2027-03-16","desde":"00:00"},{"fecha":"2027-03-17","desde":"00:00"},{"fecha":"2027-03-18","desde":"00:00"},{"fecha":"2027-03-19","desde":"00:00"},{"fecha":"2027-03-20","desde":"00:00"},{"fecha":"2027-05-07","desde":"00:00"},{"fecha":"2027-05-26","desde":"00:00"},{"fecha":"2027-09-30","desde":"00:00"},{"fecha":"2027-10-07","desde":"00:00"},{"fecha":"2027-10-08","desde":"00:00"},{"fecha":"2027-10-09","desde":"00:00"},{"fecha":"2027-12-24","desde":"16:00"},{"fecha":"2027-12-25","desde":"00:00"},{"fecha":"2027-12-31","desde":"16:00"},{"fecha":"2028-01-01","desde":"00:00"},{"fecha":"2028-01-11","desde":"00:00"}],"sinAsistente":[],"whatsapp":"525951093969"}</script>
+<script defer="" src="/assets/planear.js?v=20261225a"></script>
 </div>
 <h2>How visits are scheduled</h2>
 <p>House calls and hotel visits are by appointment, not immediate care. For a house call, send a WhatsApp to +52 595 109 3969; at a hotel, ask the front desk or concierge to message that number. The time is confirmed based on the doctor’s schedule and may be later the same day or another day. In an emergency, call 911.</p>
 <p>If you are at a hotel, let the front desk know you are expecting the doctor and share your room number. Before a first visit, you need to fill in the two <a href="/en/#formularios-previos">forms</a> (informed consent and health questionnaire).</p>
 <h2>Clinic in Polanco</h2>
-<p>By appointment on weekday evenings and Saturday mornings. The clinic is at Briyam Coworking Médico, Masaryk location: <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Presidente+Masaryk+134%2C+Polanco%2C+Miguel+Hidalgo%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Av. Presidente Masaryk 134, piso 4, Polanco, Miguel Hidalgo, CDMX</a></span>. If you book online, your appointment is confirmed once you pay the full consultation fee by card (<span>$1,600</span>). After booking, you must send a WhatsApp to +52 595 109 3969 and fill in the informed consent; without them, the appointment is considered cancelled. If you prefer, book on WhatsApp with a 50% deposit (<span>$800</span>) by bank transfer; the rest is paid at the clinic. Detailed hours and payment policy are in the <a href="/en/#tarifas">fees section</a>.</p>
+<p>By appointment, Monday to Friday 6–9 pm and Saturdays 11 am–3 pm. The clinic is at Briyam Coworking Médico, Masaryk location: <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Presidente+Masaryk+134%2C+Polanco%2C+Miguel+Hidalgo%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Av. Presidente Masaryk 134, piso 4, Polanco, Miguel Hidalgo, CDMX</a></span>. The visit costs <span>$1,600</span> MXN. Request your appointment on WhatsApp at +52 595 109 3969 at least one day ahead; it is confirmed with a 50% deposit (<span>$800</span> MXN). We’ll tell you on WhatsApp how to pay, and the rest is paid at the clinic. Detailed hours and payment policy are in the <a href="/en/#tarifas">fees section</a>.</p>
 <h2>What the doctor can and cannot help with</h2>
 <p>This is outpatient general medicine: assessment and treatment of mild conditions, such as respiratory infections without trouble breathing, gastroenteritis without warning signs, minor cuts or mild symptoms from the <a href="/en/guides/mexico-city-altitude/">altitude</a>. It does not replace a hospital: if imaging, oxygen, surgery or a hospital stay may be needed, the doctor will tell you to go to the ER. See <a href="/en/guides/emergency-care-mexico-city/">when to go to the ER</a>.</p>
 <h2>Payment and documents</h2>
@@ -868,7 +884,7 @@
 </div>
 <div class="faq-item">
 <h3>If I'd rather go to the clinic, where is it and when is it open?</h3>
-<p>At Briyam Coworking Médico, Masaryk location: <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Presidente+Masaryk+134%2C+Polanco%2C+Miguel+Hidalgo%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Av. Presidente Masaryk 134, piso 4, Polanco, Miguel Hidalgo, CDMX</a></span>. By appointment, Monday to Friday 6:30–9 pm and Saturdays 11 am–3 pm. Monday to Friday there are two appointments: at 6:30 pm, a first visit (1 hour 30 minutes) or a follow-up (50 minutes), and at 8 pm, a follow-up only (50 minutes). On Saturdays, clinic appointments are requested on WhatsApp only, at least one day ahead, because the room has to be reserved and is not always available; when you write, please say whether it is a first visit or a follow-up (first visits at 11 am, 1 hour 30 minutes; follow-ups at 1 or 2 pm, 50 minutes). The visit costs <span>$1,600</span> MXN; online, you pay it in full by card at booking (non-refundable; you may reschedule once with 24 hours’ notice), or on WhatsApp it is confirmed with a <span>$800</span> MXN deposit by bank transfer and the rest is paid at the clinic.</p>
+<p>At Briyam Coworking Médico, Masaryk location: <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Presidente+Masaryk+134%2C+Polanco%2C+Miguel+Hidalgo%2C+Ciudad+de+M%C3%A9xico" rel="noopener" target="_blank">Av. Presidente Masaryk 134, piso 4, Polanco, Miguel Hidalgo, CDMX</a></span>. By appointment, Monday to Friday 6–9 pm and Saturdays 11 am–3 pm. Monday to Friday, first visits are from 6 to 8 pm (2 hours) and follow-ups are at 6, 7 or 8 pm, depending on the schedule (50 minutes). On Saturdays, first visits are from 11 am to 1 pm and follow-ups are at 1 or 2 pm. The visit costs <span>$1,600</span> MXN. Request your appointment on WhatsApp at +52 595 109 3969 at least one day ahead; it is confirmed with a 50% deposit (<span>$800</span> MXN). We’ll tell you on WhatsApp how to pay, and the rest is paid at the clinic.</p>
 </div>
 <p class="review-meta">Dr. Cristóbal J. Ortega-Arenas, physician (UNAM), professional license 14848636. Information reviewed December 8, 2026. Other areas: <a href="/en/doctor-del-valle/">Del Valle</a> · <a href="/en/doctor-roma-condesa/">Roma-Condesa</a> · <a href="/en/hotels/">information for hotels</a>.</p>
 </article>
@@ -910,7 +926,7 @@
 <!-- ══ BARRA FIJA DE RESERVA (móvil) ══ -->
 <div class="mobile-bar">
 <a class="mobile-bar-btn primary" href="https://wa.me/525951093969?text=Hello%20Dr.%20Ortega-Arenas%2C%20I%27d%20like%20to%20book%20a%20visit." rel="noopener" target="_blank">WhatsApp</a>
-<a class="mobile-bar-btn" href="https://cal.com/drcjortegaarenas" rel="noopener" target="_blank">Book a clinic visit</a>
+<a aria-label="Book a clinic visit on WhatsApp" class="mobile-bar-btn" href="https://wa.me/525951093969?text=Hello%20Dr.%20Ortega-Arenas.%20I%20would%20like%20to%20book%20a%20clinic%20visit.%0ALocation%20%28Del%20Valle%2C%20Roma%20or%20Polanco%29%3A%20%0APreferred%20day%3A%20%0AFirst%20visit%20or%20follow-up%3A%20" rel="noopener" target="_blank">Clinic visit</a>
 </div>
 <!-- ══ WHATSAPP FLOAT CTA ══════════════════════ -->
 <a aria-label="WhatsApp" class="wa-float" href="https://wa.me/525951093969?text=Hello%20Dr.%20Ortega-Arenas%2C%20I%27d%20like%20to%20book%20a%20visit." rel="noopener" target="_blank">
@@ -980,11 +996,11 @@ document.querySelectorAll('.proc-cat-header').forEach(btn => {
   check();
 })();
 
-/* ── MEDICIÓN: clics en WhatsApp y en reservar (Google Analytics) ── */
+/* ── MEDICIÓN: clics en WhatsApp (Google Analytics) ── */
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[href*="wa.me"], a[href*="cal.com"]');
+  const a = e.target.closest('a[href*="wa.me"]');
   if (!a || typeof gtag !== 'function') return;
-  gtag('event', a.href.includes('wa.me') ? 'clic_whatsapp' : 'clic_reservar',
+  gtag('event', 'clic_whatsapp',
        { ubicacion: a.className || 'enlace', pagina: location.pathname });
 });
 
