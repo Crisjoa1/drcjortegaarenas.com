@@ -809,7 +809,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-LN7Z5TM576');
+  gtag('config', 'G-LN7Z5TM576', { allow_ad_personalization_signals: false });
 </script>
 </head>
 <body>
@@ -1026,5 +1026,7 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.06 });
 document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
 </script>
+<!-- ══ AVISO DE COOKIES (textos y estilo: assets/aviso-cookies.js) ══ -->
+<script defer="" src="/assets/aviso-cookies.js?v=20261225"></script>
 </body>
 </html>
