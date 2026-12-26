@@ -112,7 +112,7 @@
   src: url(/assets/fonts/dm-sans-normal-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-  :root {
+  :root { color-scheme:dark;  /* la página ya es oscura: sin esto, el modo oscuro automático de Android la vuelve a oscurecer */
     --black:   #0a0a0a;
     --charcoal:#141414;
     --mid:     #1e1e1e;
@@ -163,7 +163,7 @@
   .nav-logo-wrap { --dr-sz:0.58em; --nm-sz:1.05rem; --sb-sz:0.38rem; --dr-ln:28px; color:var(--white); text-decoration:none; }
   .nav-right { display:flex; align-items:center; gap:28px; }
   .nav-links { display:flex; gap:28px; }
-  .nav-links a { font-size:0.65rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--silver); text-decoration:none; transition:color 0.25s; white-space:nowrap; }
+  .nav-links a { font-size:0.65rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--silver); text-decoration:none; transition:color 0.25s; white-space:nowrap; padding:12px 0; margin:-12px 0; }  /* más alto para el dedo, sin mover nada */
   .nav-links a:hover { color:var(--white); }
 
   /* ── HERO ────────────────────────────────── */
@@ -248,6 +248,7 @@
   .price-note a { color:var(--silver); text-underline-offset:2px; }
   .price-note strong { color:var(--silver); font-weight:500; }
   .important-note { background:rgba(255,255,255,0.025); border-left:2px solid var(--border-hi); padding:14px 18px; margin-top:18px; font-size:0.68rem; color:var(--muted); line-height:1.7; }
+  .important-note { overflow-wrap:anywhere; }  /* la dirección de los formularios se recortaba a 320 px */
   .important-note strong { color:var(--silver); }
 
   /* ── IV THERAPY ──────────────────────────── */
@@ -397,13 +398,14 @@
   .hero-cta.ghost:hover { border-color:var(--offwhite); }
 
   /* ── Menú móvil ──────────────────────────── */
-  .nav-menu-btn { display:none; background:transparent; border:1px solid var(--border); color:var(--offwhite); width:38px; height:32px; cursor:pointer; font-size:1rem; line-height:1; }
+  .nav-menu-btn { display:none; background:transparent; border:1px solid var(--border); color:var(--offwhite); width:38px; height:32px; padding:0; cursor:pointer; }
+  .nav-menu-btn::before { content:''; display:block; width:16px; height:2px; margin:0 auto; background:currentColor; box-shadow:0 -5px 0 currentColor, 0 5px 0 currentColor; }  /* dibujado: el símbolo de texto depende de las letras de cada equipo */
   @media(max-width:1440px){ .nav-links { gap:20px; } }
   @media(max-width:1260px){
     .nav-menu-btn { display:block; }
     .nav-links { display:none; }
     .nav-links.open { display:flex; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0; background:rgba(10,10,10,0.98); border-bottom:1px solid var(--border); }
-    .nav-links.open a { padding:16px 22px; border-top:1px solid var(--border); font-size:0.72rem; }
+    .nav-links.open a { margin:0; padding:16px 22px; border-top:1px solid var(--border); font-size:0.72rem; }
     .nav-right { gap:12px; }
   }
 
@@ -484,6 +486,12 @@
     .prose td.price-col { white-space:normal; }
     .side-card { position:static; }
   }
+  @media(max-width:400px){  /* Android de 360 px: la columna de festivos se salía y había que deslizar la tabla para verla */
+    .prose th, .prose td { padding-left:4px; padding-right:4px; }
+    .prose th:first-child, .prose td:first-child { padding-left:0; }
+    .prose th:last-child, .prose td:last-child { padding-right:0; }
+    .prose th { letter-spacing:0.02em; }
+  }
 
 
   /* ── Portada (refresh oct-2026) ──────────── */
@@ -550,7 +558,7 @@
   details.more { margin-top:18px; border:1px solid var(--border); background:var(--card); }
   details.more > summary { cursor:pointer; list-style:none; padding:20px 28px; font-family:'Bodoni Moda',serif; font-size:1.15rem; color:var(--white); display:flex; justify-content:space-between; }
   details.more > summary::-webkit-details-marker { display:none; }
-  details.more > summary::after { content:'+'; color:var(--silver); transition:transform 0.3s; }
+  details.more > summary::after { content:'+'; color:var(--silver); transition:transform 0.3s; align-self:flex-start; }  /* con dos renglones, el + giraba fuera de su lugar y ensanchaba la página */
   details.more[open] > summary::after { transform:rotate(45deg); }
   details.more > :not(summary) { margin:0 28px 24px; }
   /* Escala legible: ningún texto de lectura por debajo de ~14 px */
@@ -667,6 +675,44 @@
     .nav-menu-btn { width:40px; height:36px; }
   }
   @media(max-width:350px){ .logo-nav { width:88px; } .lang-btn { padding:7px 5px; } }
+  @media(max-width:340px){  /* tablas de precios en pantallas muy angostas: el nombre arriba y los precios debajo, sin encoger la letra */
+    .price-table, .price-table thead, .price-table tbody, .prose table, .prose thead, .prose tbody { display:block; }
+    .price-table tr, .prose tr { display:flex; flex-wrap:wrap; }
+    .price-table th, .price-table td, .prose th, .prose td { flex:1 1 20%; min-width:0; }
+    .price-table th:first-child, .price-table td:first-child, .prose th:first-child, .prose td:first-child { flex:0 0 100%; border-bottom:none; padding-bottom:3px; }
+    .price-table td + td, .prose td + td { padding-top:0; }
+    .price-table th + th, .price-table td + td { padding-left:0; }
+  }
+  @media(max-width:319px){  /* zoom o letra agrandada (Accesibilidad de Android): el teléfono pasa a medir de 240 a 310 px y el botón del menú se salía */
+    nav { padding-left:10px; padding-right:10px; }
+    .nav-right { gap:6px; }
+    .logo-nav { width:70px; }
+    .lang-flag { display:none; }
+    .lang-btn { padding:8px 5px; }
+    .nav-menu-btn { width:36px; }
+    .hero2-h1, .page-h1, .section-title { font-size:1.6rem; overflow-wrap:break-word; }
+    .mobile-bar-btn { padding-left:2px; padding-right:2px; letter-spacing:0; min-width:0; }
+    body { overflow-wrap:break-word; }
+    .creds-band .hero-creds { grid-template-columns:minmax(0,1fr); }
+    .creds-band .hero-cred:nth-child(odd) { border-right:none; }
+    .creds-band .hero-cred:nth-last-child(2) { border-bottom:1px solid var(--border); }
+    .verify-list li, .schedule-list li { flex-wrap:wrap; gap:2px 12px; }
+    .verify-list li > *, .schedule-list li > *, .payment-grid > * { min-width:0; }
+    .verify-list .v-val { text-align:left; overflow-wrap:anywhere; }
+    .hero-cta { padding-left:14px; padding-right:14px; white-space:normal; }
+    .contact-val { font-size:0.95rem; overflow-wrap:anywhere; }
+    .logo-footer { width:190px; }
+    .footer-links a { white-space:normal; }
+    .svc-grid, .svc-grid.g2 { grid-template-columns:minmax(0,1fr); }
+    .svc-card { padding:24px 16px; min-width:0; }
+    .social-link { max-width:100%; box-sizing:border-box; padding:14px; letter-spacing:0; }
+    .social-link > * { min-width:0; overflow-wrap:anywhere; }
+    .nav-logo-wrap { padding:11px 0; }
+    .price-table th, .prose th { text-transform:none; }  /* en mayúsculas «Ordinario» no cabía entero */
+    .proc-row { grid-template-columns:minmax(0,1fr); gap:2px; }
+    .proc-row > * { min-width:0; }
+    .proc-price { white-space:normal; text-align:left; }
+  }
   /* Equipos de 2020 o antes (iPhone 5s y 6, iPad viejos): no entienden «gap» en filas y todo salía pegado. */
   @supports not (aspect-ratio:1) {
     .nav-right > * + * { margin-left:14px; }
@@ -766,7 +812,7 @@
 <a class="lang-btn" data-lang="en" href="/en/" hreflang="en" lang="en"><img alt="" class="lang-flag" height="12" src="/assets/flags/gb.svg" width="16"/>EN</a>
 <a class="lang-btn" data-lang="fr" href="/fr/" hreflang="fr" lang="fr"><img alt="" class="lang-flag" height="12" src="/assets/flags/fr.svg" width="16"/>FR</a>
 </div>
-<button aria-controls="nav-links" aria-expanded="false" aria-label="Menú" class="nav-menu-btn" type="button">☰</button>
+<button aria-controls="nav-links" aria-expanded="false" aria-label="Menú" class="nav-menu-btn" type="button"></button>
 </div>
 </nav>
 <header class="page-hero">

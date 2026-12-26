@@ -39,11 +39,12 @@
 .pl-select:focus, .pl-input:focus { outline:none; border-color:var(--accent); }
 .pl-select:disabled { opacity:.45; }
 .pl-pista { position:relative; }
-@supports (-webkit-touch-callout:none) {  /* solo iPhone y iPad: el campo de fecha se salía del recuadro y vacío se veía en blanco */
-  .pl-input[type="date"], .pl-input[type="time"] { -webkit-appearance:none; appearance:none; display:block; min-width:0; max-width:100%; min-height:50px; text-align:left; }
-  .pl-input::-webkit-date-and-time-value { text-align:left; }
-  .pl-pista[data-vacio="si"]::after { content:attr(data-pista); position:absolute; left:15px; top:0; height:50px; line-height:50px; color:var(--silver); pointer-events:none; }
-}
+/* .pl-mudo: iPhone, iPad y Android. Ahí un campo de fecha u hora vacío no enseña nada (y en iPhone se salía del recuadro).
+   planear.js pone esta clase cuando mide que el campo vacío no tiene texto. */
+.pl-mudo .pl-input[type="date"], .pl-mudo .pl-input[type="time"] { -webkit-appearance:none; appearance:none; display:block; min-width:0; max-width:100%; min-height:50px; text-align:left; }
+.pl-mudo .pl-select { min-height:50px; }  /* misma altura que Fecha */
+.pl-mudo .pl-input::-webkit-date-and-time-value { text-align:left; margin:0; }
+.pl-mudo .pl-pista[data-vacio="si"]::after { content:attr(data-pista); position:absolute; left:15px; top:0; height:50px; line-height:50px; color:var(--silver); pointer-events:none; }
 
 .pl-check { display:flex; gap:12px; align-items:flex-start; padding:10px 0; }
 .pl-check input { appearance:none; -webkit-appearance:none; flex:none; width:20px; height:20px; margin-top:2px; border:1px solid var(--border-hi); background:var(--black); cursor:pointer; display:grid; place-items:center; transition:background .2s, border-color .2s, transform .2s; }
@@ -129,8 +130,17 @@
   .pl-row { grid-template-columns:1fr; }
   /* las tres pestañas a la vista: la tercera quedaba fuera de la pantalla */
   .pl-tabs { align-items:stretch; overflow-x:visible; }
-  .pl-tab { flex:1 1 0; min-width:0; padding:14px 7px; letter-spacing:0.03em; line-height:1.35; white-space:normal; }
+  .pl-tab { flex:1 1 0; min-width:min-content; padding:14px 7px; letter-spacing:0.03em; line-height:1.35; white-space:normal; }
   .pl-result { padding:20px; }
+}
+@media(max-width:319px){  /* zoom o letra agrandada: una pestaña por renglón, para que no se encimen */
+  .pl-tabs { flex-wrap:wrap; }
+  .pl-tab { flex:1 0 100%; padding:12px 14px; }
+  .pl-tab[aria-selected="true"] { box-shadow:inset 3px 0 0 var(--white); }
+  .pl-tab-ind { display:none; }
+}
+@media (forced-colors: active){  /* alto contraste de Windows: ahí se pierden los fondos y no se veía qué estaba elegido */
+  .pl-chip[aria-checked="true"], .pl-tab[aria-selected="true"] { outline:3px solid Highlight; outline-offset:-3px; }
 }
 @media (prefers-reduced-motion: reduce){
   .planear::before, .hero-cta.pl-cta-planear::after { animation:none; }

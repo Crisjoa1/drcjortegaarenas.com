@@ -439,7 +439,16 @@
   function campo(titulo, control, nota) {
     return h('div', { class: 'pl-field' }, [h('p', { class: 'pl-label', text: titulo }), control, nota ? h('p', { class: 'pl-note', text: nota }) : null]);
   }
-  // En iPhone y iPad un campo de fecha u hora vacío se ve en blanco: encima se escribe qué hacer (planear.css).
+  // En iPhone, iPad y Android un campo de fecha u hora vacío no enseña nada: encima se escribe qué hacer (.pl-mudo en planear.css).
+  // No se pregunta por la marca del equipo; se mide un campo vacío: unos 32 px en Android (solo márgenes), 95 o más en una computadora.
+  function campoMudo() {
+    var c = document.createElement('input'), ancho;
+    c.type = 'date';
+    c.style.cssText = 'position:absolute;left:-999px;width:auto;min-width:0;padding:0;border:0;font-size:16px';
+    document.body.appendChild(c); ancho = c.offsetWidth; document.body.removeChild(c);
+    return ancho < 60 || !!(window.CSS && CSS.supports && CSS.supports('-webkit-touch-callout', 'none'));
+  }
+  if (campoMudo()) raiz.classList.add('pl-mudo');
   function conPista(input) {
     var caja = h('div', { class: 'pl-pista', 'data-pista': L.toque }, [input]);
     function marcar() { caja.setAttribute('data-vacio', input.value ? 'no' : 'si'); }
