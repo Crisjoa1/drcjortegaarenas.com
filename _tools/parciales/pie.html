@@ -58,16 +58,26 @@
   const nav = (navigator.language || '').toLowerCase();
   const hint = document.getElementById('lang-hint');
   const link = document.getElementById('lang-hint-link');
+  const colocar = () => {
+    if (hint.hidden) return;
+    const bar = document.querySelector('nav'); hint.style.top = (bar ? bar.offsetHeight : 0) + 'px';
+    document.body.style.paddingTop = document.documentElement.style.scrollPaddingTop = hint.offsetHeight + 'px';  // que la franja no tape el primer renglón, ni al llegar directo a la calculadora
+  };
   const show = (href, text) => {
     link.href = href; link.textContent = text; hint.hidden = false;
-    const bar = document.querySelector('nav'); hint.style.top = (bar ? bar.offsetHeight : 0) + 'px';
-    document.body.style.paddingTop = hint.offsetHeight + 'px';  // que la franja no tape el primer renglón
+    colocar(); window.addEventListener('load', colocar); window.addEventListener('resize', colocar);  // al girar el celular cambia el alto del menú
   };
   if (!saved && lang === 'es' && nav.startsWith('en')) show('{{URL_EN}}', 'View this page in English →');
   if (!saved && lang === 'en' && nav.startsWith('es')) show('{{URL_ES}}', 'Ver esta página en español →');
   if (!saved && lang !== 'fr' && nav.startsWith('fr')) show('{{URL_FR}}', 'Voir cette page en français →');
+  // Al avanzar en la página la franja se guarda; al volver arriba reaparece. Cuenta desde que la persona se mueve: quien llega directo a la calculadora también la ve.
+  let inicio = null;
+  ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(ev => window.addEventListener(ev, () => { if (inicio === null) inicio = window.scrollY; }, { passive: true }));
+  window.addEventListener('scroll', () => {
+    if (inicio !== null) hint.classList.toggle('lejos', window.scrollY > 120 && Math.abs(window.scrollY - inicio) > 400);
+  }, { passive: true });
   document.getElementById('lang-hint-x').addEventListener('click', () => {
-    hint.hidden = true; document.body.style.paddingTop = ''; try { localStorage.setItem('lang', lang); } catch (e) { /* sin almacenamiento */ }
+    hint.hidden = true; document.body.style.paddingTop = document.documentElement.style.scrollPaddingTop = ''; try { localStorage.setItem('lang', lang); } catch (e) { /* sin almacenamiento */ }
   });
 })();
 
@@ -127,4 +137,4 @@ if ('IntersectionObserver' in window) {
 </script>
 
 <!-- ══ AVISO DE COOKIES (textos y estilo: assets/aviso-cookies.js) ══ -->
-<script src="/assets/aviso-cookies.js?v=20261226" defer></script>
+<script src="/assets/aviso-cookies.js?v=20261226b" defer></script>

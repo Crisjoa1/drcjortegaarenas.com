@@ -20,7 +20,7 @@
       sede: 'Sede', zona: 'Zona', otraZona: 'Otra zona', tipo: 'Tipo de consulta', primera: 'Primera vez', subsecuente: 'Subsecuente',
       seguimiento: 'Es una consulta de seguimiento', fecha: 'Fecha', hora: 'Hora', toque: 'Toque para elegir',
       asistente: 'Asistente de traducción al francés', sinAsistente: 'La asistente de francés no está disponible en esa fecha: la consulta será en español o inglés y no se cobra la asistente.', asistenteNota: 'Apoyo administrativo y de traducción; no realiza actos médicos. Se paga directamente en la consulta. Avise por WhatsApp con anticipación para confirmar su disponibilidad.',
-      elija: 'Elija un servicio para ver el costo.', faltaFecha: 'Elija fecha y hora para calcular.', pasada: 'Esa fecha ya pasó. Elija una fecha a partir de hoy.',
+      elija: 'Elija un servicio para ver el costo.', faltaFecha: 'Elija fecha y hora para calcular.', pasada: 'Esa fecha ya pasó. Elija una fecha a partir de hoy.', faltaHora: 'Ahora elija la hora para ver el costo.', horaPasada: 'Esa hora ya pasó. Por favor elija una hora posterior u otro día.', sinDia: 'No hay servicio en esa fecha. Por favor elija otra fecha.', ejFecha: 'dd/mm/aaaa', ejHora: 'hh:mm',
       cerrado: 'El consultorio no abre ese día. Horario: lunes a viernes de 18:00 a 21:00 y sábado de 11:00 a 15:00.', unDia: 'La cita en consultorio se pide con al menos un día de anticipación: elija una fecha a partir de mañana.',
       bloq: 'Próximas fechas sin servicio: ', bloqCons: 'El consultorio también cierra en festivos oficiales y tradicionales.', al: 'al', desdeHora: 'desde las {h}', soloTeleCorto: 'solo teleconsulta', sep: '; ',
       sinServicio: 'Sin servicio en esa fecha y hora. Elija otra fecha.', soloTele: 'Ese día no hay consulta presencial (consultorio, hotel ni domicilio). La teleconsulta sí está disponible y se agenda por WhatsApp.', fueraAnio: 'Para fechas posteriores, consulte por WhatsApp.',
@@ -88,7 +88,7 @@
       sede: 'Location', zona: 'Area', otraZona: 'Other area', tipo: 'Type of visit', primera: 'First visit', subsecuente: 'Follow-up',
       seguimiento: 'This is a follow-up visit', fecha: 'Date', hora: 'Time', toque: 'Tap to choose',
       asistente: 'French translation assistant', sinAsistente: 'The French assistant is not available on that date: the visit will be in Spanish or English and there is no assistant fee.', asistenteNota: 'Administrative and translation support only; she does not provide any medical care. Paid directly at the visit. Let us know in advance on WhatsApp so we can confirm her availability.',
-      elija: 'Choose a service to see the cost.', faltaFecha: 'Choose a date and time to calculate.', pasada: 'That date has already passed. Please choose a date from today on.',
+      elija: 'Choose a service to see the cost.', faltaFecha: 'Choose a date and time to calculate.', pasada: 'That date has already passed. Please choose a date from today on.', faltaHora: 'Now choose a time to see the cost.', horaPasada: 'That time has already passed. Please choose a later time or another day.', sinDia: 'No service on that date. Please choose another date.', ejFecha: 'mm/dd/yyyy', ejHora: 'hh:mm',
       cerrado: 'The clinic is closed that day. Hours: Monday to Friday 6–9 pm and Saturday 11 am–3 pm.', unDia: 'Clinic visits are requested at least one day ahead: please choose a date from tomorrow on.',
       bloq: 'Upcoming dates with no service: ', bloqCons: 'The clinic is also closed on official and traditional holidays.', al: 'to', desdeHora: 'from {h}', soloTeleCorto: 'telemedicine only', sep: '; ',
       sinServicio: 'No service on that date and time. Please choose another date.', soloTele: 'There are no in-person visits that day (clinic, hotel or house call). Telemedicine is available and is booked on WhatsApp.', fueraAnio: 'For later dates, please ask on WhatsApp.',
@@ -156,7 +156,7 @@
       sede: 'Cabinet', zona: 'Quartier', otraZona: 'Autre quartier', tipo: 'Type de consultation', primera: 'Première consultation', subsecuente: 'Suivi',
       seguimiento: 'Il s’agit d’une visite de suivi', fecha: 'Date', hora: 'Heure', toque: 'Touchez pour choisir',
       asistente: 'Assistante de traduction en français', sinAsistente: 'L’assistante francophone n’est pas disponible à cette date : la consultation se déroulera en espagnol ou en anglais et l’assistante n’est pas facturée.', asistenteNota: 'Soutien administratif et de traduction uniquement ; elle ne réalise aucun acte médical. Ses honoraires se règlent directement lors de la consultation. Prévenez-nous à l’avance par WhatsApp pour vérifier sa disponibilité.',
-      elija: 'Choisissez un service pour voir le coût.', faltaFecha: 'Choisissez une date et une heure pour calculer.', pasada: 'Cette date est déjà passée. Choisissez une date à partir d’aujourd’hui.',
+      elija: 'Choisissez un service pour voir le coût.', faltaFecha: 'Choisissez une date et une heure pour calculer.', pasada: 'Cette date est déjà passée. Choisissez une date à partir d’aujourd’hui.', faltaHora: 'Choisissez maintenant une heure pour voir le coût.', horaPasada: 'Cette heure est déjà passée. Veuillez choisir une heure ultérieure ou un autre jour.', sinDia: 'Aucun service à cette date. Veuillez choisir une autre date.', ejFecha: 'jj/mm/aaaa', ejHora: 'hh:mm',
       cerrado: 'Le cabinet est fermé ce jour-là. Horaires : du lundi au vendredi de 18 h à 21 h et le samedi de 11 h à 15 h.', unDia: 'Le rendez-vous au cabinet se demande au moins la veille : choisissez une date à partir de demain.',
       bloq: 'Prochaines dates sans service : ', bloqCons: 'Le cabinet est aussi fermé les jours fériés officiels et traditionnels.', al: 'au', desdeHora: 'à partir de {h}', soloTeleCorto: 'téléconsultation uniquement', sep: ' ; ',
       sinServicio: 'Aucun service à cette date et à cette heure. Choisissez une autre date.', soloTele: 'Pas de consultation en présentiel ce jour-là (cabinet, hôtel ou domicile). La téléconsultation reste possible et se réserve par WhatsApp.', fueraAnio: 'Pour des dates ultérieures, renseignez-vous par WhatsApp.',
@@ -236,9 +236,36 @@
   function minutos(hora) { var p = hora.split(':'); return +p[0] * 60 + +p[1]; }
   // La fecha de hoy en la Ciudad de México (UTC−6 todo el año), aunque el paciente esté en otro huso horario.
   function hoy() { return new Date(new Date().getTime() - 6 * 36e5).toISOString().slice(0, 10); }
+  function ahora() { var d = new Date(new Date().getTime() - 6 * 36e5); return d.getUTCHours() * 60 + d.getUTCMinutes(); }
   var ULTIMA = D.oficiales.concat(D.tradicionales).sort().pop().slice(0, 4) + '-12-31';
   function diaSemana(f) { var p = f.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
-  function fechaBonita(f) { var p = f.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function dosCifras(n) { return ('0' + n).slice(-2); }
+  function fechaCorta(f) { var p = f.split('-'); return (lang === 'en' ? [p[1], p[2], p[0]] : [p[2], p[1], p[0]]).join('/'); }
+  // En el mensaje va el mes en letras: 02/03/2027 es 2 de marzo en México y 3 de febrero en Estados Unidos.
+  function fechaLarga(f) {
+    var p = f.split('-');
+    try { return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).toLocaleDateString({ es: 'es-MX', en: 'en-US', fr: 'fr-FR' }[lang] || 'es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); }
+    catch (e) { return fechaCorta(f); }
+  }
+  // Navegadores sin calendario propio (Safari de Mac anterior a 2021): el campo es de texto y aquí se entiende lo que se escriba.
+  function leeFecha(campo) {
+    if (campo.type === 'date') return campo.value;
+    var m = campo.value.trim().match(/^(\d{1,4})\D+(\d{1,2})\D+(\d{1,4})$/), a, me, d;
+    if (!m) return '';
+    if (m[1].length === 4) { a = +m[1]; me = +m[2]; d = +m[3]; }
+    else { a = +m[3]; if (a < 100) a += 2000; d = +(lang === 'en' ? m[2] : m[1]); me = +(lang === 'en' ? m[1] : m[2]); }
+    var f = new Date(Date.UTC(a, me - 1, d));
+    return a >= 1000 && f.getUTCMonth() === me - 1 && f.getUTCDate() === d ? f.toISOString().slice(0, 10) : '';
+  }
+  function leeHora(campo) {
+    if (campo.type !== 'text') return campo.value;
+    var m = campo.value.trim().toLowerCase().match(/^(\d{1,2})(?:\s*[:.h]\s*(\d{2}))?\s*([ap])?/);
+    if (!m) return '';
+    var hh = +m[1], mm = +(m[2] || 0);
+    if (m[3] === 'p' && hh < 12) hh += 12;
+    if (m[3] === 'a' && hh === 12) hh = 0;
+    return hh < 24 && mm < 60 ? dosCifras(hh) + ':' + dosCifras(mm) : '';
+  }
 
   // Regla de la web: festivo = oficial; especial = noches 20:01–08:59, sábado desde 15:01, domingo y festivos tradicionales.
   function horario(f, hora) {
@@ -314,19 +341,24 @@
     if (s.svc !== 'teleconsulta' && s.svc !== 'consultorio' && s.zona === 'otra') { r.error = L.zonaOtra; return r; }
     var lista = s.svc === 'hotel' ? D.hotel.zonas : s.svc === 'domicilio' ? D.domicilio : null;  // zona retirada o desconocida
     if ((lista && !lista[s.zona]) || (s.svc === 'consultorio' && !D.consultorio[s.sede])) { r.error = L.zonaOtra; return r; }
-    if (!s.fecha || !s.hora) { r.error = L.faltaFecha; return r; }
+    if (!s.fecha) { r.error = L.faltaFecha; return r; }
+    // Lo que depende solo de la fecha se avisa desde que se elige: en domingo, el consultorio ni siquiera tiene horas para elegir.
     if (s.fecha < hoy()) { r.error = L.pasada; return r; }
     if (s.svc === 'consultorio' && s.fecha === hoy()) { r.error = L.unDia; return r; }
     if (s.fecha > ULTIMA) { r.error = L.fueraAnio; return r; }
-    if (sinServicio(s.fecha, s.hora, s.svc)) { r.error = s.svc !== 'teleconsulta' && D.sinServicio.some(function (x) { return x.fecha === s.fecha && x.teleconsulta; }) ? L.soloTele : L.sinServicio; return r; }
+    var horas = s.svc === 'consultorio' ? horasConsultorio(s.fecha, s.tipo) : null;
+    var cerradoA = function (x) { return sinServicio(s.fecha, x, s.svc); }, diaCompleto = horas && horas.length ? horas.every(cerradoA) : cerradoA('00:00');
+    if (diaCompleto || (s.hora && cerradoA(s.hora))) { r.error = s.svc !== 'teleconsulta' && D.sinServicio.some(function (x) { return x.fecha === s.fecha && x.teleconsulta; }) ? L.soloTele : diaCompleto ? L.sinDia : L.sinServicio; return r; }
+    if (horas && !horas.length) { r.error = L.cerrado; return r; }
+    if (horas && (D.oficiales.indexOf(s.fecha) >= 0 || D.tradicionales.indexOf(s.fecha) >= 0)) { r.error = L.pago.consultorioFestivo; return r; }  // cerrado en festivos
+    if (!s.hora) { r.error = L.faltaHora; return r; }
+    if (horas && horas.indexOf(s.hora) < 0) { r.error = L.horasCons; return r; }
+    if (s.fecha === hoy() && minutos(s.hora) < ahora()) { r.error = L.horaPasada; return r; }
     var hz = horario(s.fecha, s.hora);
     r.horario = hz;
     var add = function (txt, monto) { r.lineas.push([txt, monto]); r.total += monto; };
     if (s.svc === 'consultorio') {
       var sede = D.consultorio[s.sede];
-      if (horasConsultorio(s.fecha, s.tipo).length === 0) { r.error = L.cerrado; return r; }
-      if (horasConsultorio(s.fecha, s.tipo).indexOf(s.hora) < 0) { r.error = L.horasCons; return r; }
-      if (hz.n === 2 || hz.por === 'tradicional') { r.error = L.pago.consultorioFestivo; return r; }  // cerrado en festivos
       var sub = s.tipo === 'subsecuente' && sede.subsecuente;
       add(sub ? L.linea.subsecuente : L.linea.consulta, sub ? sede.subsecuente : sede.precio);
       r.ahora = r.total / 2;  // anticipo del 50 % para confirmar; la cita se pide por WhatsApp
@@ -379,6 +411,23 @@
     el.classList.remove('pl-entra'); void el.offsetWidth; el.classList.add('pl-entra');
   }
 
+  /* ── no perder el lugar ───────────────────── */
+  function enfoca(el) { if (el) try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+  // Al volver a dibujar una parte, el teclado y los lectores de pantalla (TalkBack, VoiceOver, NVDA) regresaban al inicio de la página.
+  function sinPerderFoco(caja, dibujar) {
+    function controles() { return Array.prototype.slice.call(caja.querySelectorAll('button, input, select, a')); }
+    var i = controles().indexOf(document.activeElement);
+    dibujar();
+    var el = i >= 0 ? controles()[i] : null;
+    if (el && el.type !== 'date' && el.type !== 'time') enfoca(el);  // enfocar una fecha abriría el calendario en algunos teléfonos
+  }
+  // Si lo que se acaba de dibujar quedó fuera de la pantalla, la página va hasta ahí.
+  function aLaVista(el) {
+    var tope = 0, y = el.getBoundingClientRect().top;
+    ['nav', '.lang-hint:not([hidden]):not(.lejos)'].forEach(function (s) { var b = document.querySelector(s); if (b) tope = Math.max(tope, b.getBoundingClientRect().bottom); });
+    if (y < tope || y > window.innerHeight * 0.6) window.scrollBy(0, y - tope - 24);
+  }
+
   /* ── pestañas ─────────────────────────────── */
   raiz.innerHTML = '';
   var lista = h('div', { class: 'pl-tabs', role: 'tablist', 'aria-label': L.tabs.join(' · ') });
@@ -424,8 +473,11 @@
   }
   var P0 = paneles[0];
   var formulario = h('div', { class: 'pl-form' });
-  var resultado = h('div', { class: 'pl-result', 'aria-live': 'polite' });
+  var resultado = h('div', { class: 'pl-result', tabindex: '-1' });
+  var voz = h('p', { class: 'pl-voz', role: 'status' });  // para lectores de pantalla: solo el total o qué falta, no cada paso de la animación
+  var avisoFecha = null;  // junto a la fecha: en celular el resultado queda más abajo, fuera de la pantalla
   P0.appendChild(h('div', { class: 'pl-cot' }, [formulario, resultado]));
+  P0.appendChild(voz);
 
   function chips(nombre, opciones, valor, alElegir, conDesc) {
     var g = h('div', { class: 'pl-chips' + (conDesc ? ' pl-chips-desc' : ''), role: 'radiogroup', 'aria-label': nombre });
@@ -444,6 +496,7 @@
   function campoMudo() {
     var c = document.createElement('input'), ancho;
     c.type = 'date';
+    if (c.type !== 'date') return false;  // sin calendario: se ve el ejemplo de cómo escribirla
     c.style.cssText = 'position:absolute;left:-999px;width:auto;min-width:0;padding:0;border:0;font-size:16px';
     document.body.appendChild(c); ancho = c.offsetWidth; document.body.removeChild(c);
     return ancho < 60 || !!(window.CSS && CSS.supports && CSS.supports('-webkit-touch-callout', 'none'));
@@ -465,36 +518,47 @@
     return h('fieldset', { class: 'pl-step' }, [h('legend', {}, [h('span', { class: 'pl-step-n', text: String(n) }), titulo])].concat(contenido));
   }
 
+  function redibujar() { sinPerderFoco(formulario, function () { dibujarForm(); calcular(); }); }
   function dibujarForm() {
     formulario.innerHTML = '';
     formulario.appendChild(paso(1, L.paso[0], [chips(L.paso[0], ['consultorio', 'hotel', 'domicilio', 'teleconsulta'].map(function (k) { return { v: k, t: L.svc[k], d: L.svcDesc[k] }; }), S.svc, function (v) {
       var nuevo = S.svc !== v;
       S.svc = v;
       if (nuevo) { S.hora = ''; S.zona = zonaPara(v); S.asistente = S.seguimiento = S.conocido = false; }
-      dibujarForm(); calcular(); entrar(formulario.lastElementChild);
+      redibujar(); entrar(formulario.lastElementChild);
     }, true)]));
     if (!S.svc) return;
     var n = 2;
     if (S.svc === 'consultorio') {
       formulario.appendChild(paso(n++, L.paso[1], [
-        campo(L.sede, chips(L.sede, Object.keys(D.consultorio).map(function (k) { return { v: k, t: k }; }), S.sede, function (v) { S.sede = v; dibujarForm(); calcular(); })),
-        campo(L.tipo, chips(L.tipo, [{ v: 'primera', t: L.primera }, { v: 'subsecuente', t: L.subsecuente }], S.tipo, function (v) { S.tipo = v; S.hora = ''; dibujarForm(); calcular(); }))
+        campo(L.sede, chips(L.sede, Object.keys(D.consultorio).map(function (k) { return { v: k, t: k }; }), S.sede, function (v) { S.sede = v; redibujar(); })),
+        campo(L.tipo, chips(L.tipo, [{ v: 'primera', t: L.primera }, { v: 'subsecuente', t: L.subsecuente }], S.tipo, function (v) { S.tipo = v; S.hora = ''; redibujar(); }))
       ]));
     } else if (S.svc === 'hotel' || S.svc === 'domicilio') {
       var zonas = Object.keys(S.svc === 'hotel' ? D.hotel.zonas : D.domicilio);
       var sel = h('select', { class: 'pl-select', 'aria-label': L.zona });
       zonas.concat(['otra']).forEach(function (z) { sel.appendChild(h('option', { value: z, selected: z === S.zona, text: z === 'otra' ? L.otraZona : z })); });
-      sel.addEventListener('change', function () { S.zona = sel.value; S.seguimiento = false; dibujarForm(); calcular(); });
-      var cont = [campo(L.zona, sel)];
-      if (S.svc === 'domicilio' && D.domicilio[S.zona] && D.domicilio[S.zona].seguimiento) cont.push(casilla(L.seguimiento, S.seguimiento, function (v) { S.seguimiento = v; calcular(); }));
-      formulario.appendChild(paso(n++, L.paso[1], cont));
+      var cajaSeg = h('div');
+      var ponerSeguimiento = function () {
+        cajaSeg.innerHTML = '';
+        if (S.svc === 'domicilio' && D.domicilio[S.zona] && D.domicilio[S.zona].seguimiento) cajaSeg.appendChild(casilla(L.seguimiento, S.seguimiento, function (v) { S.seguimiento = v; calcular(); }));
+      };
+      // La lista no se vuelve a dibujar: en Windows cada flecha del teclado avisa del cambio y se perdía el lugar.
+      sel.addEventListener('change', function () { S.zona = sel.value; S.seguimiento = false; ponerSeguimiento(); calcular(); });
+      ponerSeguimiento();
+      formulario.appendChild(paso(n++, L.paso[1], [campo(L.zona, sel), cajaSeg]));
     }
     var fecha = h('input', { type: 'date', class: 'pl-input', min: S.svc === 'consultorio' ? diaSig(hoy()) : hoy(), max: ULTIMA, value: S.fecha, 'aria-label': L.fecha });
     var hora = S.svc === 'consultorio' ? h('select', { class: 'pl-select', 'aria-label': L.hora })
       : h('input', { type: 'time', class: 'pl-input', step: 900, value: S.hora, 'aria-label': L.hora });
+    if (fecha.type !== 'date') { fecha.placeholder = L.ejFecha; fecha.value = S.fecha ? fechaCorta(S.fecha) : ''; }
+    if (S.svc !== 'consultorio' && hora.type !== 'time') hora.placeholder = L.ejHora;
     function ponerHoras() {  // consultorio: las horas dependen de la fecha y del tipo de consulta
       if (S.svc !== 'consultorio') return;
-      var horas = S.fecha ? horasConsultorio(S.fecha, S.tipo) : [];
+      // Solo hay horas si ese día se puede; si no, se explica por qué. La primera vez tiene un solo horario por día: queda puesto.
+      var libre = S.fecha && cotizar({ svc: S.svc, sede: S.sede, tipo: S.tipo, fecha: S.fecha, hora: '' }).error === L.faltaHora;
+      var horas = libre ? horasConsultorio(S.fecha, S.tipo) : [];
+      if (horas.length === 1) S.hora = horas[0];
       hora.innerHTML = '';
       hora.appendChild(h('option', { value: '', text: '—' }));
       horas.forEach(function (x) { hora.appendChild(h('option', { value: x, selected: x === S.hora, text: rotuloHora(x) })); });
@@ -504,19 +568,18 @@
     // El calendario del iPhone avisa del cambio desde que se abre. Por eso aquí no se vuelve a dibujar el formulario
     // ni se pasa solo a la hora: eso cerraba el calendario y dejaba puesta la hora actual sin que nadie la eligiera.
     fecha.addEventListener('change', function () {
-      var v = fecha.value;
-      if (v && +v.slice(0, 4) < 1000) return;  // año a medio escribir con el teclado (p. ej. 0002)
-      S.fecha = v; if (S.svc === 'consultorio') S.hora = '';
+      var v = leeFecha(fecha);
+      S.fecha = v && +v.slice(0, 4) < 1000 ? '' : v;  // año a medio escribir con el teclado (p. ej. 0002): todavía no hay fecha
+      if (S.svc === 'consultorio') S.hora = '';
       ponerHoras(); calcular();
     });
-    hora.addEventListener('change', function () { S.hora = hora.value; calcular(); });
-    var avisoFechas = bloqueadasTexto(S.svc), contCuando = [h('div', { class: 'pl-row' }, [campo(L.fecha, conPista(fecha)), campo(L.hora, S.svc === 'consultorio' ? hora : conPista(hora))])];
+    hora.addEventListener('change', function () { S.hora = leeHora(hora); calcular(); });
+    avisoFecha = h('p', { class: 'pl-aviso', hidden: true });
+    var avisoFechas = bloqueadasTexto(S.svc), contCuando = [h('div', { class: 'pl-row' }, [campo(L.fecha, conPista(fecha)), campo(L.hora, S.svc === 'consultorio' ? hora : conPista(hora))]), avisoFecha];
     if (avisoFechas) contCuando.push(h('p', { class: 'pl-note pl-bloqueadas', text: avisoFechas }));
     formulario.appendChild(paso(n++, L.paso[2], contCuando));
     var extras = [];
-    if (S.svc === 'domicilio') extras.push(casilla(L.conocido, S.conocido, function (v) { S.conocido = v; dibujarForm(); calcular(); }, L.conocidoNota));
-    if (S.svc === 'hotel' || S.svc === 'domicilio') {
-    }
+    if (S.svc === 'domicilio') extras.push(casilla(L.conocido, S.conocido, function (v) { S.conocido = v; redibujar(); }, L.conocidoNota));
     extras.push(casilla(L.asistente, S.asistente, function (v) { S.asistente = v; calcular(); }));
     if (extras.length) formulario.appendChild(paso(n++, L.paso[3], extras));
   }
@@ -525,9 +588,14 @@
   function calcular() {
     var r = cotizar(S);
     resultado.innerHTML = '';
+    voz.textContent = r.error || L.total + ': ' + mxn(r.total);
+    if (avisoFecha) {
+      var porFecha = !!r.error && !!S.fecha && [L.faltaHora, L.zonaOtra].indexOf(r.error) < 0;
+      avisoFecha.textContent = porFecha ? r.error : ''; avisoFecha.hidden = !porFecha;
+    }
     if (r.error) {
       resultado.appendChild(h('p', { class: 'pl-empty', text: r.error }));
-      if (r.error === L.domFuera) resultado.appendChild(casilla(L.conocido, S.conocido, function (v) { S.conocido = v; dibujarForm(); calcular(); }, L.conocidoNota));  // calcular igual si ya es paciente
+      if (r.error === L.domFuera) resultado.appendChild(casilla(L.conocido, S.conocido, function (v) { S.conocido = v; dibujarForm(); calcular(); enfoca(resultado); }, L.conocidoNota));  // calcular igual si ya es paciente
       if (r.error === L.zonaOtra || r.error === L.fueraAnio) resultado.appendChild(botonWA(mensaje(null)));
       totalEl.dataset.valor = 0;
       return;
@@ -557,7 +625,7 @@
     var partes = [hotel ? L.waHotelHola : L.waHola + ': ' + (S.svc ? L.svc[S.svc] : '')];
     if (S.svc === 'consultorio') partes.push(S.sede + ' (' + (S.tipo === 'subsecuente' ? L.subsecuente : L.primera) + ')');
     else if (S.zona && S.zona !== 'otra') partes.push(S.zona);
-    if (S.fecha && S.hora) partes.push(fechaBonita(S.fecha) + ' ' + S.hora + (r && r.horario && nombraHorario(r) ? ' (' + L.horario[r.horario.n] + ')' : ''));
+    if (S.fecha && S.hora) partes.push(fechaLarga(S.fecha) + ', ' + S.hora + (r && r.horario && nombraHorario(r) ? ' (' + L.horario[r.horario.n] + ')' : ''));
     if (S.svc === 'domicilio' && S.seguimiento) partes.push(L.seguimiento);
     if (S.svc === 'domicilio' && S.conocido) partes.push(L.conocido);
     if (S.asistente) partes.push(L.linea.asis + notaAsis(S, r && r.horario));
@@ -583,6 +651,15 @@
   P1.appendChild(barra); P1.appendChild(guia);
   var respuestas = {};
   function avance(n) { barra.firstChild.style.width = Math.round(n / pasos * 100) + '%'; }
+  var guiaLista = false;  // al cargar la página no se mueve nada
+  // En celular, después de la lista de signos (que es larga), lo siguiente quedaba arriba, fuera de la pantalla: incluso el aviso de llamar al 911.
+  function mostrarGuia() {
+    entrar(guia);
+    if (!guiaLista) return;
+    aLaVista(guia);
+    var t = guia.querySelector('.pl-q, .pl-alert-t, .pl-reco-t');
+    if (t) { t.setAttribute('tabindex', '-1'); enfoca(t); }
+  }
   function opcionesGuia(titulo, opciones, alElegir, atras) {
     guia.innerHTML = '';
     guia.appendChild(h('h3', { class: 'pl-q', text: titulo }));
@@ -590,7 +667,7 @@
     opciones.forEach(function (o, i) { g.appendChild(h('button', { type: 'button', class: 'pl-option', text: o, onclick: function () { alElegir(i); } })); });
     guia.appendChild(g);
     if (atras) guia.appendChild(h('button', { type: 'button', class: 'pl-back', text: '← ' + G.atras, onclick: atras }));
-    entrar(guia);
+    mostrarGuia();
   }
   function guiaAlarma() {
     avance(0); respuestas = {};
@@ -603,7 +680,7 @@
     guia.appendChild(caja);
     var seguir = h('button', { type: 'button', class: 'hero-cta', text: G.ninguno, onclick: function () { marcadas.some(Boolean) ? guiaUrgencia() : guiaQuien(); } });
     guia.appendChild(h('div', { class: 'pl-actions' }, [seguir]));
-    entrar(guia);
+    mostrarGuia();
   }
   function guiaUrgencia() {
     avance(4);
@@ -613,7 +690,7 @@
       h('div', { class: 'pl-actions' }, [h('a', { class: 'hero-cta pl-911', href: 'tel:911', text: '911' }), h('a', { class: 'hero-cta ghost', href: URGENCIAS, text: G.urgLink })])
     ]));
     guia.appendChild(h('button', { type: 'button', class: 'pl-back', text: '← ' + L.reiniciar, onclick: guiaAlarma }));
-    entrar(guia);
+    mostrarGuia();
   }
   function guiaQuien() {
     avance(1);
@@ -624,7 +701,7 @@
         guia.innerHTML = '';
         guia.appendChild(h('div', { class: 'pl-alert pl-alert-soft' }, [h('p', { class: 'pl-alert-t', text: G.noT }), h('p', { text: G.noS })]));
         guia.appendChild(h('button', { type: 'button', class: 'pl-back', text: '← ' + L.reiniciar, onclick: guiaAlarma }));
-        entrar(guia);
+        mostrarGuia();
       } else guiaDonde();
     }, guiaAlarma);
   }
@@ -647,29 +724,30 @@
     if (respuestas.menor) tarjeta.appendChild(h('p', { class: 'pl-note', text: G.menor }));
     if (lang === 'fr') tarjeta.appendChild(h('p', { class: 'pl-note', text: G.frances }));
     var acciones = h('div', { class: 'pl-actions' }, [
-      h('button', { type: 'button', class: 'hero-cta', text: G.calcular, onclick: function () { S.svc = svc; S.zona = zonaPara(svc); S.hora = ''; dibujarForm(); calcular(); lServicio = svc; dibujarLista(); abrir(0); } }),
+      h('button', { type: 'button', class: 'hero-cta', text: G.calcular, onclick: function () { S.svc = svc; S.zona = zonaPara(svc); S.hora = ''; dibujarForm(); calcular(); lServicio = svc; dibujarLista(); abrir(0); aLaVista(raiz); enfoca(lista.querySelector('.pl-tab')); } }),
       svc === 'hotel' ? null : h('a', { class: 'hero-cta ghost', href: 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(L.waHola + ': ' + L.svc[svc] + '. ' + L.waCierre), target: '_blank', rel: 'noopener', text: L.wa })
     ].filter(Boolean));
     tarjeta.appendChild(acciones);
     guia.appendChild(tarjeta);
     guia.appendChild(h('button', { type: 'button', class: 'pl-back', text: '← ' + L.reiniciar, onclick: guiaAlarma }));
-    entrar(guia);
+    mostrarGuia();
   }
-  guiaAlarma();
+  guiaAlarma(); guiaLista = true;
 
   /* ── lista de preparación ─────────────────── */
   var P2 = paneles[2], LL = L.l, CLAVE = 'planear-lista-v1';
   var guardado = {};
   try { guardado = JSON.parse(localStorage.getItem(CLAVE) || '{}'); } catch (e) { guardado = {}; }
-  var lServicio = guardado._svc || 'consultorio';
+  if (!guardado || typeof guardado !== 'object') guardado = {};
+  var lServicio = L.svc[guardado._svc] ? guardado._svc : 'consultorio';
   var lFrances = !!guardado._fr;
   var cajaLista = h('div', { class: 'pl-list' });
   P2.appendChild(cajaLista);
   function guardar() { try { guardado._svc = lServicio; guardado._fr = lFrances; localStorage.setItem(CLAVE, JSON.stringify(guardado)); } catch (e) { /* sin almacenamiento */ } }
   function dibujarLista() {
     cajaLista.innerHTML = '';
-    cajaLista.appendChild(campo(LL.servicio, chips(LL.servicio, ['consultorio', 'hotel', 'domicilio', 'teleconsulta'].map(function (k) { return { v: k, t: L.svc[k] }; }), lServicio, function (v) { lServicio = v; guardar(); dibujarLista(); })));
-    cajaLista.appendChild(casilla(LL.frances, lFrances, function (v) { lFrances = v; guardar(); dibujarLista(); }));
+    cajaLista.appendChild(campo(LL.servicio, chips(LL.servicio, ['consultorio', 'hotel', 'domicilio', 'teleconsulta'].map(function (k) { return { v: k, t: L.svc[k] }; }), lServicio, function (v) { lServicio = v; guardar(); sinPerderFoco(cajaLista, dibujarLista); })));
+    cajaLista.appendChild(casilla(LL.frances, lFrances, function (v) { lFrances = v; guardar(); sinPerderFoco(cajaLista, dibujarLista); }));
     var items = LL.comun.concat(LL[lServicio]);
     var conFr = lFrances;
     if (conFr) items = items.concat([LL.fr]);
@@ -707,11 +785,12 @@
         });
       } }), aviso
     ]));
-    cajaLista.appendChild(h('button', { type: 'button', class: 'pl-back', text: LL.borrar, onclick: function () { items.forEach(function (it) { delete guardado[lServicio + ':' + it[0]]; }); guardar(); dibujarLista(); } }));
+    cajaLista.appendChild(h('button', { type: 'button', class: 'pl-back', text: LL.borrar, onclick: function () { items.forEach(function (it) { delete guardado[lServicio + ':' + it[0]]; }); guardar(); sinPerderFoco(cajaLista, dibujarLista); } }));
     actualizar();
   }
   dibujarLista();
   requestAnimationFrame(moverIndicador);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moverIndicador);  // la letra propia cambia el ancho de las pestañas
 
   /* ── buscador de preguntas frecuentes ────── */
   (function () {

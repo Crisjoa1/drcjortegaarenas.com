@@ -369,6 +369,27 @@ def base_css():
     return src[src.index('<style>') + len('<style>'):src.index('</style>')].strip('\n') + '\n'
 
 
+def acomodos_letra(css):
+    """Copia las reglas de pantallas angostas (@media max-width, hasta 600 px) con la clase aN delante.
+
+    nav.html pone esas clases cuando la letra está agrandada pero la pantalla no. Así se usan los mismos
+    acomodos, ya probados, sin escribirlos dos veces.
+    """
+    css = css.split('@supports not (aspect-ratio:1)')[0]  # lo de equipos viejos no se copia
+    reglas = []
+    for m in re.finditer(r'@media\(max-width:([\d.]+)em\)\s*\{', css):
+        ancho, i, abiertas = round(float(m.group(1)) * 16), m.end(), 1
+        while abiertas:
+            abiertas += {'{': 1, '}': -1}.get(css[i], 0)
+            i += 1
+        if ancho > 600:
+            continue
+        cuerpo = re.sub(r'/\*.*?\*/', '', css[m.end():i - 1], flags=re.S)
+        for selectores, valores in re.findall(r'([^{}]+)\{([^{}]*)\}', cuerpo):
+            reglas.append('  ' + ', '.join(f'.a{ancho} {s.strip()}' for s in selectores.split(',')) + ' { ' + ' '.join(valores.split()) + ' }')
+    return '\n'.join(reglas)
+
+
 def hotel_card():
     """La tarjeta de hoteles de plantilla.html: la única fuente de las tarifas."""
     card = BeautifulSoup(main_template(), 'html.parser').select_one('[data-tarifas-hotel]')
@@ -550,6 +571,10 @@ def render(page, lang):
     for mark, fill in fills.items():
         if mark in src:
             src = src.replace(mark, fill())
+    if 'id="nav-links"' in src:  # letra agrandada: las reglas de pantallas angostas, también como clases (ver nav.html)
+        hoja = re.search(r'(?<!<noscript>)<style>(.*?)</style>', src, re.S)
+        i, extra = hoja.end(1), acomodos_letra(hoja.group(1))
+        src = src[:i] + '  /* Copia automática (build.py) de los acomodos de pantallas angostas, para letra agrandada. */\n' + extra + '\n' + src[i:]
     soup = BeautifulSoup(src, 'html.parser')
     soup.html['lang'] = meta[lang]['html_lang']
     tarjeta0 = soup.select_one('.schedule-card h3')

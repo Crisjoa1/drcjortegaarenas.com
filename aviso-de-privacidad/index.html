@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
 <title>Aviso de Privacidad — Dr. Cristóbal J. Ortega Arenas</title>
 <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -14,8 +15,9 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
   :root{ color-scheme:dark; --black:#0a0a0a; --card:#181818; --white:#fff; --offwhite:#f2efe9; --silver:#aeaaa4; --muted:#8f8a85; --border:rgba(255,255,255,0.09); --border-hi:rgba(255,255,255,0.18); --accent:#cec8c0; }
+  @supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--black);color:var(--offwhite);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.8;}
+  body{background:var(--black);color:var(--offwhite);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.8;overflow-wrap:break-word;}
   nav{position:sticky;top:0;z-index:100;padding:15px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,0.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}
   .brand{font-family:'Bodoni Moda',serif;font-size:1.05rem;color:var(--white);text-decoration:none;letter-spacing:-0.01em;line-height:1.3;}
   .brand span{display:block;font-family:'DM Sans',sans-serif;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
@@ -34,7 +36,7 @@
   .note{border:1px solid var(--border);border-left:2px solid var(--accent);background:rgba(255,255,255,0.025);padding:18px 22px;margin:22px 0;font-size:0.9rem;color:var(--silver);}
   .back{display:inline-block;margin-top:28px;padding:12px 0;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--silver);text-decoration:none;}
   .back:hover{color:var(--white);}
-  @media(max-width:600px){ nav{padding:13px 18px;} .wrap{padding:44px 18px 70px;} }
+  @media(max-width:37.5em){ nav{padding:13px 18px;} .wrap{padding:44px 18px 70px;} }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LN7Z5TM576"></script>
@@ -127,6 +129,6 @@
   <p style="margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-size:0.8rem;color:var(--muted);line-height:1.75"><strong>Atención desde los 12 años; los menores de 18 vienen con madre, padre o tutor. No se atiende a personas embarazadas.</strong> No es un servicio de urgencias: ante una emergencia, llame al 911.<br>Aviso de publicidad COFEPRIS: <strong>2515192002A00033</strong> · Dr. Cristóbal J. Ortega Arenas · Cédula Profesional 14848636 · Medicina General · CDMX, México</p>
 </main>
 
-<script src="/assets/aviso-cookies.js?v=20261226" defer></script>
+<script src="/assets/aviso-cookies.js?v=20261226b" defer></script>
 </body>
 </html>

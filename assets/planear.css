@@ -1,8 +1,10 @@
 /* Planee su consulta (portada). Usa las variables de color de la web: negro y plata, sin dorado. */
-.planear { position:relative; border:1px solid var(--border); background:linear-gradient(160deg,rgba(255,255,255,0.035),rgba(255,255,255,0) 45%),var(--card); padding:0; overflow:hidden; }
+.planear { position:relative; border:1px solid var(--border); background:linear-gradient(160deg,rgba(255,255,255,0.035),rgba(255,255,255,0) 45%),var(--card); padding:0; overflow:hidden; overflow:clip; }  /* clip: con hidden no servía «sticky» y el total se quedaba arriba, fuera de la pantalla */
 .planear::before { content:''; position:absolute; top:-40%; right:-10%; width:520px; height:520px; background:radial-gradient(closest-side,rgba(206,200,192,0.10),transparent); pointer-events:none; animation:plFlota 14s ease-in-out infinite alternate; }
 @keyframes plFlota { from { transform:translate(0,0); } to { transform:translate(-120px,80px); } }
-.planear noscript p { padding:28px; color:var(--silver); }
+.pl-respaldo { padding:28px; color:var(--silver); line-height:1.7; }  /* se ve mientras carga, o si no cargó */
+.pl-voz { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0; }
+.pl-result:focus, .pl-q:focus, .pl-alert-t:focus, .pl-reco-t:focus { outline:none; }  /* reciben el foco solo para el lector de pantalla */
 
 .pl-tabs { position:relative; display:flex; border-bottom:1px solid var(--border); overflow-x:auto; scrollbar-width:none; }
 .pl-tabs::-webkit-scrollbar { display:none; }
@@ -22,7 +24,7 @@
 .pl-field { margin-bottom:14px; min-width:0; }
 .pl-label { font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--silver); margin-bottom:8px; }
 .pl-note { font-size:0.8rem; color:var(--muted); line-height:1.7; margin-top:6px; }
-.pl-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.pl-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; }
 
 .pl-chips { display:flex; flex-wrap:wrap; gap:8px; }
 .pl-chips-desc { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -46,9 +48,12 @@
 .pl-mudo .pl-input::-webkit-date-and-time-value { text-align:left; margin:0; }
 .pl-mudo .pl-pista[data-vacio="si"]::after { content:attr(data-pista); position:absolute; left:15px; top:0; height:50px; line-height:50px; color:var(--silver); pointer-events:none; }
 
+.pl-aviso { display:none; font-size:0.86rem; line-height:1.65; color:var(--offwhite); border-left:2px solid var(--accent); padding:2px 0 2px 14px; margin:4px 0 14px; }  /* por qué no se puede ese día, junto a la fecha; en dos columnas ya se ve al lado */
+.pl-aviso[hidden] { display:none !important; }
+
 .pl-check { display:flex; gap:12px; align-items:flex-start; padding:10px 0; }
-.pl-check input { appearance:none; -webkit-appearance:none; flex:none; width:20px; height:20px; margin-top:2px; border:1px solid var(--border-hi); background:var(--black); cursor:pointer; display:grid; place-items:center; transition:background .2s, border-color .2s, transform .2s; }
-.pl-check input::after { content:''; width:10px; height:6px; border-left:2px solid var(--black); border-bottom:2px solid var(--black); transform:rotate(-45deg) scale(0); transition:transform .2s; margin-top:-3px; }
+.pl-check input { appearance:none; -webkit-appearance:none; flex:none; width:24px; height:24px; margin-top:-1px; border:1px solid var(--border-hi); background:var(--black); cursor:pointer; display:grid; place-items:center; transition:background .2s, border-color .2s, transform .2s; }
+.pl-check input::after { content:''; width:12px; height:7px; border-left:2px solid var(--black); border-bottom:2px solid var(--black); transform:rotate(-45deg) scale(0); transition:transform .2s; margin-top:-3px; }
 .pl-check input:checked { background:var(--offwhite); border-color:var(--offwhite); transform:scale(1.06); }
 .pl-check input:checked::after { transform:rotate(-45deg) scale(1); }
 .pl-check input:focus-visible { outline:1px solid var(--offwhite); outline-offset:3px; }
@@ -118,27 +123,38 @@
 .hero-cta.pl-cta-planear::after { content:''; position:absolute; top:0; left:-60%; width:40%; height:100%; background:linear-gradient(100deg,transparent,rgba(255,255,255,0.35),transparent); animation:plBrillo 3.6s ease-in-out 1.5s infinite; }
 @keyframes plBrillo { 0% { left:-60%; } 35%,100% { left:130%; } }
 
-@media(max-width:900px){
-  .pl-cot { grid-template-columns:1fr; }
+@media(max-width:56.25em){
+  .pl-cot { grid-template-columns:minmax(0,1fr); }
   .pl-result { position:static; }
-  .pl-alarms { grid-template-columns:1fr; }
+  .pl-alarms { grid-template-columns:minmax(0,1fr); }
+  .pl-aviso { display:block; }
 }
-@media(max-width:600px){
+@media(min-width:56.3125em){  /* dos columnas: el total acompaña al bajar; se perdía de vista justo al elegir la hora */
+  .pl-cot > .pl-result .pl-total { position:sticky; top:68px; z-index:1; margin:0 -26px; padding:12px 26px 8px; background:#111; }
+}
+@media(max-width:37.5em){
   .pl-panel { padding:26px 18px 30px; }
   .pl-progress { margin:-26px -18px 24px; }
-  .pl-chips-desc { grid-template-columns:1fr; }
-  .pl-row { grid-template-columns:1fr; }
+  .pl-chips-desc { grid-template-columns:minmax(0,1fr); }
+  .pl-row { grid-template-columns:minmax(0,1fr); }
   /* las tres pestañas a la vista: la tercera quedaba fuera de la pantalla */
   .pl-tabs { align-items:stretch; overflow-x:visible; }
   .pl-tab { flex:1 1 0; min-width:min-content; padding:14px 7px; letter-spacing:0.03em; line-height:1.35; white-space:normal; }
   .pl-result { padding:20px; }
 }
-@media(max-width:319px){  /* zoom o letra agrandada: una pestaña por renglón, para que no se encimen */
+@media(max-width:19.9375em){  /* zoom o letra agrandada: una pestaña por renglón, para que no se encimen */
   .pl-tabs { flex-wrap:wrap; }
   .pl-tab { flex:1 0 100%; padding:12px 14px; }
   .pl-tab[aria-selected="true"] { box-shadow:inset 3px 0 0 var(--white); }
   .pl-tab-ind { display:none; }
+  .pl-lines div { flex-wrap:wrap; gap:2px 14px; }
 }
+/* Lo mismo con la letra agrandada (clase que pone nav.html). */
+.a319 .pl-tabs { flex-wrap:wrap; }
+.a319 .pl-tab { flex:1 0 100%; padding:12px 14px; }
+.a319 .pl-tab[aria-selected="true"] { box-shadow:inset 3px 0 0 var(--white); }
+.a319 .pl-tab-ind { display:none; }
+.a319 .pl-lines div { flex-wrap:wrap; gap:2px 14px; }
 @media (forced-colors: active){  /* alto contraste de Windows: ahí se pierden los fondos y no se veía qué estaba elegido */
   .pl-chip[aria-checked="true"], .pl-tab[aria-selected="true"] { outline:3px solid Highlight; outline-offset:-3px; }
 }
@@ -155,9 +171,11 @@
 
 /* Calculadora dentro de una columna de texto (página de hidratación IV): una sola columna */
 .pl-incrustado { margin:36px 0 8px; }
-.pl-incrustado .pl-cot { grid-template-columns:1fr; gap:24px; }
+.pl-incrustado .pl-cot { grid-template-columns:minmax(0,1fr); gap:24px; }
 .pl-incrustado .pl-result { position:static; min-height:0; }
-@media(min-width:601px){ .pl-incrustado .pl-tab { padding:18px 16px; } }
+.pl-incrustado .pl-cot > .pl-result .pl-total { position:static; margin:0; padding:10px 0 4px; background:none; }
+.pl-incrustado .pl-aviso { display:block; }
+@media(min-width:37.5625em){ .pl-incrustado .pl-tab { padding:18px 16px; } }
 @supports not (aspect-ratio:1) {  /* equipos de 2020 o antes: no entienden «gap» en filas */
   .pl-chips > *, .pl-actions > * { margin:0 8px 8px 0; }
   .pl-step-n, .pl-check input { margin-right:12px; }

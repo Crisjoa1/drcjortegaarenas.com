@@ -1,3 +1,26 @@
+<script>
+/* Letra agrandada en el teléfono (navegador dentro de Instagram o Facebook, Samsung Internet): crece la letra pero no la pantalla, y se cortaban precios.
+   Se mide cuánto creció y se usan los acomodos de un celular más angosto: las clases aN, que build.py copia de las reglas @media(max-width). */
+(function(){
+  var d = document, h = d.documentElement, ancho = 0;
+  function medir(){
+    if (h.clientWidth === ancho) return;
+    ancho = h.clientWidth;
+    try {
+      var s = d.createElement('span'), c = d.createElement('canvas').getContext('2d');
+      s.textContent = '0000000000';
+      s.style.cssText = 'position:absolute;top:0;left:0;visibility:hidden;white-space:nowrap;font:20px monospace';
+      c.font = '20px monospace';
+      d.body.appendChild(s);
+      var z = s.getBoundingClientRect().width / c.measureText(s.textContent).width;
+      d.body.removeChild(s);
+      [600, 430, 400, 360, 350, 340, 319].forEach(function(n){ h.classList[z > 1.08 && ancho / z <= n ? 'add' : 'remove']('a' + n); });
+    } catch (e) { /* no se pudo medir: se queda el acomodo normal */ }
+  }
+  medir();
+  window.addEventListener('resize', medir);
+})();
+</script>
 <!-- ══ NAV (compartido: _tools/parciales/nav.html) ══ -->
 <nav>
   <a href="/" data-href-en="/en/" data-href-fr="/fr/" class="nav-logo-wrap" style="text-decoration:none;">

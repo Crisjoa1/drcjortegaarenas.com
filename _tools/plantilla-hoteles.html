@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
 <!--HEAD_META-->
 <link rel="preload" href="/assets/fonts/bodoni-moda-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/planear.css?v=20261226b">
+<link rel="stylesheet" href="/assets/planear.css?v=20261226c">
 <style>
 <!--BASE_CSS-->
   /* ── Página para hoteles ─────────────────── */
@@ -23,7 +24,7 @@
   .pdf-card p { max-width:560px; }
   .footer-links { display:flex; gap:16px; flex-wrap:wrap; }
   .footer-links a { color:var(--silver); text-decoration:none; }
-  @media(max-width:900px){
+  @media(max-width:56.25em){
     .hotel-prices { padding:24px 18px; }
     .page-hero .hero-ctas { flex-direction:column; align-items:stretch; }
     .page-hero .hero-cta { padding:15px 20px; }
@@ -118,9 +119,9 @@
     <h2 class="section-title" data-es="Calcule el costo <em>de la visita</em>" data-en="Estimate the cost <em>of the visit</em>" data-fr="Estimez le coût <em>de la visite</em>"></h2>
     <p class="section-subtitle" data-es="Elija la zona, el día y la hora. El cotizador usa los mismos honorarios publicados; es una estimación y no guarda ningún dato." data-en="Choose the zone, day and time. The estimator uses the same published fees; it is an estimate and does not store any data." data-fr="Choisissez la zone, le jour et l’heure. L’estimation utilise les mêmes honoraires publiés ; elle reste indicative et ne conserve aucune donnée."></p>
   </div>
-  <div class="planear" id="planear-app" data-cotizar="hotel"><noscript><p data-es="Active JavaScript para usar el cotizador, o consulte las tarifas de esta página." data-en="Enable JavaScript to use the estimator, or see the fees on this page." data-fr="Activez JavaScript pour utiliser l’estimation, ou consultez les tarifs de cette page."></p></noscript></div>
+  <div class="planear" id="planear-app" data-cotizar="hotel"><p class="pl-respaldo" data-es="La calculadora se está cargando. Si no aparece, vuelva a cargar la página, consulte las tarifas de esta página o escríbanos por <a href='https://wa.me/525951093969' target='_blank' rel='noopener' class='text-link'>WhatsApp</a>." data-en="The cost estimator is loading. If it does not appear, reload the page, see the fees on this page or message us on <a href='https://wa.me/525951093969' target='_blank' rel='noopener' class='text-link'>WhatsApp</a>." data-fr="L’estimation est en cours de chargement. Si elle n’apparaît pas, rechargez la page, consultez les tarifs de cette page ou écrivez-nous par <a href='https://wa.me/525951093969' target='_blank' rel='noopener' class='text-link'>WhatsApp</a>."></p></div>
   <script type="application/json" id="planear-datos"><!--PLANEAR_DATOS--></script>
-  <script src="/assets/planear.js?v=20261226b" defer></script>
+  <script src="/assets/planear.js?v=20261226c" defer></script>
 </section>
 
 <div class="sep"></div>

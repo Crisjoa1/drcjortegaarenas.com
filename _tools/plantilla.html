@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
 <!--HEAD_META-->
 <link rel="preload" href="/assets/fonts/bodoni-moda-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/planear.css?v=20261226b">
+<link rel="stylesheet" href="/assets/planear.css?v=20261226c">
 <style>
 /* Bodoni Moda y DM Sans (Google Fonts, licencia SIL OFL 1.1), alojadas en el sitio. */
 @font-face {
@@ -104,7 +105,8 @@
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { background:var(--black); color:var(--offwhite); font-family:'DM Sans',sans-serif; font-weight:300; line-height:1.7; overflow-x:hidden; }
+  @supports (-webkit-touch-callout:none){ html { -webkit-text-size-adjust:100%; } }  /* iPhone y iPad: acostados, Safari agrandaba solo algunos párrafos */
+  body { background:var(--black); color:var(--offwhite); font-family:'DM Sans',sans-serif; font-weight:300; line-height:1.7; overflow-x:hidden; overflow-wrap:break-word; }
 
   /* ── LANG TOGGLE ─────────────────────────── */
   .lang-toggle {
@@ -135,7 +137,7 @@
   .logo-hero { width:clamp(280px,58vw,620px); margin:0 auto; }
   .logo-contact { width:min(340px,80vw); margin:0 auto; }
   .logo-footer { width:240px; }
-  @media(max-width:600px){ .logo-nav { width:100px; } }
+  @media(max-width:37.5em){ .logo-nav { width:100px; } }  /* Los anchos van en «em» (1em = 16 px de fábrica): si la persona agranda la letra de su navegador, la página se acomoda como en una pantalla más angosta. */
   .nav-logo-wrap { flex:none; }  /* que los idiomas y el menú no encojan el logotipo */
   .nav-logo-wrap { --dr-sz:0.58em; --nm-sz:1.05rem; --sb-sz:0.38rem; --dr-ln:28px; color:var(--white); text-decoration:none; }
   .nav-right { display:flex; align-items:center; gap:28px; }
@@ -183,7 +185,7 @@
   .section-header { margin-bottom:52px; }
 
   /* ── PROFILE ─────────────────────────────── */
-  .profile-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start; }
+  .profile-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:start; }
   .profile-text p { font-size:0.8rem; color:var(--silver); line-height:1.95; margin-bottom:18px; }
   .profile-values { margin-top:36px; }
   .profile-values h3 { font-family:'Bodoni Moda',serif; font-size:1.15rem; color:var(--accent); margin-bottom:18px; font-weight:300; }
@@ -202,7 +204,7 @@
   .mission-box p { font-size:0.74rem; color:var(--muted); line-height:1.8; }
 
   /* ── SERVICES ────────────────────────────── */
-  .services-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:2px; }
+  .services-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; }
   .service-card { background:var(--card); border:1px solid var(--border); padding:40px; position:relative; overflow:hidden; transition:border-color 0.3s,background 0.3s; }
   .service-card::before { content:''; position:absolute; top:0; left:0; width:2px; height:0; background:var(--accent); transition:height 0.4s ease; }
   .service-card:hover { border-color:var(--border-hi); background:var(--mid); }
@@ -230,10 +232,10 @@
 
   /* ── IV THERAPY ──────────────────────────── */
   .iv-section { background:var(--charcoal); padding:96px 0; }
-  .iv-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+  .iv-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; }
   .iv-card { border:1px solid var(--border); padding:36px 28px; background:var(--card); transition:transform 0.3s; }
   .iv-card:hover { transform:translateY(-4px); }
-  .iv-cards.iv-single { grid-template-columns:1fr 1.4fr; }
+  .iv-cards.iv-single { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); }
   .iv-card.featured { border-color:var(--border-hi); background:var(--mid); }
   .iv-level { font-size:0.56rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--silver); margin-bottom:7px; }
   .iv-name { font-family:'Bodoni Moda',serif; font-size:1.6rem; color:var(--white); margin-bottom:3px; font-weight:300; line-height:1.05; }
@@ -247,7 +249,7 @@
   .iv-formula { margin-top:44px; border:1px solid var(--border); padding:32px; background:var(--card); }
   .iv-formula h3 { font-family:'Bodoni Moda',serif; font-size:1.2rem; color:var(--accent); margin-bottom:12px; font-weight:300; }
   .iv-formula-eq { font-family:'Bodoni Moda',serif; font-size:0.95rem; color:var(--white); margin-bottom:18px; font-style:italic; line-height:1.55; }
-  .iv-assist-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:14px; }
+  .iv-assist-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; margin-top:14px; }
   .iv-assist-item { border:1px solid var(--border); padding:18px; background:var(--charcoal); }
   .iv-assist-item .sched { color:var(--muted); font-size:0.63rem; margin-bottom:7px; line-height:1.5; }
   .iv-assist-item .fee-val { font-family:'Bodoni Moda',serif; font-size:1.3rem; color:var(--white); }
@@ -261,14 +263,14 @@
   .proc-cat.open .proc-cat-toggle { transform:rotate(45deg); }
   .proc-cat-body { padding:0 30px 22px; background:var(--card); }
   .proc-cat:not(.open) .proc-cat-body { display:none; }
-  .proc-row { display:grid; grid-template-columns:1fr auto; gap:14px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04); align-items:start; }
+  .proc-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04); align-items:start; }
   .proc-row:last-child { border-bottom:none; }
   .proc-name { font-size:0.76rem; color:var(--silver); }
   .proc-note { font-size:0.64rem; color:var(--muted); margin-top:3px; line-height:1.5; }
   .proc-price { font-family:'Bodoni Moda',serif; font-size:1rem; color:var(--white); text-align:right; white-space:nowrap; }
 
   /* ── SCHEDULE ────────────────────────────── */
-  .schedule-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+  .schedule-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; }
   .schedule-card { border:1px solid var(--border); padding:32px; background:var(--card); }
   .schedule-card.unavail { border-color:rgba(180,80,60,0.22); }
   .schedule-type { font-size:0.56rem; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:14px; display:block; }
@@ -286,7 +288,7 @@
   .schedule-list li.range .sdate { color:#c08878; }
 
   /* ── PAYMENT ─────────────────────────────── */
-  .payment-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:2px; }
+  .payment-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; }
   .payment-card { border:1px solid var(--border); padding:32px; background:var(--card); }
   .payment-card h3 { font-family:'Bodoni Moda',serif; font-size:1.15rem; color:var(--accent); margin-bottom:14px; font-weight:300; }
   .payment-card p { font-size:0.74rem; color:var(--muted); line-height:1.85; }
@@ -353,7 +355,7 @@
   }
   .wa-float:hover { border-color:var(--accent); transform:translateY(-2px); background:rgba(32,32,32,0.96); }
   .wa-float svg { width:22px; height:22px; flex-shrink:0; }
-  @media(max-width:600px){
+  @media(max-width:37.5em){
     .wa-float { padding:13px; right:18px; bottom:18px; }
     .wa-float .wa-label { display:none; }
   }
@@ -377,11 +379,11 @@
   /* ── Menú móvil ──────────────────────────── */
   .nav-menu-btn { display:none; background:transparent; border:1px solid var(--border); color:var(--offwhite); width:38px; height:32px; padding:0; cursor:pointer; }
   .nav-menu-btn::before { content:''; display:block; width:16px; height:2px; margin:0 auto; background:currentColor; box-shadow:0 -5px 0 currentColor, 0 5px 0 currentColor; }  /* dibujado: el símbolo de texto depende de las letras de cada equipo */
-  @media(max-width:1440px){ .nav-links { gap:20px; } }
-  @media(max-width:1260px){
+  @media(max-width:90em){ .nav-links { gap:20px; } }
+  @media(max-width:78.75em){
     .nav-menu-btn { display:block; }
     .nav-links { display:none; }
-    .nav-links.open { display:flex; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0; background:rgba(10,10,10,0.98); border-bottom:1px solid var(--border); }
+    .nav-links.open { display:flex; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0; background:rgba(10,10,10,0.98); border-bottom:1px solid var(--border); max-height:calc(100vh - 64px); max-height:calc(100dvh - 64px); overflow-y:auto; overscroll-behavior:contain; }  /* si no cabe, se desliza: con el celular acostado no se alcanzaba «Contacto» */
     .nav-links.open a { margin:0; padding:16px 22px; border-top:1px solid var(--border); font-size:0.72rem; }
     .nav-right { gap:12px; }
   }
@@ -405,7 +407,7 @@
   .nav-cta { font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; padding:9px 18px; background:var(--offwhite); color:var(--black); text-decoration:none; font-weight:500; white-space:nowrap; }
   .nav-cta:hover { background:var(--white); }
   .mobile-bar { display:none; }
-  @media(max-width:900px){
+  @media(max-width:56.25em){
     .nav-cta { display:none; }
     .mobile-bar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:95; gap:1px; background:var(--border-hi); }
     .mobile-bar-btn { flex:1; text-align:center; padding:15px 10px calc(15px + env(safe-area-inset-bottom)); background:rgba(14,14,14,0.97); color:var(--offwhite); text-decoration:none; font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase; }
@@ -453,7 +455,7 @@
   .ref-list { margin:10px 0 0 20px; }
   .ref-list li { font-size:0.85rem; color:var(--muted); line-height:1.6; margin-bottom:8px; }
   .ref-list a { color:var(--silver); }
-  @media(max-width:900px){
+  @media(max-width:56.25em){
     .page-hero { padding:112px 20px 36px; }
     .page-hero .hero-ctas { flex-direction:column; align-items:stretch; }
     .page-body { grid-template-columns:minmax(0,1fr); padding:12px 20px 64px; gap:32px; }
@@ -463,7 +465,7 @@
     .prose td.price-col { white-space:normal; }
     .side-card { position:static; }
   }
-  @media(max-width:400px){  /* Android de 360 px: la columna de festivos se salía y había que deslizar la tabla para verla */
+  @media(max-width:25em){  /* Android de 360 px: la columna de festivos se salía y había que deslizar la tabla para verla */
     .prose th, .prose td { padding-left:4px; padding-right:4px; }
     .prose th:first-child, .prose td:first-child { padding-left:0; }
     .prose th:last-child, .prose td:last-child { padding-right:0; }
@@ -472,7 +474,7 @@
 
 
   /* ── Portada (refresh oct-2026) ──────────── */
-  .hero2 { max-width:1200px; margin:0 auto; padding:136px 48px 48px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:64px; align-items:center; }
+  .hero2 { max-width:1200px; margin:0 auto; padding:136px 48px 48px; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr); gap:64px; align-items:center; }
   .hero2-badge { font-size:0.74rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--silver); margin-bottom:22px; }
   .hero2-h1 { font-family:'Bodoni Moda',serif; font-weight:400; font-size:clamp(2.1rem,4.4vw,3.6rem); line-height:1.08; color:var(--white); margin-bottom:20px; letter-spacing:-0.01em; }
   .hero2-h1 em { font-style:italic; color:var(--accent); }
@@ -490,8 +492,8 @@
   .creds-band { display:flex; justify-content:center; padding:0 48px 24px; }
   .creds-band .hero-creds { animation:none; }
   .text-link { color:var(--offwhite); font-size:0.86rem; letter-spacing:0.04em; text-underline-offset:4px; }
-  .svc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
-  .svc-grid.g2 { grid-template-columns:repeat(2,1fr); }
+  .svc-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; }
+  .svc-grid.g2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .svc-card { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--border); padding:30px 28px; text-decoration:none; transition:background 0.25s, border-color 0.25s; }
   .svc-card:hover { background:var(--mid); border-color:var(--border-hi); }
   .svc-card h2, .svc-card h3 { font-family:'Bodoni Moda',serif; font-weight:400; font-size:1.4rem; color:var(--white); margin-bottom:10px; }
@@ -500,26 +502,26 @@
   .svc-price small { font-family:'DM Sans',sans-serif; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-left:6px; }
   .svc-link { font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-top:14px; }
   .band { max-width:1200px; margin:0 auto 24px; padding:0 48px; }
-  .offer-band { border:1px solid var(--border-hi); background:linear-gradient(135deg,#171717,#0e0e0e); padding:44px 48px; display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:center; }
+  .offer-band { border:1px solid var(--border-hi); background:linear-gradient(135deg,#171717,#0e0e0e); padding:44px 48px; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:48px; align-items:center; }
   .offer-title { font-family:'Bodoni Moda',serif; font-weight:400; font-size:clamp(1.5rem,2.6vw,2.1rem); line-height:1.2; color:var(--white); margin:6px 0 14px; }
   .offer-text { font-size:0.95rem; color:var(--silver); line-height:1.7; }
   .offer-prices { display:flex; gap:32px; flex-wrap:wrap; }
   .offer-price { font-size:0.85rem; color:var(--silver); line-height:1.5; }
   .offer-price strong { display:block; font-family:'Bodoni Moda',serif; font-weight:400; font-size:2.3rem; color:var(--white); }
   .offer-price small { display:block; font-size:0.75rem; color:var(--muted); margin-top:2px; }
-  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+  .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; }
   .step { background:var(--card); border:1px solid var(--border); padding:32px 28px; }
   .step-num { font-family:'Bodoni Moda',serif; font-size:2.2rem; color:var(--muted); display:block; margin-bottom:10px; }
   .step h3 { font-family:'Bodoni Moda',serif; font-weight:400; font-size:1.35rem; color:var(--white); margin-bottom:10px; }
   .step p { font-size:0.95rem; color:var(--silver); line-height:1.7; margin-bottom:12px; }
-  .verify-grid { display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:start; }
+  .verify-grid { display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:64px; align-items:start; }
   .verify-bio { font-size:1rem; color:var(--silver); line-height:1.8; margin-top:18px; }
   .verify-list { list-style:none; border-top:1px solid var(--border); }
   .verify-list li { display:flex; justify-content:space-between; gap:20px; padding:16px 0; border-bottom:1px solid var(--border); font-size:0.9rem; color:var(--muted); }
   .verify-list .v-val { color:var(--offwhite); text-align:right; font-family:'Bodoni Moda',serif; font-size:1rem; }
   .verify-list a { color:var(--offwhite); font-family:'DM Sans',sans-serif; font-size:0.8rem; text-underline-offset:3px; margin-left:6px; }
-  .doc-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
-  .cv-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:2px; margin-top:0; }
+  .doc-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; }
+  .cv-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; margin-top:0; }
   .cv-more { margin-top:48px; }
   .cv-card { background:var(--card); border:1px solid var(--border); padding:30px 32px; }
   .cv-card h3 { font-family:'Bodoni Moda',serif; font-weight:400; font-size:1.25rem; color:var(--white); margin-bottom:16px; }
@@ -542,14 +544,14 @@
   .service-desc, .payment-card p, .proc-note, .iv-goal, .iv-includes li, .price-note, .important-note, .schedule-list li, .section-subtitle { font-size:max(0.875rem, 1em) !important; }
   .price-table td, .price-table th { font-size:max(0.8rem, 1em); }
   .section-subtitle { font-size:1rem !important; line-height:1.7; }
-  @media(max-width:900px){
-    .hero2 { grid-template-columns:1fr; padding:100px 20px 32px; gap:30px; }
+  @media(max-width:56.25em){
+    .hero2 { grid-template-columns:minmax(0,1fr); padding:100px 20px 32px; gap:30px; }
     .hero2-facts li { flex:1 1 50%; padding:12px; font-size:0.74rem; }
     .hero2-facts strong { font-size:1.15rem; }
     .hero2 .hero-ctas { flex-direction:column; align-items:stretch; }
     .hero2-photo { max-width:420px; }
     .creds-band { padding:0 20px 16px; }
-    .svc-grid, .svc-grid.g2, .steps, .doc-cards, .verify-grid, .offer-band, .cv-grid { grid-template-columns:1fr; }
+    .svc-grid, .svc-grid.g2, .steps, .doc-cards, .verify-grid, .offer-band, .cv-grid { grid-template-columns:minmax(0,1fr); }
     .cv-card { padding:24px 20px; }
     .band { padding:0 20px; }
     .offer-band { padding:30px 24px; gap:24px; }
@@ -562,7 +564,14 @@
   @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
   .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.65s ease,transform 0.65s ease; }
   .reveal.visible { opacity:1; transform:translateY(0); }
-  @media print { .reveal { opacity:1; transform:none; } }
+  @media print {  /* en papel: letra negra (salía gris claro) y sin el menú repetido en cada hoja */
+    .reveal { opacity:1; transform:none; }
+    *, *::before, *::after { color:#111 !important; background:transparent !important; box-shadow:none !important; }
+    nav { position:static; padding:0 0 14px; }
+    .nav-right, .mobile-bar, .wa-float, .lang-hint { display:none !important; }
+    .logo-nav, .logo-footer { filter:invert(1); }
+    .hero2, .page-hero { padding-top:20px; min-height:0; }
+  }
   @media (prefers-reduced-motion:reduce) {  /* quien pide menos movimiento en su equipo */
     html { scroll-behavior:auto; }
     .reveal, .hero2 *, .wa-float { transition:none !important; animation:none !important; }
@@ -570,14 +579,14 @@
   }
 
   /* ── RESPONSIVE ──────────────────────────── */
-  @media(max-width:900px){
+  @media(max-width:56.25em){
     nav { padding:13px 18px; }
     .nav-links { display:none; }
     .section,.contact-section { padding:68px 20px; }
     .section-inner { padding:0 20px; }
     .sep,.cofepris-bar { margin:0; padding:14px 20px; }
     .profile-grid,.services-grid,.iv-cards,.iv-assist-grid,.schedule-grid,.payment-grid { grid-template-columns:minmax(0,1fr); }
-    .iv-cards.iv-single { grid-template-columns:1fr; }
+    .iv-cards.iv-single { grid-template-columns:minmax(0,1fr); }
     .hero-creds { flex-direction:column; border:none; }
     .hero-cred { border-right:none; border-bottom:1px solid var(--border); }
     .contact-items { flex-direction:column; }
@@ -610,12 +619,14 @@
   td.t-sub { display:table-cell; }  /* celda de horario: que la línea de la fila no se corte */
   .price-table th { font-size:0.72rem; letter-spacing:0.08em; white-space:nowrap; }
   .price-table th + th, .price-table td + td { padding-left:12px; }
-  @media(max-width:1260px){ .price-table th { white-space:normal; vertical-align:bottom; } }
+  @media(max-width:78.75em){ .price-table th { white-space:normal; vertical-align:bottom; } }
   .lang-hint { left:0; right:0; bottom:auto; display:flex; justify-content:center; align-items:center; gap:14px; padding:10px 16px; border:0; border-bottom:1px solid var(--border-hi); font-size:0.85rem; }
+  .lang-hint { transition:transform .25s ease, visibility .25s; }
+  .lang-hint.lejos { transform:translateY(-110%); visibility:hidden; }  /* se guarda al avanzar: con el menú y los avisos tapaba media pantalla */
   .lang-hint[hidden] { display:none; }
   .lang-hint a { padding:9px 0; color:var(--offwhite); text-underline-offset:3px; }
   .lang-hint button { flex:none; background:none; border:1px solid var(--border-hi); color:var(--silver); width:38px; height:38px; cursor:pointer; font-size:1rem; }
-  @media(max-width:900px){
+  @media(max-width:56.25em){
     .mobile-bar { transform:translateY(110%); transition:transform .25s ease; }
     .mobile-bar.visible { transform:none; }
     .lang-hint { bottom:auto; }
@@ -623,20 +634,20 @@
     .hero2-photo { max-width:none; }
     .hero2-photo img { aspect-ratio:4/3; object-position:50% 38%; }
     .hero2-facts li { font-size:0.8rem; }
-    .creds-band .hero-creds { display:grid; grid-template-columns:1fr 1fr; width:100%; border:1px solid var(--border); }
+    .creds-band .hero-creds { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); width:100%; border:1px solid var(--border); }
     .creds-band .hero-cred { padding:14px 16px; border-bottom:1px solid var(--border); border-right:none; }
     .creds-band .hero-cred:nth-child(odd) { border-right:1px solid var(--border); }
     .creds-band .hero-cred:nth-last-child(-n+2) { border-bottom:none; }
     .hero-cred-value { font-size:0.95rem; }
   }
-  @media(max-width:600px){  /* tarifas en celular: que todas las columnas quepan sin cortarse */
+  @media(max-width:37.5em){  /* tarifas en celular: que todas las columnas quepan sin cortarse */
     .service-card { padding:28px 18px; }
     .price-col { font-size:0.95rem; }
     .price-table th { font-size:0.72rem; letter-spacing:0; white-space:normal; vertical-align:bottom; }
     .price-table th + th, .price-table td + td { padding-left:8px; }
     .price-table td { overflow-wrap:break-word; }
   }
-  @media(max-width:360px){
+  @media(max-width:22.5em){
     .service-card { padding:26px 14px; }
     .payment-card { padding:26px 18px; }
     .payment-card .hero-cta { white-space:normal; }
@@ -644,15 +655,15 @@
     .price-table td { overflow-wrap:anywhere; hyphens:auto; }
     .price-table .price-col { overflow-wrap:normal; hyphens:manual; }
   }
-  @media(max-width:430px){  /* celulares: idiomas y menú más juntos para que el logotipo se lea completo */
+  @media(max-width:26.875em){  /* celulares: idiomas y menú más juntos para que el logotipo se lea completo */
     nav { padding-left:14px; padding-right:14px; }
     .nav-right { gap:8px; }
     .lang-btn { padding:7px 7px; gap:4px; letter-spacing:0.06em; }
     .lang-flag { width:14px; height:10.5px; }
     .nav-menu-btn { width:40px; height:36px; }
   }
-  @media(max-width:350px){ .logo-nav { width:88px; } .lang-btn { padding:7px 5px; } }
-  @media(max-width:340px){  /* tablas de precios en pantallas muy angostas: el nombre arriba y los precios debajo, sin encoger la letra */
+  @media(max-width:21.875em){ .logo-nav { width:88px; } .lang-btn { padding:7px 5px; } }
+  @media(max-width:21.25em){  /* tablas de precios en pantallas muy angostas: el nombre arriba y los precios debajo, sin encoger la letra */
     .price-table, .price-table thead, .price-table tbody, .prose table, .prose thead, .prose tbody { display:block; }
     .price-table tr, .prose tr { display:flex; flex-wrap:wrap; }
     .price-table th, .price-table td, .prose th, .prose td { flex:1 1 20%; min-width:0; }
@@ -660,7 +671,7 @@
     .price-table td + td, .prose td + td { padding-top:0; }
     .price-table th + th, .price-table td + td { padding-left:0; }
   }
-  @media(max-width:319px){  /* zoom o letra agrandada (Accesibilidad de Android): el teléfono pasa a medir de 240 a 310 px y el botón del menú se salía */
+  @media(max-width:19.9375em){  /* zoom o letra agrandada (Accesibilidad de Android): el teléfono pasa a medir de 240 a 310 px y el botón del menú se salía */
     nav { padding-left:10px; padding-right:10px; }
     .nav-right { gap:6px; }
     .logo-nav { width:70px; }
@@ -669,10 +680,12 @@
     .nav-menu-btn { width:36px; }
     .hero2-h1, .page-h1, .section-title { font-size:1.6rem; overflow-wrap:break-word; }
     .mobile-bar-btn { padding-left:2px; padding-right:2px; letter-spacing:0; min-width:0; }
-    body { overflow-wrap:break-word; }
+    .proc-cat-header > * { min-width:0; }
     .creds-band .hero-creds { grid-template-columns:minmax(0,1fr); }
     .creds-band .hero-cred:nth-child(odd) { border-right:none; }
     .creds-band .hero-cred:nth-last-child(2) { border-bottom:1px solid var(--border); }
+    .hero2-facts li { flex-basis:100%; border-right:none; }
+    .hero2-facts li + li { border-top:1px solid var(--border); }
     .verify-list li, .schedule-list li { flex-wrap:wrap; gap:2px 12px; }
     .verify-list li > *, .schedule-list li > *, .payment-grid > * { min-width:0; }
     .verify-list .v-val { text-align:left; overflow-wrap:anywhere; }
@@ -690,6 +703,15 @@
     .proc-row > * { min-width:0; }
     .proc-price { white-space:normal; text-align:left; }
   }
+  @media(max-height:30em) and (max-width:78.75em) and (orientation:landscape){  /* celular acostado: las franjas fijas dejan ver la página y el menú cabe en dos columnas */
+    nav { padding-top:5px; padding-bottom:5px; }
+    .nav-links.open { flex-direction:row; flex-wrap:wrap; max-height:calc(100vh - 48px); max-height:calc(100dvh - 48px); }
+    .nav-links.open a { flex:1 0 50%; box-sizing:border-box; padding:13px 22px; }
+    .mobile-bar-btn { padding-top:10px; padding-bottom:calc(10px + env(safe-area-inset-bottom)); }
+    .lang-hint { padding-top:3px; padding-bottom:3px; }
+    .lang-hint a { padding:5px 0; }
+    .lang-hint button { width:30px; height:30px; }
+  }
   /* Equipos de 2020 o antes (iPhone 5s y 6, iPad viejos): no entienden «gap» en filas y todo salía pegado. */
   @supports not (aspect-ratio:1) {
     .nav-right > * + * { margin-left:14px; }
@@ -701,8 +723,8 @@
     .payment-tag, .social-link, .zone-badge { margin:0 6px 6px 0; }
     .offer-price { margin-right:28px; }
     .doc-list li::before { margin-right:12px; }
-    @media(max-width:900px){ .hero-ctas .hero-cta { margin:0 0 12px; } }
-    @media(max-width:430px){ .nav-right > * + * { margin-left:8px; } .lang-flag { margin-right:3px; } }
+    @media(max-width:56.25em){ .hero-ctas .hero-cta { margin:0 0 12px; } }
+    @media(max-width:26.875em){ .nav-right > * + * { margin-left:8px; } .lang-flag { margin-right:3px; } }
   }
 </style>
 <!--PHYSICIAN_JSONLD-->
@@ -823,10 +845,10 @@
     <p class="section-subtitle" data-es="Tres herramientas rápidas con los honorarios publicados. No sustituyen la valoración médica y no guardan sus datos." data-en="Three quick tools based on the published fees. They do not replace a medical assessment and do not store your data." data-fr="Trois outils rapides basés sur les honoraires publiés. Ils ne remplacent pas l’évaluation médicale et ne conservent pas vos données."></p>
   </div>
   <div class="planear reveal" id="planear-app">
-    <noscript><p data-es="Active JavaScript para usar el cotizador, o consulte las <a href='#tarifas' class='text-link'>tarifas</a>." data-en="Enable JavaScript to use the estimator, or see the <a href='#tarifas' class='text-link'>fees</a>." data-fr="Activez JavaScript pour utiliser l’estimation, ou consultez les <a href='#tarifas' class='text-link'>honoraires</a>."></p></noscript>
+    <p class="pl-respaldo" data-es="La calculadora se está cargando. Si no aparece, vuelva a cargar la página, consulte las <a href='#tarifas' class='text-link'>tarifas</a> o escríbanos por <a href='https://wa.me/525951093969' target='_blank' rel='noopener' class='text-link'>WhatsApp</a>." data-en="The cost estimator is loading. If it does not appear, reload the page, see the <a href='#tarifas' class='text-link'>fees</a> or message us on <a href='https://wa.me/525951093969' target='_blank' rel='noopener' class='text-link'>WhatsApp</a>." data-fr="L’estimation est en cours de chargement. Si elle n’apparaît pas, rechargez la page, consultez les <a href='#tarifas' class='text-link'>honoraires</a> ou écrivez-nous par <a href='https://wa.me/525951093969' target='_blank' rel='noopener' class='text-link'>WhatsApp</a>."></p>
   </div>
   <script type="application/json" id="planear-datos"><!--PLANEAR_DATOS--></script>
-  <script src="/assets/planear.js?v=20261226b" defer></script>
+  <script src="/assets/planear.js?v=20261226c" defer></script>
 </section>
 
 <!-- ══ CÓMO FUNCIONA ════════════════════════ -->
@@ -1358,8 +1380,8 @@
 
   <div class="contact-items">
     <div class="contact-item">
-      <span class="contact-label" data-es="Teléfono / WhatsApp" data-en="Phone / WhatsApp" data-fr="Téléphone / WhatsApp">Teléfono / WhatsApp</span>
-      <a href="tel:+525951093969" class="contact-val">+52&nbsp;595&nbsp;109&nbsp;3969</a>
+      <span class="contact-label" data-es="WhatsApp (solo mensajes)" data-en="WhatsApp (messages only)" data-fr="WhatsApp (messages uniquement)">WhatsApp (solo mensajes)</span>
+      <a href="https://wa.me/525951093969" target="_blank" rel="noopener" class="contact-val">+52&nbsp;595&nbsp;109&nbsp;3969</a>
     </div>
     <div class="contact-item">
       <span class="contact-label" data-es="Correo Electrónico" data-en="Email" data-fr="E-mail">Correo Electrónico</span>
