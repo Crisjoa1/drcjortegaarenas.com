@@ -42,10 +42,10 @@ META = {
     'es': {
         'path': '/',
         'html_lang': 'es-MX',
-        'title': 'Médico general bilingüe en CDMX | Dr. Ortega-Arenas',
+        'title': 'Médico general bilingüe en CDMX | Dr. Ortega Arenas',
         'description': 'Médico general bilingüe en CDMX: visita a su hotel, a domicilio, en consultorio '
                        '(Del Valle, Roma, Polanco) y teleconsulta. Honorarios publicados en MXN.',
-        'og_title': 'Dr. Cristóbal J. Ortega-Arenas — Médico general bilingüe en CDMX',
+        'og_title': 'Dr. Cristóbal J. Ortega Arenas — Médico general bilingüe en CDMX',
         'og_locale': 'es_MX', 'og_alt': 'en_US',
         'crumb_home': 'Inicio',
         'phys_desc': 'Médico general bilingüe (español/inglés) en la Ciudad de México: consultorio, '
@@ -57,7 +57,7 @@ META = {
         'title': 'English-Speaking Doctor in Mexico City | Hotel, Home & Clinic',
         'description': 'English-speaking doctor in Mexico City: hotel visits, house calls, clinics in Polanco, '
                        'Roma and Del Valle, and telemedicine. Fees published in MXN.',
-        'og_title': 'Dr. Cristóbal J. Ortega-Arenas — English-speaking doctor in Mexico City',
+        'og_title': 'Dr. Cristóbal J. Ortega Arenas — English-speaking doctor in Mexico City',
         'og_locale': 'en_US', 'og_alt': 'es_MX',
         'crumb_home': 'Home',
         'phys_desc': 'Bilingual (English/Spanish) general physician in Mexico City: clinic visits, '
@@ -66,10 +66,10 @@ META = {
     'fr': {
         'path': '/fr/',
         'html_lang': 'fr',
-        'title': 'Médecin à Mexico : hôtel, domicile, cabinet | Dr Ortega-Arenas',
+        'title': 'Médecin à Mexico : hôtel, domicile, cabinet | Dr Ortega Arenas',
         'description': 'Médecin généraliste à Mexico, en espagnol ou en anglais : hôtel, domicile, cabinet '
                        'et téléconsultation. Assistante francophone en option.',
-        'og_title': 'Dr Cristóbal J. Ortega-Arenas — Médecin généraliste à Mexico',
+        'og_title': 'Dr Cristóbal J. Ortega Arenas — Médecin généraliste à Mexico',
         'og_locale': 'fr_FR', 'og_alt': 'es_MX',
         'crumb_home': 'Accueil',
         'phys_desc': 'Médecin généraliste à Mexico (consultation en espagnol ou en anglais, assistante francophone '
@@ -84,7 +84,7 @@ META_HOTELES = {
         'title': 'Médico a hotel en CDMX: información para hoteles y concierges',
         'description': 'Visita médica bilingüe para huéspedes en CDMX: cómo solicitarla por WhatsApp, '
                        'horario, tarifas por zona y documentos que recibe el huésped.',
-        'og_title': 'Para hoteles y concierges — Dr. Cristóbal J. Ortega-Arenas',
+        'og_title': 'Para hoteles y concierges — Dr. Cristóbal J. Ortega Arenas',
         'og_locale': 'es_MX', 'og_alt': 'en_US',
         'crumb': 'Para hoteles y concierges', 'home': 'Inicio',
     },
@@ -94,7 +94,7 @@ META_HOTELES = {
         'title': 'Hotel Doctor in Mexico City: Info for Hotels & Concierges',
         'description': 'Bilingual doctor visits for hotel guests in Mexico City: how to request one by WhatsApp, '
                        'hours, fees by area and documents the guest receives.',
-        'og_title': 'For hotels & concierges — Dr. Cristóbal J. Ortega-Arenas',
+        'og_title': 'For hotels & concierges — Dr. Cristóbal J. Ortega Arenas',
         'og_locale': 'en_US', 'og_alt': 'es_MX',
         'crumb': 'For hotels & concierges', 'home': 'Home',
     },
@@ -104,7 +104,7 @@ META_HOTELES = {
         'title': 'Médecin à l’hôtel à Mexico : infos pour hôtels et concierges',
         'description': 'Visite médicale pour vos clients à Mexico : demande par WhatsApp, horaires, '
                        'tarifs selon le quartier et documents remis au client.',
-        'og_title': 'Pour hôtels et concierges — Dr Cristóbal J. Ortega-Arenas',
+        'og_title': 'Pour hôtels et concierges — Dr Cristóbal J. Ortega Arenas',
         'og_locale': 'fr_FR', 'og_alt': 'es_MX',
         'crumb': 'Pour hôtels et concierges', 'home': 'Accueil',
     },
@@ -184,7 +184,7 @@ def clinica(sede):
     direccion = {'@type': 'PostalAddress', 'streetAddress': ', '.join(x for x in (calle, colonia) if x),
                  'addressLocality': alcaldia, 'addressRegion': 'CDMX', 'addressCountry': 'MX'}
     return {'@type': 'MedicalClinic', '@id': f'{SITE}/#consultorio-{sede.lower().replace(" ", "-")}',
-            'name': f'Consultorio {sede} — Dr. Cristóbal J. Ortega-Arenas',
+            'name': f'Consultorio {sede} — Dr. Cristóbal J. Ortega Arenas',
             'telephone': '+52 595 109 3969', 'hasMap': sede_maps(sede),
             'url': SITE + {'Polanco': '/zonas/polanco/', 'Roma': '/zonas/roma-condesa/',
                            'Del Valle': '/zonas/del-valle/'}[sede],
@@ -210,7 +210,7 @@ def head_meta(meta, lang):
     lines = [
         f'<title>{esc(m["title"])}</title>',
         f'<meta name="description" content="{esc(m["description"])}">',
-        '<meta name="author" content="Dr. Cristóbal J. Ortega-Arenas">',
+        '<meta name="author" content="Dr. Cristóbal J. Ortega Arenas">',
         '<meta name="robots" content="index, follow">',
         f'<link rel="canonical" href="{url}">',
         f'<link rel="alternate" hreflang="es" href="{es_url}">',
@@ -221,7 +221,7 @@ def head_meta(meta, lang):
         '<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">',
         '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">',
         '<meta property="og:type" content="website">',
-        '<meta property="og:site_name" content="Dr. Cristóbal J. Ortega-Arenas">',
+        '<meta property="og:site_name" content="Dr. Cristóbal J. Ortega Arenas">',
         f'<meta property="og:title" content="{esc(m["og_title"])}">',
         f'<meta property="og:description" content="{esc(m["description"])}">',
         f'<meta property="og:url" content="{url}">',
@@ -249,8 +249,8 @@ def physician(lang):
         '@context': 'https://schema.org',
         '@type': 'Physician',
         '@id': SITE + '/#medico',
-        'name': 'Dr. Cristóbal J. Ortega-Arenas',
-        'alternateName': 'Cristóbal Jerónimo Ortega-Arenas',
+        'name': 'Dr. Cristóbal J. Ortega Arenas',
+        'alternateName': 'Cristóbal Jerónimo Ortega Arenas',
         'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Universidad Nacional Autónoma de México (UNAM), Facultad de Medicina'},
         'award': 'Premio al Servicio Social «Gustavo Baz Prada» (UNAM), categoría investigación',
         'hasCredential': [
@@ -308,7 +308,7 @@ def offers(lang):
 def medical_page(page, lang):
     """MedicalWebPage para servicios y guías: autor, revisión y fuentes citadas."""
     cfg, m = page['cfg'], page['meta'][lang]
-    medico = {'@type': 'Physician', '@id': SITE + '/#medico', 'name': 'Dr. Cristóbal J. Ortega-Arenas',
+    medico = {'@type': 'Physician', '@id': SITE + '/#medico', 'name': 'Dr. Cristóbal J. Ortega Arenas',
               'url': SITE + META[lang]['path']}
     obj = {
         '@context': 'https://schema.org',
@@ -701,7 +701,7 @@ def build_sitemap():
 
 
 def build_llms():
-    lines = ['# Dr. Cristóbal J. Ortega-Arenas — Médico general bilingüe en Ciudad de México', '',
+    lines = ['# Dr. Cristóbal J. Ortega Arenas — Médico general bilingüe en Ciudad de México', '',
              '> Médico Cirujano (UNAM, cédula profesional 14848636), título homologado en España (2025-17271). '
              'Medicina general ambulatoria en español e inglés: visitas a hotel y a domicilio, siempre con cita, '
              'consultorio (Del Valle, Roma, Polanco), teleconsulta, '
@@ -747,7 +747,7 @@ def build_retiradas():
     for ruta, (lang, destino, titulo, texto, boton) in RETIRADAS.items():
         html = (f'<!doctype html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n'
                 f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-                f'<meta name="robots" content="noindex, follow">\n<title>{titulo} | Dr. Ortega-Arenas</title>\n'
+                f'<meta name="robots" content="noindex, follow">\n<title>{titulo} | Dr. Ortega Arenas</title>\n'
                 f'<link rel="canonical" href="{SITE}{destino}">\n<meta http-equiv="refresh" content="4; url={destino}">\n'
                 f'<style>body{{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 system-ui,sans-serif;'
                 f'display:grid;place-items:center;min-height:100vh;padding:16px}}main{{max-width:520px}}'

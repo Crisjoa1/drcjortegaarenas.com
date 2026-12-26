@@ -13,13 +13,13 @@ Cada archivo `.json` de esta carpeta registra una página. `python3 _tools/build
   ],
   "es": {
     "path": "/hidratacion-intravenosa/",
-    "title": "Hidratación intravenosa en CDMX con valoración médica | Dr. Ortega-Arenas",
+    "title": "Hidratación intravenosa en CDMX con valoración médica | Dr. Ortega Arenas",
     "description": "Hasta ~155 caracteres; responde qué es, dónde y desde cuánto.",
     "crumb": "Hidratación intravenosa"
   },
   "en": {
     "path": "/en/iv-hydration-mexico-city/",
-    "title": "IV Hydration in Mexico City with Medical Assessment | Dr. Ortega-Arenas",
+    "title": "IV Hydration in Mexico City with Medical Assessment | Dr. Ortega Arenas",
     "description": "...",
     "crumb": "IV hydration"
   }
