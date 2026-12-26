@@ -14,47 +14,47 @@
 <style>
   :root{
     --black:#0a0a0a; --charcoal:#141414; --card:#181818; --mid:#1e1e1e;
-    --white:#fff; --offwhite:#f2efe9; --silver:#aeaaa4; --muted:#666260;
+    --white:#fff; --offwhite:#f2efe9; --silver:#aeaaa4; --muted:#8f8a85;
     --border:rgba(255,255,255,0.09); --border-hi:rgba(255,255,255,0.18); --accent:#cec8c0;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   body{background:var(--black);color:var(--offwhite);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;min-height:100vh;}
 
-  nav{position:sticky;top:0;z-index:100;padding:15px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,0.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}
-  .brand{font-family:'Bodoni Moda',serif;font-size:1.05rem;color:var(--white);text-decoration:none;letter-spacing:-0.01em;}
-  .brand span{display:block;font-family:'DM Sans',sans-serif;font-size:0.42rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+  nav{position:sticky;top:0;z-index:100;gap:12px;padding:15px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,0.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}
+  .brand{font-family:'Bodoni Moda',serif;font-size:1.05rem;color:var(--white);text-decoration:none;letter-spacing:-0.01em;line-height:1.3;}
+  .brand span{display:block;font-family:'DM Sans',sans-serif;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
   .lang-toggle{display:flex;gap:0;}
-  .lang-btn{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;padding:5px 12px;border:1px solid var(--border);cursor:pointer;background:transparent;color:var(--muted);transition:all .2s;font-family:'DM Sans',sans-serif;}
+  .lang-btn{font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--border);cursor:pointer;background:transparent;color:var(--muted);transition:all .2s;font-family:'DM Sans',sans-serif;}
   .lang-btn.active{background:var(--white);color:var(--black);border-color:var(--white);}
   .lang-btn:first-child{border-right:none;}
 
   .wrap{max-width:760px;margin:0 auto;padding:72px 24px 90px;}
-  .tag{font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--silver);margin-bottom:12px;}
+  .tag{font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--silver);margin-bottom:12px;}
   h1{font-family:'Bodoni Moda',serif;font-size:clamp(2rem,5vw,3rem);font-weight:300;line-height:1.1;color:var(--white);margin-bottom:16px;}
   h1 em{font-style:italic;color:var(--accent);}
-  .intro{font-size:0.82rem;color:var(--silver);line-height:1.95;max-width:560px;margin-bottom:48px;}
+  .intro{font-size:0.95rem;color:var(--silver);line-height:1.8;max-width:560px;margin-bottom:48px;}
 
   .card{border:1px solid var(--border);background:var(--card);padding:34px 32px;margin-bottom:18px;transition:border-color .3s;}
   .card:hover{border-color:var(--border-hi);}
-  .card-num{font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--silver);margin-bottom:8px;}
+  .card-num{font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--silver);margin-bottom:8px;}
   .card h2{font-family:'Bodoni Moda',serif;font-size:1.5rem;font-weight:300;color:var(--white);margin-bottom:8px;line-height:1.1;}
-  .card p{font-size:0.76rem;color:var(--muted);line-height:1.8;margin-bottom:22px;}
+  .card p{font-size:0.9rem;color:var(--silver);line-height:1.75;margin-bottom:22px;}
   .btn-row{display:flex;gap:12px;flex-wrap:wrap;}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;text-decoration:none;font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;font-weight:500;transition:all .3s;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;text-decoration:none;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;transition:all .3s;}
   .btn-es{background:var(--offwhite);color:var(--black);border:1px solid var(--offwhite);}
   .btn-es:hover{background:transparent;color:var(--offwhite);}
   .btn-en{background:transparent;color:var(--silver);border:1px solid var(--border-hi);}
   .btn-en:hover{border-color:var(--accent);color:var(--white);}
 
-  .note{border:1px solid var(--border);border-left:2px solid var(--accent);background:rgba(255,255,255,0.025);padding:20px 24px;margin-top:30px;font-size:0.74rem;color:var(--silver);line-height:1.85;}
+  .note{border:1px solid var(--border);border-left:2px solid var(--accent);background:rgba(255,255,255,0.025);padding:20px 24px;margin-top:30px;font-size:0.88rem;color:var(--silver);line-height:1.75;}
   .note strong{color:var(--white);font-weight:500;}
-  .back{display:inline-block;margin-top:42px;font-size:0.64rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;}
+  .back{display:inline-block;margin-top:30px;padding:12px 0;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--silver);text-decoration:none;transition:color .3s;}
   .back:hover{color:var(--white);}
 
-  @media(max-width:600px){ nav{padding:13px 18px;} .wrap{padding:50px 18px 70px;} }
+  @media(max-width:600px){ nav{padding:13px 18px;} .lang-btn{padding:9px 9px;letter-spacing:0.08em;} .wrap{padding:50px 18px 70px;} .card{padding:28px 20px;} }
   .btn-fr{background:transparent;color:var(--silver);border:1px solid var(--border-hi);}
   .btn-fr:hover{border-color:var(--accent);color:var(--white);}
-  .pie{margin-top:46px;padding-top:22px;border-top:1px solid var(--border);font-size:0.72rem;color:var(--muted);line-height:1.8;}
+  .pie{margin-top:46px;padding-top:22px;border-top:1px solid var(--border);font-size:0.8rem;color:var(--muted);line-height:1.75;}
   .pie strong{color:var(--silver);font-weight:500;}
 </style>
 <!-- Google tag (gtag.js) -->
@@ -75,7 +75,7 @@
     <button type="button" class="lang-btn" onclick="setLang('fr')">FR</button>
   </div>
 </nav>
-<div class="wrap">
+<main class="wrap">
   <p class="tag" data-es="Antes de su consulta" data-en="Before your appointment" data-fr="Avant votre consultation">Antes de su consulta</p>
   <h1 data-es="Formularios para &lt;em&gt;pacientes&lt;/em&gt;" data-en="Patient &lt;em&gt;forms&lt;/em&gt;" data-fr="Formulaires pour les &lt;em&gt;patients&lt;/em&gt;">Formularios para <em>pacientes</em></h1>
   <p class="intro" data-es="Por favor, llene los siguientes formularios antes de su cita. Elija la versión en su idioma: español, inglés o francés. Solo toma unos minutos y nos permite brindarle una atención segura y personalizada." data-en="Please complete the following forms before your appointment. Choose the version in your language: Spanish, English or French. It only takes a few minutes and allows us to provide safe, personalized care." data-fr="Veuillez remplir les formulaires suivants avant votre rendez-vous. Choisissez la version dans votre langue : espagnol, anglais ou français. Cela ne prend que quelques minutes et nous permet de vous offrir des soins sûrs et personnalisés.">Por favor, llene los siguientes formularios antes de su cita. Elija la versión en su idioma: español, inglés o francés. Solo toma unos minutos y nos permite brindarle una atención segura y personalizada.</p>
@@ -103,11 +103,11 @@
   <div class="note" data-es="&lt;strong&gt;Sus estudios médicos:&lt;/strong&gt; en el cuestionario de salud encontrará un apartado para adjuntar sus análisis, recetas o estudios previos (PDF, Word o foto). Si un médico de su país le indicó algún tratamiento, adjúntelo: se toma en cuenta como antecedente, y el tratamiento lo decide el médico tratante en México después de valorarle. Su información es estrictamente confidencial. Consulte nuestro &lt;a href=&#x27;/aviso-de-privacidad/&#x27; style=&#x27;color:var(--accent)&#x27;&gt;Aviso de Privacidad&lt;/a&gt;." data-en="&lt;strong&gt;Your medical records:&lt;/strong&gt; in the health questionnaire you will find a section to attach your lab results, prescriptions or previous studies (PDF, Word or photo). If a doctor in your home country recommended a treatment, please attach it: it is taken into account as part of your history, and the treating physician in Mexico decides the treatment after assessing you. Your information is strictly confidential. See our &lt;a href=&#x27;/aviso-de-privacidad/&#x27; style=&#x27;color:var(--accent)&#x27;&gt;Privacy Notice&lt;/a&gt; (in Spanish)." data-fr="&lt;strong&gt;Vos documents médicaux :&lt;/strong&gt; dans le questionnaire de santé, une section vous permet de joindre vos analyses, ordonnances ou examens antérieurs (PDF, Word ou photo). Si un médecin de votre pays vous a indiqué un traitement, joignez-le : il est pris en compte comme antécédent, et c’est le médecin traitant au Mexique qui décide du traitement après vous avoir évalué(e). Vos informations sont strictement confidentielles. Consultez notre &lt;a href=&#x27;/aviso-de-privacidad/&#x27; style=&#x27;color:var(--accent)&#x27;&gt;avis de confidentialité&lt;/a&gt; (en espagnol)."><strong>Sus estudios médicos:</strong> en el cuestionario de salud encontrará un apartado para adjuntar sus análisis, recetas o estudios previos (PDF, Word o foto). Si un médico de su país le indicó algún tratamiento, adjúntelo: se toma en cuenta como antecedente, y el tratamiento lo decide el médico tratante en México después de valorarle. Su información es estrictamente confidencial. Consulte nuestro <a href='/aviso-de-privacidad/' style='color:var(--accent)'>Aviso de Privacidad</a>.</div>
   <a class="back" href="/" data-es="← Volver al sitio" data-en="← Back to site" data-fr="← Retour au site">← Volver al sitio</a>
   <p class="pie" data-es="&lt;strong&gt;Atención desde los 12 años; los menores de 18 vienen con madre, padre o tutor. No se atiende a personas embarazadas.&lt;/strong&gt; No es un servicio de urgencias: ante una emergencia, llame al 911.&lt;br&gt;Aviso de publicidad COFEPRIS: &lt;strong&gt;2515192002A00033&lt;/strong&gt; · Dr. Cristóbal J. Ortega Arenas · Cédula Profesional 14848636 · Medicina General · CDMX, México" data-en="&lt;strong&gt;We see patients aged 12 and older; under 18s come with a parent or legal guardian. We do not see pregnant patients.&lt;/strong&gt; Not an emergency service: in an emergency, call 911.&lt;br&gt;COFEPRIS Advertising Notice: &lt;strong&gt;2515192002A00033&lt;/strong&gt; · Dr. Cristóbal J. Ortega Arenas · Professional License (Cédula) 14848636 · General Medicine · Mexico City, Mexico" data-fr="&lt;strong&gt;Consultations dès 12 ans ; les mineurs viennent avec un parent ou un tuteur légal. Nous ne recevons pas les personnes enceintes.&lt;/strong&gt; Ce n’est pas un service d’urgences : en cas d’urgence, appelez le 911.&lt;br&gt;Avis de publicité COFEPRIS : &lt;strong&gt;2515192002A00033&lt;/strong&gt; · Dr Cristóbal J. Ortega Arenas · Licence professionnelle (Cédula) 14848636 · Médecine générale · Mexico, Mexique"><strong>Atención desde los 12 años; los menores de 18 vienen con madre, padre o tutor. No se atiende a personas embarazadas.</strong> No es un servicio de urgencias: ante una emergencia, llame al 911.<br>Aviso de publicidad COFEPRIS: <strong>2515192002A00033</strong> · Dr. Cristóbal J. Ortega Arenas · Cédula Profesional 14848636 · Medicina General · CDMX, México</p>
-</div>
+</main>
 <script>
 function setLang(lang){
   document.documentElement.lang=lang;
-  try{ localStorage.setItem('lang',lang); }catch { /* localStorage no disponible */ }
+  try{ localStorage.setItem('lang',lang); }catch(e) { /* localStorage no disponible */ }
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent.trim().toLowerCase()===lang));
   document.querySelectorAll('[data-es]').forEach(el=>{
     const t=el.getAttribute('data-'+lang);
@@ -117,12 +117,12 @@ function setLang(lang){
 // Idioma: preferencia guardada > idioma del navegador (inglés => EN, francés => FR, resto => ES)
 (function(){
   var saved;
-  try{ saved = localStorage.getItem('lang'); }catch { /* localStorage no disponible */ }
+  try{ saved = localStorage.getItem('lang'); }catch(e) { /* localStorage no disponible */ }
   var nav = (navigator.language||navigator.userLanguage||'es').toLowerCase();
   var lang = saved || (nav.indexOf('en')===0 ? 'en' : nav.indexOf('fr')===0 ? 'fr' : 'es');
   if(lang!=='es') setLang(lang);
 })();
 </script>
-<script src="/assets/aviso-cookies.js?v=20261225" defer></script>
+<script src="/assets/aviso-cookies.js?v=20261226" defer></script>
 </body>
 </html>

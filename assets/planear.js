@@ -18,7 +18,7 @@
       svcDesc: { consultorio: 'Del Valle, Roma o Polanco', hotel: 'En su habitación, con cita', domicilio: 'En su casa, en la Ciudad de México o Texcoco', teleconsulta: 'Por videollamada' },
       paso: ['¿Qué servicio necesita?', '¿Dónde?', '¿Cuándo?', 'Extras'],
       sede: 'Sede', zona: 'Zona', otraZona: 'Otra zona', tipo: 'Tipo de consulta', primera: 'Primera vez', subsecuente: 'Subsecuente',
-      seguimiento: 'Es una consulta de seguimiento', fecha: 'Fecha', hora: 'Hora',
+      seguimiento: 'Es una consulta de seguimiento', fecha: 'Fecha', hora: 'Hora', toque: 'Toque para elegir',
       asistente: 'Asistente de traducción al francés', sinAsistente: 'La asistente de francés no está disponible en esa fecha: la consulta será en español o inglés y no se cobra la asistente.', asistenteNota: 'Apoyo administrativo y de traducción; no realiza actos médicos. Se paga directamente en la consulta. Avise por WhatsApp con anticipación para confirmar su disponibilidad.',
       elija: 'Elija un servicio para ver el costo.', faltaFecha: 'Elija fecha y hora para calcular.', pasada: 'Esa fecha ya pasó. Elija una fecha a partir de hoy.',
       cerrado: 'El consultorio no abre ese día. Horario: lunes a viernes de 18:00 a 21:00 y sábado de 11:00 a 15:00.', unDia: 'La cita en consultorio se pide con al menos un día de anticipación: elija una fecha a partir de mañana.',
@@ -86,7 +86,7 @@
       svcDesc: { consultorio: 'Del Valle, Roma or Polanco', hotel: 'In your room, by appointment', domicilio: 'At your home in Mexico City or Texcoco', teleconsulta: 'By video call' },
       paso: ['Which service do you need?', 'Where?', 'When?', 'Extras'],
       sede: 'Location', zona: 'Area', otraZona: 'Other area', tipo: 'Type of visit', primera: 'First visit', subsecuente: 'Follow-up',
-      seguimiento: 'This is a follow-up visit', fecha: 'Date', hora: 'Time',
+      seguimiento: 'This is a follow-up visit', fecha: 'Date', hora: 'Time', toque: 'Tap to choose',
       asistente: 'French translation assistant', sinAsistente: 'The French assistant is not available on that date: the visit will be in Spanish or English and there is no assistant fee.', asistenteNota: 'Administrative and translation support only; she does not provide any medical care. Paid directly at the visit. Let us know in advance on WhatsApp so we can confirm her availability.',
       elija: 'Choose a service to see the cost.', faltaFecha: 'Choose a date and time to calculate.', pasada: 'That date has already passed. Please choose a date from today on.',
       cerrado: 'The clinic is closed that day. Hours: Monday to Friday 6–9 pm and Saturday 11 am–3 pm.', unDia: 'Clinic visits are requested at least one day ahead: please choose a date from tomorrow on.',
@@ -149,12 +149,12 @@
       }
     },
     fr: {
-      tabs: ['Estimation du coût', 'Quel service me convient ?', 'Préparez votre consultation'],
+      tabs: ['Estimation du coût', 'Quel service me convient\u00a0?', 'Préparez votre consultation'],
       svc: { consultorio: 'Cabinet', hotel: 'Visite à l’hôtel', domicilio: 'Visite à domicile', teleconsulta: 'Téléconsultation' },
       svcDesc: { consultorio: 'Del Valle, Roma ou Polanco', hotel: 'Dans votre chambre, sur rendez-vous', domicilio: 'Chez vous, à Mexico ou Texcoco', teleconsulta: 'Par appel vidéo' },
       paso: ['De quel service avez-vous besoin ?', 'Où ?', 'Quand ?', 'Options'],
       sede: 'Cabinet', zona: 'Quartier', otraZona: 'Autre quartier', tipo: 'Type de consultation', primera: 'Première consultation', subsecuente: 'Suivi',
-      seguimiento: 'Il s’agit d’une visite de suivi', fecha: 'Date', hora: 'Heure',
+      seguimiento: 'Il s’agit d’une visite de suivi', fecha: 'Date', hora: 'Heure', toque: 'Touchez pour choisir',
       asistente: 'Assistante de traduction en français', sinAsistente: 'L’assistante francophone n’est pas disponible à cette date : la consultation se déroulera en espagnol ou en anglais et l’assistante n’est pas facturée.', asistenteNota: 'Soutien administratif et de traduction uniquement ; elle ne réalise aucun acte médical. Ses honoraires se règlent directement lors de la consultation. Prévenez-nous à l’avance par WhatsApp pour vérifier sa disponibilité.',
       elija: 'Choisissez un service pour voir le coût.', faltaFecha: 'Choisissez une date et une heure pour calculer.', pasada: 'Cette date est déjà passée. Choisissez une date à partir d’aujourd’hui.',
       cerrado: 'Le cabinet est fermé ce jour-là. Horaires : du lundi au vendredi de 18 h à 21 h et le samedi de 11 h à 15 h.', unDia: 'Le rendez-vous au cabinet se demande au moins la veille : choisissez une date à partir de demain.',
@@ -234,7 +234,8 @@
   }
   function mxn(n) { return '$' + Math.round(n).toLocaleString('en-US') + ' MXN'; }
   function minutos(hora) { var p = hora.split(':'); return +p[0] * 60 + +p[1]; }
-  function hoy() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  // La fecha de hoy en la Ciudad de México (UTC−6 todo el año), aunque el paciente esté en otro huso horario.
+  function hoy() { return new Date(new Date().getTime() - 6 * 36e5).toISOString().slice(0, 10); }
   var ULTIMA = D.oficiales.concat(D.tradicionales).sort().pop().slice(0, 4) + '-12-31';
   function diaSemana(f) { var p = f.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
   function fechaBonita(f) { var p = f.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
@@ -438,6 +439,13 @@
   function campo(titulo, control, nota) {
     return h('div', { class: 'pl-field' }, [h('p', { class: 'pl-label', text: titulo }), control, nota ? h('p', { class: 'pl-note', text: nota }) : null]);
   }
+  // En iPhone y iPad un campo de fecha u hora vacío se ve en blanco: encima se escribe qué hacer (planear.css).
+  function conPista(input) {
+    var caja = h('div', { class: 'pl-pista', 'data-pista': L.toque }, [input]);
+    function marcar() { caja.setAttribute('data-vacio', input.value ? 'no' : 'si'); }
+    input.addEventListener('input', marcar); input.addEventListener('change', marcar); marcar();
+    return caja;
+  }
   function casilla(texto, valor, alCambiar, nota) {
     var id = 'pl-c-' + Math.random().toString(36).slice(2, 8);
     var input = h('input', { type: 'checkbox', id: id, checked: valor });
@@ -473,25 +481,27 @@
       formulario.appendChild(paso(n++, L.paso[1], cont));
     }
     var fecha = h('input', { type: 'date', class: 'pl-input', min: S.svc === 'consultorio' ? diaSig(hoy()) : hoy(), max: ULTIMA, value: S.fecha, 'aria-label': L.fecha });
-    fecha.addEventListener('change', function () {
-      var v = fecha.value;
-      if (v && +v.slice(0, 4) < 1000) return;  // año a medio escribir con el teclado (p. ej. 0002): no redibujar todavía
-      S.fecha = v; if (S.svc === 'consultorio') S.hora = '';
-      dibujarForm(); calcular();
-      var sig = v && formulario.querySelector('.pl-row select, .pl-row input[type=time]');  // seguir con la hora
-      if (sig) sig.focus({ preventScroll: true });
-    });
-    var hora;
-    if (S.svc === 'consultorio') {
+    var hora = S.svc === 'consultorio' ? h('select', { class: 'pl-select', 'aria-label': L.hora })
+      : h('input', { type: 'time', class: 'pl-input', step: 900, value: S.hora, 'aria-label': L.hora });
+    function ponerHoras() {  // consultorio: las horas dependen de la fecha y del tipo de consulta
+      if (S.svc !== 'consultorio') return;
       var horas = S.fecha ? horasConsultorio(S.fecha, S.tipo) : [];
-      hora = h('select', { class: 'pl-select', 'aria-label': L.hora, disabled: !horas.length });
+      hora.innerHTML = '';
       hora.appendChild(h('option', { value: '', text: '—' }));
       horas.forEach(function (x) { hora.appendChild(h('option', { value: x, selected: x === S.hora, text: rotuloHora(x) })); });
-    } else {
-      hora = h('input', { type: 'time', class: 'pl-input', step: 900, value: S.hora, 'aria-label': L.hora });
+      hora.disabled = !horas.length;
     }
+    ponerHoras();
+    // El calendario del iPhone avisa del cambio desde que se abre. Por eso aquí no se vuelve a dibujar el formulario
+    // ni se pasa solo a la hora: eso cerraba el calendario y dejaba puesta la hora actual sin que nadie la eligiera.
+    fecha.addEventListener('change', function () {
+      var v = fecha.value;
+      if (v && +v.slice(0, 4) < 1000) return;  // año a medio escribir con el teclado (p. ej. 0002)
+      S.fecha = v; if (S.svc === 'consultorio') S.hora = '';
+      ponerHoras(); calcular();
+    });
     hora.addEventListener('change', function () { S.hora = hora.value; calcular(); });
-    var avisoFechas = bloqueadasTexto(S.svc), contCuando = [h('div', { class: 'pl-row' }, [campo(L.fecha, fecha), campo(L.hora, hora)])];
+    var avisoFechas = bloqueadasTexto(S.svc), contCuando = [h('div', { class: 'pl-row' }, [campo(L.fecha, conPista(fecha)), campo(L.hora, S.svc === 'consultorio' ? hora : conPista(hora))])];
     if (avisoFechas) contCuando.push(h('p', { class: 'pl-note pl-bloqueadas', text: avisoFechas }));
     formulario.appendChild(paso(n++, L.paso[2], contCuando));
     var extras = [];

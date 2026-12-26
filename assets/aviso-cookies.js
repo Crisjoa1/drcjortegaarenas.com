@@ -30,7 +30,7 @@
   estilo.textContent =
     '.aviso-cookies{position:fixed;left:0;right:0;bottom:0;z-index:96;box-sizing:border-box;display:flex;align-items:center;gap:12px 24px;padding:12px 48px;background:#141414;border-top:1px solid rgba(255,255,255,0.18);color:#f2efe9;font-family:"DM Sans",sans-serif;font-size:0.8rem;font-weight:400;line-height:1.5;text-align:left}' +
     '.aviso-cookies p{flex:1;max-width:none;margin:0;color:inherit;font:inherit}' +
-    '.aviso-cookies a{color:inherit;text-decoration:underline;text-underline-offset:3px}' +
+    '.aviso-cookies a{display:inline-block;padding:10px 0;color:inherit;text-decoration:underline;text-underline-offset:3px}' +
     '.aviso-cookies button{min-height:40px;padding:8px 18px;background:none;border:1px solid rgba(255,255,255,0.4);color:inherit;font:inherit;white-space:nowrap;cursor:pointer}' +
     '.aviso-cookies button:hover{background:#f2efe9;color:#0a0a0a}' +
     '.aviso-cookies a:focus-visible,.aviso-cookies button:focus-visible{outline:2px solid #f2efe9;outline-offset:3px}' +
@@ -78,5 +78,6 @@
   document.body.append(hueco);
   function ajustar() { hueco.style.height = caja.offsetHeight + 'px'; }
   ajustar();
-  new ResizeObserver(ajustar).observe(caja);  // Si cambia el idioma o el tamaño de la ventana.
+  // Si cambia el idioma o el tamaño de la ventana (en un navegador viejo, solo la ventana).
+  if (window.ResizeObserver) new ResizeObserver(ajustar).observe(caja); else window.addEventListener('resize', ajustar);
 })();

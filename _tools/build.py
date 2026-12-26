@@ -234,6 +234,7 @@ def head_meta(meta, lang):
         f'<meta name="twitter:title" content="{esc(m["og_title"])}">',
         f'<meta name="twitter:description" content="{esc(m["description"])}">',
         f'<meta name="twitter:image" content="{SITE}/assets/og-image.png">',
+        '<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>',  # sin JavaScript también se ve todo
     ]
     return '\n'.join(lines) + '\n'
 
@@ -591,7 +592,10 @@ def render(page, lang):
         if el['data-sede'] not in SEDES:
             raise SystemExit(f'No conozco la sede {el["data-sede"]!r} (ver SEDES en build.py)')
         el.clear()
-        el.append(BeautifulSoup(sede_html(el['data-sede']), 'html.parser'))
+        if el.find_parent('a'):  # tarjeta que ya es un enlace: solo el texto (un enlace dentro de otro la parte en pedazos)
+            el.string = sede_texto(el['data-sede'])
+        else:
+            el.append(BeautifulSoup(sede_html(el['data-sede']), 'html.parser'))
         del el['data-sede']
     marked = soup.select('[data-tarifa]')
     if marked:
@@ -603,6 +607,9 @@ def render(page, lang):
             del el['data-tarifa']
     if missing:
         raise SystemExit('Falta traducción en:\n' + '\n'.join(missing))
+    anidado = soup.select_one('a a, a button, button a')
+    if anidado:
+        raise SystemExit(f'{page["out"][lang]}: hay un enlace dentro de otro y el navegador rompe la tarjeta: {str(anidado)[:120]}')
     html = str(soup)
     if '<!--FAQ_JSONLD-->' in html:
         html = html.replace('<!--FAQ_JSONLD-->', faq(soup).rstrip('\n'))

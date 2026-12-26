@@ -34,6 +34,7 @@
 <meta content="L’altitude à Mexico : symptômes et conseils aux voyageurs" name="twitter:title"/>
 <meta content="Mexico est à environ 2 240 m. Ce que vous pouvez ressentir, comment vous acclimater, signes d’alerte, qui doit consulter et qualité de l’air." name="twitter:description"/>
 <meta content="https://drcjortegaarenas.com/assets/og-image.png" name="twitter:image"/>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <link as="font" crossorigin="" href="/assets/fonts/bodoni-moda-normal-latin.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/assets/fonts/dm-sans-normal-latin.woff2" rel="preload" type="font/woff2"/>
 <style>
@@ -151,7 +152,8 @@
   .lang-btn:first-child { border-right:none; }
   .lang-btn { display:inline-flex; align-items:center; gap:6px; }
   .lang-flag { width:16px; height:12px; flex:none; filter:grayscale(0.65) brightness(0.9); opacity:0.75; transition:filter 0.2s, opacity 0.2s; }
-  .lang-btn.active .lang-flag, .lang-btn:hover .lang-flag, .lang-btn:focus-visible .lang-flag { filter:none; opacity:1; }
+  .lang-btn.active .lang-flag, .lang-btn:hover .lang-flag { filter:none; opacity:1; }
+  .lang-btn:focus-visible .lang-flag { filter:none; opacity:1; }  /* aparte: un navegador viejo que no conoce :focus-visible descarta la regla entera */
   .lang-btn.active .lang-flag { box-shadow:0 0 0 1px rgba(0,0,0,0.18); }
 
 
@@ -164,6 +166,7 @@
   .logo-contact { width:min(340px,80vw); margin:0 auto; }
   .logo-footer { width:240px; }
   @media(max-width:600px){ .logo-nav { width:100px; } }
+  .nav-logo-wrap { flex:none; }  /* que los idiomas y el menú no encojan el logotipo */
   .nav-logo-wrap { --dr-sz:0.58em; --nm-sz:1.05rem; --sb-sz:0.38rem; --dr-ln:28px; color:var(--white); text-decoration:none; }
   .nav-right { display:flex; align-items:center; gap:28px; }
   .nav-links { display:flex; gap:28px; }
@@ -172,9 +175,9 @@
 
   /* ── HERO ────────────────────────────────── */
   .hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:130px 24px 90px; position:relative; overflow:hidden; }
-  .hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 55% 45% at 50% 35%,rgba(255,255,255,0.025) 0%,transparent 70%); }
+  .hero::before { content:''; position:absolute; top:0; right:0; bottom:0; left:0; background:radial-gradient(ellipse 55% 45% at 50% 35%,rgba(255,255,255,0.025) 0%,transparent 70%); }
   .hero-monogram { position:absolute; font-family:'Bodoni Moda',serif; font-size:clamp(16rem,32vw,38rem); font-weight:300; color:rgba(255,255,255,0.022); letter-spacing:-0.05em; line-height:1; pointer-events:none; top:50%; left:50%; transform:translate(-50%,-50%); user-select:none; }
-  .hero-badge { display:inline-block; font-size:0.6rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--silver); border:1px solid var(--border-hi); padding:6px 22px; margin-bottom:50px; animation:fadeUp 0.8s ease both; }
+  .hero-badge { display:inline-block; font-size:0.75rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--silver); border:1px solid var(--border-hi); padding:6px 22px; margin-bottom:50px; animation:fadeUp 0.8s ease both; }
   .hero-logo-wrap { --dr-sz:0.46em; --nm-sz:clamp(3rem,6.5vw,6rem); --sb-sz:0.68rem; --dr-ln:64px; color:var(--white); animation:fadeUp 0.9s 0.1s ease both; margin-bottom:36px; }
   .hero-tagline { font-size:0.68rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--muted); animation:fadeUp 0.9s 0.22s ease both; margin-bottom:34px; }
   .hero-creds { display:flex; flex-wrap:wrap; justify-content:center; border:1px solid var(--border); animation:fadeUp 0.9s 0.36s ease both; }
@@ -190,8 +193,8 @@
     display:inline-flex; align-items:center; justify-content:center; gap:10px;
     margin-top:46px; padding:16px 40px;
     background:var(--offwhite); color:var(--black);
-    font-family:'DM Sans',sans-serif; font-size:0.72rem; font-weight:500;
-    letter-spacing:0.2em; text-transform:uppercase; text-decoration:none;
+    font-family:'DM Sans',sans-serif; font-size:0.8rem; font-weight:500;
+    letter-spacing:0.14em; text-transform:uppercase; text-decoration:none;
     border:1px solid var(--offwhite);
     transition:background 0.3s, color 0.3s, transform 0.3s;
     animation:fadeUp 0.9s 0.5s ease both;
@@ -357,7 +360,7 @@
     display:inline-flex; align-items:center; gap:11px;
     border:1px solid var(--border); padding:14px 26px;
     color:var(--silver); text-decoration:none;
-    font-size:0.7rem; letter-spacing:0.1em;
+    font-size:0.8rem; letter-spacing:0.06em;
     transition:border-color 0.3s, color 0.3s;
   }
   .social-link:hover { border-color:var(--border-hi); color:var(--white); }
@@ -371,8 +374,8 @@
     background:rgba(20,20,20,0.92); backdrop-filter:blur(14px);
     border:1px solid var(--border-hi); border-radius:40px;
     color:var(--offwhite); text-decoration:none;
-    font-family:'DM Sans',sans-serif; font-size:0.68rem; font-weight:400;
-    letter-spacing:0.14em; text-transform:uppercase;
+    font-family:'DM Sans',sans-serif; font-size:0.75rem; font-weight:400;
+    letter-spacing:0.12em; text-transform:uppercase;
     box-shadow:0 10px 34px rgba(0,0,0,0.55);
     transition:border-color 0.3s, transform 0.3s, background 0.3s;
     animation:fadeUp 0.8s 1s ease both;
@@ -388,7 +391,7 @@
   footer { padding:26px 48px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
   .footer-logo-wrap { --dr-sz:0.55em; --nm-sz:0.88rem; --sb-sz:0.34rem; --dr-ln:24px; color:var(--silver); }
   footer p { font-size:0.62rem; color:var(--muted); }
-  .footer-links a { color:var(--silver); text-decoration:none; margin:0 7px; white-space:nowrap; }
+  .footer-links a { display:inline-block; padding:6px 0; color:var(--silver); text-decoration:none; margin:0 7px; white-space:nowrap; }
   .footer-links a:hover { color:var(--white); text-decoration:underline; text-underline-offset:3px; }
 
 
@@ -427,7 +430,7 @@
 
 
   /* ── Botón Agendar en el menú y barra fija en móvil ── */
-  .nav-cta { font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; padding:9px 18px; background:var(--offwhite); color:var(--black); text-decoration:none; font-weight:500; white-space:nowrap; }
+  .nav-cta { font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; padding:9px 18px; background:var(--offwhite); color:var(--black); text-decoration:none; font-weight:500; white-space:nowrap; }
   .nav-cta:hover { background:var(--white); }
   .mobile-bar { display:none; }
   @media(max-width:900px){
@@ -513,7 +516,7 @@
   .svc-grid.g2 { grid-template-columns:repeat(2,1fr); }
   .svc-card { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--border); padding:30px 28px; text-decoration:none; transition:background 0.25s, border-color 0.25s; }
   .svc-card:hover { background:var(--mid); border-color:var(--border-hi); }
-  .svc-card h3 { font-family:'Bodoni Moda',serif; font-weight:400; font-size:1.4rem; color:var(--white); margin-bottom:10px; }
+  .svc-card h2, .svc-card h3 { font-family:'Bodoni Moda',serif; font-weight:400; font-size:1.4rem; color:var(--white); margin-bottom:10px; }
   .svc-card p { font-size:0.95rem; color:var(--silver); line-height:1.65; flex:1; }
   .svc-price { font-family:'Bodoni Moda',serif; font-size:1.7rem; color:var(--white); margin-top:18px; }
   .svc-price small { font-family:'DM Sans',sans-serif; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-left:6px; }
@@ -581,6 +584,12 @@
   @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
   .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.65s ease,transform 0.65s ease; }
   .reveal.visible { opacity:1; transform:translateY(0); }
+  @media print { .reveal { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce) {  /* quien pide menos movimiento en su equipo */
+    html { scroll-behavior:auto; }
+    .reveal, .hero2 *, .wa-float { transition:none !important; animation:none !important; }
+    .reveal { opacity:1; transform:none; }
+  }
 
   /* ── RESPONSIVE ──────────────────────────── */
   @media(max-width:900px){
@@ -613,7 +622,8 @@
   .section-tag, .hero-cred-label, .service-num, .iv-level, .iv-includes h4, .schedule-type,
   .contact-label, .zone-badge, .payment-tag, .iv-price-label { font-size:0.72rem; letter-spacing:0.14em; }
   .lang-btn, .cred-verify, .sede-dir, footer p { font-size:0.78rem; }
-  .nav-links a { font-size:0.7rem; }
+  .nav-links a { font-size:0.75rem; letter-spacing:0.12em; }
+  .text-link, .cred-verify, a[href*="orcid.org"], a[href*="google.com/maps"] { padding:5px 0; }  /* más fáciles de tocar, sin mover los renglones */
   .cofepris-bar { font-size:0.75rem; letter-spacing:0.06em; line-height:1.6; }
   .proc-name { font-size:0.9rem; }
   .cv-note { font-size:0.9rem; }
@@ -625,8 +635,8 @@
   @media(max-width:1260px){ .price-table th { white-space:normal; vertical-align:bottom; } }
   .lang-hint { left:0; right:0; bottom:auto; display:flex; justify-content:center; align-items:center; gap:14px; padding:10px 16px; border:0; border-bottom:1px solid var(--border-hi); font-size:0.85rem; }
   .lang-hint[hidden] { display:none; }
-  .lang-hint a { color:var(--offwhite); text-underline-offset:3px; }
-  .lang-hint button { background:none; border:1px solid var(--border); color:var(--silver); width:32px; height:32px; cursor:pointer; font-size:1rem; }
+  .lang-hint a { padding:9px 0; color:var(--offwhite); text-underline-offset:3px; }
+  .lang-hint button { flex:none; background:none; border:1px solid var(--border-hi); color:var(--silver); width:38px; height:38px; cursor:pointer; font-size:1rem; }
   @media(max-width:900px){
     .mobile-bar { transform:translateY(110%); transition:transform .25s ease; }
     .mobile-bar.visible { transform:none; }
@@ -644,7 +654,7 @@
   @media(max-width:600px){  /* tarifas en celular: que todas las columnas quepan sin cortarse */
     .service-card { padding:28px 18px; }
     .price-col { font-size:0.95rem; }
-    .price-table th { font-size:0.62rem; letter-spacing:0; white-space:normal; vertical-align:bottom; }
+    .price-table th { font-size:0.72rem; letter-spacing:0; white-space:normal; vertical-align:bottom; }
     .price-table th + th, .price-table td + td { padding-left:8px; }
     .price-table td { overflow-wrap:break-word; }
   }
@@ -655,6 +665,28 @@
     .price-col { font-size:0.86rem; }
     .price-table td { overflow-wrap:anywhere; hyphens:auto; }
     .price-table .price-col { overflow-wrap:normal; hyphens:manual; }
+  }
+  @media(max-width:430px){  /* celulares: idiomas y menú más juntos para que el logotipo se lea completo */
+    nav { padding-left:14px; padding-right:14px; }
+    .nav-right { gap:8px; }
+    .lang-btn { padding:7px 7px; gap:4px; letter-spacing:0.06em; }
+    .lang-flag { width:14px; height:10.5px; }
+    .nav-menu-btn { width:40px; height:36px; }
+  }
+  @media(max-width:350px){ .logo-nav { width:88px; } .lang-btn { padding:7px 5px; } }
+  /* Equipos de 2020 o antes (iPhone 5s y 6, iPad viejos): no entienden «gap» en filas y todo salía pegado. */
+  @supports not (aspect-ratio:1) {
+    .nav-right > * + * { margin-left:14px; }
+    .nav-links a + a { margin-left:20px; }
+    .nav-links.open a { margin-left:0; }
+    .lang-flag { margin-right:5px; }
+    .hero-ctas .hero-cta { margin:0 12px 12px 0; }
+    .lang-hint button, .wa-float .wa-label { margin-left:12px; }
+    .payment-tag, .social-link, .zone-badge { margin:0 6px 6px 0; }
+    .offer-price { margin-right:28px; }
+    .doc-list li::before { margin-right:12px; }
+    @media(max-width:900px){ .hero-ctas .hero-cta { margin:0 0 12px; } }
+    @media(max-width:430px){ .nav-right > * + * { margin-left:8px; } .lang-flag { margin-right:3px; } }
   }
 </style>
 <script type="application/ld+json">
@@ -929,23 +961,24 @@
   const lang = htmlLang.startsWith('en') ? 'en' : htmlLang.startsWith('fr') ? 'fr' : 'es';
   document.querySelectorAll('.lang-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.lang === lang);
-    b.addEventListener('click', () => { try { localStorage.setItem('lang', b.dataset.lang); } catch { /* sin almacenamiento */ } });
+    b.addEventListener('click', () => { try { localStorage.setItem('lang', b.dataset.lang); } catch (e) { /* sin almacenamiento */ } });
   });
   // Sugerencia discreta (sin redirigir) si el navegador está en otro idioma
   let saved = null;
-  try { saved = localStorage.getItem('lang'); } catch { /* sin almacenamiento */ }
+  try { saved = localStorage.getItem('lang'); } catch (e) { /* sin almacenamiento */ }
   const nav = (navigator.language || '').toLowerCase();
   const hint = document.getElementById('lang-hint');
   const link = document.getElementById('lang-hint-link');
   const show = (href, text) => {
     link.href = href; link.textContent = text; hint.hidden = false;
     const bar = document.querySelector('nav'); hint.style.top = (bar ? bar.offsetHeight : 0) + 'px';
+    document.body.style.paddingTop = hint.offsetHeight + 'px';  // que la franja no tape el primer renglón
   };
   if (!saved && lang === 'es' && nav.startsWith('en')) show('/en/guides/mexico-city-altitude/', 'View this page in English →');
   if (!saved && lang === 'en' && nav.startsWith('es')) show('/guias/altitud-cdmx/', 'Ver esta página en español →');
   if (!saved && lang !== 'fr' && nav.startsWith('fr')) show('/fr/guides/altitude-mexico/', 'Voir cette page en français →');
   document.getElementById('lang-hint-x').addEventListener('click', () => {
-    hint.hidden = true; try { localStorage.setItem('lang', lang); } catch { /* sin almacenamiento */ }
+    hint.hidden = true; document.body.style.paddingTop = ''; try { localStorage.setItem('lang', lang); } catch (e) { /* sin almacenamiento */ }
   });
 })();
 
@@ -991,14 +1024,19 @@ document.addEventListener('click', e => {
 });
 
 /* ── SCROLL REVEAL ───────────────────────── */
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 65);
-  });
-}, { threshold: 0.06 });
-document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+const porMostrar = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 65);
+    });
+  }, { threshold: 0.06 });
+  porMostrar.forEach(r => observer.observe(r));
+} else {  // navegador viejo: se muestra todo de una vez
+  porMostrar.forEach(r => r.classList.add('visible'));
+}
 </script>
 <!-- ══ AVISO DE COOKIES (textos y estilo: assets/aviso-cookies.js) ══ -->
-<script defer="" src="/assets/aviso-cookies.js?v=20261225"></script>
+<script defer="" src="/assets/aviso-cookies.js?v=20261226"></script>
 </body>
 </html>

@@ -50,23 +50,24 @@
   const lang = htmlLang.startsWith('en') ? 'en' : htmlLang.startsWith('fr') ? 'fr' : 'es';
   document.querySelectorAll('.lang-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.lang === lang);
-    b.addEventListener('click', () => { try { localStorage.setItem('lang', b.dataset.lang); } catch { /* sin almacenamiento */ } });
+    b.addEventListener('click', () => { try { localStorage.setItem('lang', b.dataset.lang); } catch (e) { /* sin almacenamiento */ } });
   });
   // Sugerencia discreta (sin redirigir) si el navegador está en otro idioma
   let saved = null;
-  try { saved = localStorage.getItem('lang'); } catch { /* sin almacenamiento */ }
+  try { saved = localStorage.getItem('lang'); } catch (e) { /* sin almacenamiento */ }
   const nav = (navigator.language || '').toLowerCase();
   const hint = document.getElementById('lang-hint');
   const link = document.getElementById('lang-hint-link');
   const show = (href, text) => {
     link.href = href; link.textContent = text; hint.hidden = false;
     const bar = document.querySelector('nav'); hint.style.top = (bar ? bar.offsetHeight : 0) + 'px';
+    document.body.style.paddingTop = hint.offsetHeight + 'px';  // que la franja no tape el primer renglón
   };
   if (!saved && lang === 'es' && nav.startsWith('en')) show('{{URL_EN}}', 'View this page in English →');
   if (!saved && lang === 'en' && nav.startsWith('es')) show('{{URL_ES}}', 'Ver esta página en español →');
   if (!saved && lang !== 'fr' && nav.startsWith('fr')) show('{{URL_FR}}', 'Voir cette page en français →');
   document.getElementById('lang-hint-x').addEventListener('click', () => {
-    hint.hidden = true; try { localStorage.setItem('lang', lang); } catch { /* sin almacenamiento */ }
+    hint.hidden = true; document.body.style.paddingTop = ''; try { localStorage.setItem('lang', lang); } catch (e) { /* sin almacenamiento */ }
   });
 })();
 
@@ -112,13 +113,18 @@ document.addEventListener('click', e => {
 });
 
 /* ── SCROLL REVEAL ───────────────────────── */
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 65);
-  });
-}, { threshold: 0.06 });
-document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+const porMostrar = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 65);
+    });
+  }, { threshold: 0.06 });
+  porMostrar.forEach(r => observer.observe(r));
+} else {  // navegador viejo: se muestra todo de una vez
+  porMostrar.forEach(r => r.classList.add('visible'));
+}
 </script>
 
 <!-- ══ AVISO DE COOKIES (textos y estilo: assets/aviso-cookies.js) ══ -->
-<script src="/assets/aviso-cookies.js?v=20261225" defer></script>
+<script src="/assets/aviso-cookies.js?v=20261226" defer></script>
